@@ -1,0 +1,821 @@
+#!/usr/bin/env python3
+"""Static site generator for Diamalaye Home Remodeling (no dependencies beyond Python 3.8+).
+
+Environment variables (see .env.example):
+  SITE_ENV        demo | staging | production   (default demo)
+  SITE_URL        https://www.example.com        (required for canonical URLs + sitemap in production)
+  GA4_ID          G-XXXXXXX                      (optional; loads only after visitor consent)
+  GSC_VERIFICATION                               (optional Search Console meta token)
+  LINK_MODE       pretty | files                 (files = links end in index.html, for file-based previews)
+  ENABLE_DEMO_DASHBOARD  true                    (production only: expose the local demo dashboard)
+"""
+import html, json, os, re, shutil
+from pathlib import Path
+from content import *
+
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / os.environ.get('OUT_DIR', 'dist')
+ENV = os.environ.get('SITE_ENV', 'demo').strip().lower()
+SITE_URL = os.environ.get('SITE_URL', '').strip().rstrip('/')
+GA4_ID = os.environ.get('GA4_ID', '').strip()
+GSC = os.environ.get('GSC_VERIFICATION', '').strip()
+LINK_MODE = os.environ.get('LINK_MODE', 'pretty')
+PROD = ENV == 'production'
+FORM_MODE = 'netlify' if PROD else 'demo'
+DEMO_DASHBOARD = (not PROD) or os.environ.get('ENABLE_DEMO_DASHBOARD', '').lower() == 'true'
+MEDIA = json.load(open(ROOT / 'media.json'))
+B = BUSINESS
+e = html.escape
+pages_built = []
+
+# ------------------------------------------------------------------ helpers
+class Ctx:
+    depth = 0
+    path = ''
+    absolute = False  # 404 page is served at arbitrary URLs, so it uses root-absolute links
+ctx = Ctx()
+
+def up():
+    return '/' if ctx.absolute else '../' * ctx.depth
+
+def link(target):
+    """Relative link to a site path like 'services/' or '' (home)."""
+    t = up() + target
+    if LINK_MODE == 'files' and (target == '' or target.endswith('/')):
+        t += 'index.html'
+    return t or './'
+
+def asset(p):
+    return up() + p
+
+def abs_url(p):
+    return f'{SITE_URL}/{p}' if SITE_URL else ''
+
+ICONS = {
+    'phone': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'close': '<path d="M6 6l12 12M18 6 6 18"/>',
+    'play': '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
+    'pin': '<path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    'check': '<path d="m5 12 4 4 10-10"/>',
+    'camera': '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    'expand': '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+}
+
+def icon(name, size=20, cls='icon'):
+    return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICONS[name]}</svg>')
+
+def srcset(key):
+    m = MEDIA['images'][key]
+    return ', '.join(f"{asset(f'assets/img/{key}-{w}.webp')} {w}w" for w in m['widths']), m
+
+def img(pkey, sizes='100vw', eager=False, cls='', badge=False, alt=None, focus=None):
+    key, alt0, stage = P[pkey]
+    ss, m = srcset(key)
+    default_w = m['widths'][min(1, len(m['widths']) - 1)] if not eager else m['widths'][-1 if m['widths'][-1] <= 1200 else -2]
+    attrs = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    style = f' style="object-position:{focus}"' if focus else ''
+    tag = (f'<img src="{asset(f"assets/img/{key}-{default_w}.webp")}" srcset="{ss}" sizes="{sizes}" width="{m["w"]}" height="{m["h"]}" '
+           f'alt="{e(alt if alt is not None else alt0)}" {attrs} decoding="async"{style}>')
+    b = f'<span class="badge badge--{stage}">{STAGE_LABEL[stage]}</span>' if badge and stage in STAGE_LABEL else ''
+    return f'<span class="media {cls}">{tag}{b}</span>' if (cls or b) else tag
+
+def full_src(pkey):
+    key = P[pkey][0]
+    return asset(f'assets/img/{key}-{MEDIA["images"][key]["widths"][-1]}.webp')
+
+def gallery(keys, group, cols='gallery'):
+    items = []
+    for k in keys:
+        items.append(f'<li><a class="gallery__item" href="{full_src(k)}" data-lightbox="{group}" data-caption="{e(P[k][1])}">'
+                     f'{img(k, "(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw", badge=True, cls="media--frame")}'
+                     f'<span class="gallery__zoom">{icon("expand", 18)}<span class="sr-only">View larger photo</span></span></a></li>')
+    return f'<ul class="{cols}" role="list">{"".join(items)}</ul>'
+
+def video(vkey, cls=''):
+    stem, label = V[vkey]
+    m = MEDIA['videos'][stem]
+    mins = int(m['duration'] // 60); secs = int(m['duration'] % 60)
+    dur = f'{mins}:{secs:02d}'
+    return (f'<figure class="video {cls}"><button type="button" class="video__btn" data-video="{asset(f"assets/video/{stem}.mp4")}" '
+            f'data-w="{m["w"]}" data-h="{m["h"]}" aria-label="Play video: {e(label)} ({dur}, no sound)">'
+            f'<img src="{asset(f"assets/video/{stem}-poster.webp")}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async">'
+            f'<span class="video__play">{icon("play", 26)}</span><span class="video__meta">{dur} · no sound</span></button>'
+            f'<figcaption>{e(label)}</figcaption></figure>')
+
+def eyebrow(text, light=False):
+    return f'<p class="eyebrow{" eyebrow--light" if light else ""}"><span aria-hidden="true"></span>{e(text)}<span aria-hidden="true"></span></p>'
+
+def btn(text, href, kind='primary', ic='arrow', attrs=''):
+    return f'<a class="btn btn--{kind}" href="{href}" {attrs}>{e(text)}{icon(ic, 18) if ic else ""}</a>'
+
+def tel(cls='', label=None, ev='header'):
+    return f'<a class="{cls}" href="tel:{B["phone_e164"]}" data-track="click_to_call" data-where="{ev}">{icon("phone", 18)}<span>{label or B["phone_display"]}</span></a>'
+
+HILLS = ('<svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+         '<path d="M0 70 C 240 20, 520 20, 760 62 S 1180 110, 1440 50 V120 H0z" fill="var(--sage)" opacity=".55"/>'
+         '<path d="M0 96 C 300 50, 640 64, 900 92 S 1260 118, 1440 84 V120 H0z" fill="var(--mint)"/></svg>')
+
+def faq_block(items, heading='Questions homeowners ask'):
+    qs = ''.join(f'<details class="faq__item"><summary><span>{e(q)}</span><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>{e(a)}</p></div></details>' for q, a in items)
+    return f'<section class="section faq" aria-labelledby="faq-h"><div class="wrap wrap--narrow">{eyebrow("FAQ")}<h2 id="faq-h" class="h2 center">{e(heading)}</h2><div class="faq__list">{qs}</div></div></section>'
+
+def faq_schema(items):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
+
+def crumbs(items):
+    lis = []
+    for i, (name, path) in enumerate(items):
+        if path is None:
+            lis.append(f'<li aria-current="page">{e(name)}</li>')
+        else:
+            lis.append(f'<li><a href="{link(path)}">{e(name)}</a></li>')
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{"".join(lis)}</ol></nav>'
+
+def crumb_schema(items):
+    out = []
+    for i, (name, path) in enumerate(items):
+        it = {'@type': 'ListItem', 'position': i + 1, 'name': name}
+        p = ctx.path if path is None else path
+        if SITE_URL:
+            it['item'] = abs_url(p)
+        out.append(it)
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': out}
+
+def business_schema():
+    s = {
+        '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness',
+        'name': B['brand'], 'legalName': B['legal'], 'telephone': B['phone_e164'], 'email': B['email'],
+        'foundingDate': B['founded'],
+        'areaServed': [{'@type': 'City', 'name': 'Columbus', 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}},
+                       {'@type': 'AdministrativeArea', 'name': 'Franklin County, Ohio'},
+                       {'@type': 'City', 'name': 'Powell', 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}}],
+        'knowsAbout': [s['name'] for s in SERVICES],
+        'slogan': 'Building Better Homes. Bringing Peace of Mind.',
+    }
+    if SITE_URL:
+        s.update({'@id': abs_url('#business'), 'url': abs_url(''), 'logo': abs_url('brand/diamalaye-shield.png'), 'image': abs_url('og-image.jpg')})
+    return s
+
+# ------------------------------------------------------------------ layout
+def header():
+    nav = ''.join(f'<li><a href="{link(p)}"{" aria-current=page" if ctx.path.startswith(p) else ""}>{e(n)}</a></li>' for n, p in NAV)
+    ribbon = ''
+    if not PROD:
+        ribbon = ('<div class="ribbon" role="note"><strong>Preview build</strong> for client review. '
+                  'Estimate requests are saved only in this browser and are not sent.</div>')
+    return f'''{ribbon}<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="wrap site-header__in">
+    <a class="logo" href="{link('')}" aria-label="{e(B['brand'])}, home"><img src="{asset('brand/diamalaye-horizontal.svg')}" alt="{e(B['brand'])}" width="1075" height="375"></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>{icon('menu', 24, 'icon i-open')}{icon('close', 24, 'icon i-close')}<span class="sr-only">Menu</span></button>
+      <div class="nav__menu" id="nav-menu" data-nav-menu>
+        <ul role="list">{nav}</ul>
+        <div class="nav__actions">{tel('nav__phone')}{btn('Request an Estimate', link('contact/'), 'primary', None)}</div>
+      </div>
+    </nav>
+  </div>
+</header>'''
+
+def footer():
+    svc = ''.join(f'<li><a href="{link("services/" + s["slug"] + "/")}">{e(s["name"])}</a></li>' for s in SERVICES)
+    nav = ''.join(f'<li><a href="{link(p)}">{e(n)}</a></li>' for n, p in NAV + [('Request an Estimate', 'contact/'), ('Privacy', 'privacy/')])
+    cov = ''.join(f'<li>{e(c)}</li>' for c in B['coverage'])
+    return f'''<footer class="site-footer">
+  {HILLS}
+  <div class="site-footer__body"><div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="{e(B['brand'])}" width="1075" height="375" loading="lazy">
+        <p>Building Better Homes. Bringing Peace of Mind.</p>
+        <p class="footer-legal">{e(B['brand'])} is operated by {e(B['legal'])}. Serving homeowners since {B['founded']}.</p>
+      </div>
+      <div><h2 class="footer-h">Contact</h2><ul class="footer-list" role="list">
+        <li>{tel('footer-link', ev='footer')}</li>
+        <li><a class="footer-link" href="mailto:{B['email']}">{icon('mail', 18)}<span>{B['email']}</span></a></li></ul>
+        <h2 class="footer-h">Service area</h2><ul class="footer-list footer-list--plain" role="list">{cov}</ul></div>
+      <div><h2 class="footer-h">Services</h2><ul class="footer-list" role="list">{svc}</ul></div>
+      <div><h2 class="footer-h">Explore</h2><ul class="footer-list" role="list">{nav}</ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> {e(B['legal'])}. All rights reserved.</p>
+      <p>Website by <a href="https://dalaltechnologies.com/en/" rel="noopener">Dalal Technologies</a></p>
+    </div>
+  </div></div>
+</footer>
+<div class="mobile-bar" data-mobile-bar>
+  {tel('mobile-bar__call', 'Call', 'mobile_bar')}
+  <a class="mobile-bar__cta" href="{link('contact/')}">Request an Estimate</a>
+</div>'''
+
+def consent_banner():
+    if not GA4_ID:
+        return ''
+    return ('<div class="consent" data-consent hidden role="region" aria-label="Analytics consent"><p>We use analytics cookies to understand '
+            'which pages help homeowners. No personal details from your estimate request are sent to analytics.</p>'
+            '<div class="consent__btns"><button type="button" class="btn btn--ghost" data-consent-no>Decline</button>'
+            '<button type="button" class="btn btn--primary" data-consent-yes>Accept</button></div></div>')
+
+def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_image=None, scripts=('site',)):
+    ctx.path = path
+    ctx.depth = 0 if path in ('', '404.html') else path.rstrip('/').count('/') + 1
+    robots = 'noindex, nofollow' if (noindex or not PROD) else 'index, follow, max-image-preview:large'
+    canonical = f'<link rel="canonical" href="{abs_url(path)}">' if SITE_URL and not noindex else ''
+    og_url = f'<meta property="og:url" content="{abs_url(path)}">' if SITE_URL else ''
+    og_img = og_image or 'og-image.jpg'
+    og_img_url = abs_url(og_img) if SITE_URL else asset(og_img)
+    schemas = schema if isinstance(schema, list) else ([schema] if schema else [])
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, separators=(",", ":"))}</script>' for s in schemas)
+    gsc = f'<meta name="google-site-verification" content="{e(GSC)}">' if GSC and PROD else ''
+    cfg = {'formMode': FORM_MODE, 'env': ENV, 'ga4': GA4_ID, 'home': link(''), 'dash': link('dashboard/')}
+    js = ''.join(f'<script src="{asset(f"assets/js/{s}.js")}" defer></script>' for s in scripts)
+    doc = f'''<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="{robots}">
+{canonical}{gsc}
+<meta name="theme-color" content="#0E4B2F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(B['brand'])}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{og_img_url}">
+<meta property="og:locale" content="en_US">
+{og_url}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{asset('favicon-32.png')}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{asset('apple-touch-icon.png')}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<link rel="stylesheet" href="{asset('assets/css/site.css')}">
+<script>document.documentElement.classList.add('js');window.DHR={json.dumps(cfg)};</script>
+{ld}
+{js}
+</head>
+<body class="{body_cls}">
+{header()}
+<main id="main" tabindex="-1">
+{body}
+</main>
+{footer()}
+{consent_banner()}
+<dialog class="lightbox" data-lightbox-dialog aria-label="Photo viewer">
+  <figure><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
+  <button type="button" class="lightbox__btn lightbox__close" data-lb-close aria-label="Close photo viewer">{icon('close', 24)}</button>
+  <button type="button" class="lightbox__btn lightbox__prev" data-lb-prev aria-label="Previous photo">{icon('arrow', 24)}</button>
+  <button type="button" class="lightbox__btn lightbox__next" data-lb-next aria-label="Next photo">{icon('arrow', 24)}</button>
+</dialog>
+</body>
+</html>'''
+    out = DIST / (path if path.endswith('.html') else path + 'index.html')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding='utf-8')
+    if not noindex and path != '404.html':
+        pages_built.append(path)
+
+# ------------------------------------------------------------------ sections
+def cta_band(heading='Ready to talk about your project?', text='Tell us what you have in mind. Photos help, but a short description is a great start.'):
+    return f'''<section class="cta-band" aria-labelledby="cta-h"><div class="wrap cta-band__in">
+  <div><h2 id="cta-h" class="h2">{e(heading)}</h2><p>{e(text)}</p></div>
+  <div class="cta-band__btns">{btn('Request an Estimate', link('contact/'), 'light')}{tel('btn btn--outline-light', ev='cta_band')}</div>
+</div></section>'''
+
+def service_cards(slugs=None, heading_level='h3'):
+    items = []
+    for s in SERVICES:
+        if slugs and s['slug'] not in slugs:
+            continue
+        items.append(f'''<li class="svc-card"><a href="{link('services/' + s['slug'] + '/')}">
+  {img(s['hero'], '(min-width: 1100px) 24vw, (min-width: 700px) 45vw, 92vw', cls='svc-card__img')}
+  <span class="svc-card__body"><{heading_level} class="svc-card__h">{e(s['name'])}</{heading_level}><span class="svc-card__t">{e(s['card'])}</span>
+  <span class="svc-card__more">Explore {e(s['short'].lower())} {icon('arrow', 16)}</span></span></a></li>''')
+    return f'<ul class="svc-grid" role="list">{"".join(items)}</ul>'
+
+def project_cards(slugs=None, heading_level='h3'):
+    items = []
+    for p in PROJECTS:
+        if slugs and p['slug'] not in slugs:
+            continue
+        svc = SERVICE_BY_SLUG[p['service']]
+        items.append(f'''<li class="proj-card"><a href="{link('projects/' + p['slug'] + '/')}">
+  {img(p['cover'], '(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 92vw', cls='proj-card__img')}
+  <span class="proj-card__body"><span class="proj-card__tag">{e(svc['name'])} · {e(p['status'])}</span>
+  <{heading_level} class="proj-card__h">{e(p['name'])}</{heading_level}><span class="proj-card__t">{e(p['summary'])}</span></span></a></li>''')
+    return f'<ul class="proj-grid" role="list">{"".join(items)}</ul>'
+
+def before_after(p):
+    b, a = p['before_after']
+    return f'''<div class="ba" data-ba>
+  <div class="ba__pair">
+    <figure class="ba__fig"><a href="{full_src(b)}" data-lightbox="ba-{p['slug']}" data-caption="Before: {e(P[b][1])}">{img(b, '(min-width: 900px) 40vw, 46vw', cls='ba__img', focus='50% 60%')}</a><figcaption><span class="ba__label">Before</span></figcaption></figure>
+    <figure class="ba__fig"><a href="{full_src(a)}" data-lightbox="ba-{p['slug']}" data-caption="After: {e(P[a][1])}">{img(a, '(min-width: 900px) 40vw, 46vw', cls='ba__img', focus='38% 50%')}</a><figcaption><span class="ba__label ba__label--after">After</span></figcaption></figure>
+  </div>
+</div>'''
+
+def sequence(p):
+    steps = ''.join(f'''<li class="seq__step"><a href="{full_src(k)}" data-lightbox="seq-{p['slug']}" data-caption="{e(lbl)}: {e(P[k][1])}">{img(k, '(min-width: 1000px) 19vw, (min-width: 600px) 30vw, 70vw', cls='seq__img')}</a>
+  <span class="seq__n" aria-hidden="true">{i + 1:02d}</span><span class="seq__lbl">{e(lbl)}</span></li>''' for i, (lbl, k) in enumerate(p['sequence']))
+    return f'<ol class="seq" role="list" aria-label="Process documentation photos">{steps}</ol>'
+
+# ------------------------------------------------------------------ pages
+def build_home():
+    ctx.path = ''; ctx.depth = 0
+    trust = ''.join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in [('18 years', 'of hands-on experience'), ('Established 2020', 'Diamalaye Construction LLC'), ('Greater Columbus', 'Columbus, Franklin County & Powell')])
+    kitchen = PROJECT_BY_SLUG['white-kitchen-remodel']
+    bo = PROJECT_BY_SLUG['tub-to-shower-bathroom-remodel']
+    steps = ''.join(f'<li class="process__step"><span class="process__n" aria-hidden="true">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(PROCESS))
+    vals = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in VALUES)
+    cov = ''.join(f'<li>{icon("pin", 18)}<span>{e(c)}</span></li>' for c in B['coverage'])
+    body = f'''
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-h" class="hero__h1">Home Remodeling in Columbus, Ohio</h1>
+      <p class="hero__display">Building Better Homes. <em>Bringing Peace of Mind.</em></p>
+      <p class="hero__lead">From kitchen upgrades and bathroom renovations to custom carpentry and basement finishing, Diamalaye brings 18 years of hands-on experience to your home improvement project. Serving the Columbus area since 2020.</p>
+      <div class="hero__ctas">{btn('Request an Estimate', link('contact/'))}{btn('Explore Our Work', link('projects/'), 'ghost')}</div>
+    </div>
+    <div class="hero__media">
+      {img('kitchen_after', '(min-width: 960px) 46vw, 100vw', eager=True, cls='hero__img', focus='40% 50%')}
+      <p class="hero__caption">White kitchen remodel · <a href="{link('projects/white-kitchen-remodel/')}">See the before</a></p>
+    </div>
+  </div>
+  <div class="wrap"><ul class="trust" role="list">{trust}</ul></div>
+</section>
+
+<section class="section section--tight" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="section-head">{eyebrow('What we do')}<h2 id="svc-h" class="h2">Remodeling services for Columbus homes</h2>
+    <p class="section-head__p">One local team for the rooms that matter most, from the first wall opened to the final trim.</p></div>
+    {service_cards()}
+  </div>
+</section>
+
+<section class="section section--forest" aria-labelledby="ba-h">
+  <div class="wrap ba-section">
+    <div class="ba-section__copy">{eyebrow('Before & after', True)}<h2 id="ba-h" class="h2">A kitchen, brought into the light</h2>
+      <p>Natural wood cabinets and a dark backsplash gave way to white cabinetry, a center island and dark wood-look flooring. Same home, a completely different room.</p>
+      {btn('See the full project', link('projects/white-kitchen-remodel/'), 'light')}</div>
+    {before_after(kitchen)}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="seq-h">
+  <div class="wrap">
+    <div class="section-head section-head--split"><div>{eyebrow('From demolition to finish')}<h2 id="seq-h" class="h2">The work behind a new bathroom</h2></div>
+    <p class="section-head__p">Good remodeling is mostly preparation. This tub alcove was taken down to the studs, then rebuilt step by step: a new shower base, large-format tile, clean grout lines and a sliding glass door.</p></div>
+    {sequence(bo)}
+    <p class="more-link"><a href="{link('projects/tub-to-shower-bathroom-remodel/')}">View the full bathroom remodel {icon('arrow', 16)}</a></p>
+  </div>
+</section>
+
+<section class="section section--ivory" aria-labelledby="proj-h">
+  <div class="wrap">
+    <div class="section-head section-head--split"><div>{eyebrow('Recent work')}<h2 id="proj-h" class="h2">Real projects, photographed on site</h2></div>
+    <p class="section-head__p">No stock photos. Every image on this site shows work by our team, labeled honestly as in progress or finished.</p></div>
+    {project_cards(['interior-renovation', 'custom-tv-media-wall', 'basement-flooring-and-finish'])}
+    <p class="more-link"><a href="{link('projects/')}">See all projects {icon('arrow', 16)}</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="vid-h">
+  <div class="wrap">
+    <div class="section-head">{eyebrow('Walk through the work')}<h2 id="vid-h" class="h2">See it the way you would in person</h2>
+    <p class="section-head__p">Short walkthrough clips from recent projects. Tap to play; videos have no sound.</p></div>
+    <div class="video-row">{video('sr_door_walk')}{video('pb_walk')}{video('basement_walk')}</div>
+  </div>
+</section>
+
+<section class="section section--ivory owner" aria-labelledby="owner-h">
+  <div class="wrap owner__grid">
+    <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}
+      <figcaption>Illustrative portrait of the owner, edited for this preview.</figcaption></figure>
+    <div class="owner__copy">{eyebrow('Meet the owner')}<h2 id="owner-h" class="h2">Hands-on experience, a local company</h2>
+      <p class="owner__lead">Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
+      <ul class="values" role="list">{vals}</ul>
+      <p><a class="text-link" href="{link('about/')}">More about Diamalaye {icon('arrow', 16)}</a></p></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="process-h">
+  <div class="wrap">
+    <div class="section-head">{eyebrow('How it works')}<h2 id="process-h" class="h2">A simple, clear remodeling process</h2></div>
+    <ol class="process" role="list">{steps}</ol>
+  </div>
+</section>
+
+<section class="section section--mint coverage" aria-labelledby="cov-h">
+  <div class="wrap coverage__grid">
+    <div>{eyebrow('Service area')}<h2 id="cov-h" class="h2">Serving Greater Columbus</h2>
+      <p>We work with homeowners across Columbus and nearby. Not sure if your home is in our area? Include your ZIP code in your request and we will let you know.</p>
+      {btn('Service areas', link('service-areas/'), 'ghost')}</div>
+    <ul class="coverage__list" role="list">{cov}</ul>
+  </div>
+</section>
+
+{faq_block(HOME_FAQ)}
+{cta_band()}'''
+    page('', 'Home Remodeling Columbus, OH | Diamalaye',
+         'Diamalaye Home Remodeling: kitchens, bathrooms, basements, flooring and custom carpentry in Columbus, Ohio. 18 years of hands-on experience. Request an estimate.',
+         body, schema=[business_schema(), faq_schema(HOME_FAQ)], body_cls='page-home')
+
+def build_services_index():
+    ctx.path = 'services/'; ctx.depth = 1
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Services', None)])}
+  {eyebrow('Services')}<h1 class="h1">Home Remodeling Services in Columbus, Ohio</h1>
+  <p class="page-hero__lead">Kitchens, bathrooms, basements, flooring and the carpentry that ties a room together. Every service below is shown with photos of our own work.</p></div></section>
+<section class="section section--tight"><div class="wrap">{service_cards(heading_level='h2')}</div></section>
+<section class="section section--ivory"><div class="wrap">
+  <div class="section-head">{eyebrow('Not sure where to start?')}<h2 class="h2">Many projects combine several services</h2>
+  <p class="section-head__p">A basement may need framing, drywall, a ceiling and flooring. A kitchen often pairs cabinetry with flooring and paint. Describe the whole project and we will talk through it together.</p></div>
+</div></section>
+{cta_band()}'''
+    ctx.path = 'services/'; ctx.depth = 1
+    page('services/', 'Home Remodeling Services | Diamalaye',
+         'Remodeling services in Columbus, Ohio: kitchen and bathroom remodeling, basement finishing, flooring, custom carpentry, TV media walls and interior remodeling.',
+         body, schema=crumb_schema([('Home', ''), ('Services', None)]))
+
+def build_service(s):
+    path = f"services/{s['slug']}/"
+    ctx.path = path; ctx.depth = 2
+    crumb_items = [('Home', ''), ('Services', 'services/'), (s['name'], None)]
+    scope = ''.join(f'<li>{icon("check", 18)}<span>{e(x)}</span></li>' for x in s['scope'])
+    bens = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in s['benefits'])
+    vids = ''.join(video(v) for v in s.get('videos', []))
+    vid_html = f'<div class="video-row video-row--compact">{vids}</div>' if vids else ''
+    steps = ''.join(f'<li><span class="process__n" aria-hidden="true">{i + 1:02d}</span><strong>{e(t)}</strong></li>' for i, (t, d) in enumerate(PROCESS))
+    related = ''.join(f'<li><a href="{link("services/" + r + "/")}">{e(SERVICE_BY_SLUG[r]["name"])} {icon("arrow", 16)}</a></li>' for r in s['related'])
+    body = f'''<section class="svc-hero"><div class="wrap svc-hero__grid">
+  <div class="svc-hero__copy">{crumbs(crumb_items)}{eyebrow(s['name'])}<h1 class="h1">{e(s['h1'])}</h1>
+    <p class="page-hero__lead">{e(s['lead'])}</p>
+    <div class="hero__ctas">{btn('Request an Estimate', link('contact/') + '?service=' + s['slug'])}{tel('btn btn--ghost', ev='service_hero')}</div></div>
+  <div class="svc-hero__media">{img(s['hero'], '(min-width: 960px) 42vw, 100vw', eager=True, cls='svc-hero__img', badge=True)}</div>
+</div></section>
+<section class="section section--tight"><div class="wrap scope">
+  <div>{eyebrow('Scope of work')}<h2 class="h2">What we can help with</h2><ul class="checklist" role="list">{scope}</ul></div>
+  <ul class="benefits" role="list">{bens}</ul>
+</div></section>
+<section class="section section--ivory"><div class="wrap">
+  <div class="section-head">{eyebrow('Our work')}<h2 class="h2">{e(s['name'])} photos from our projects</h2>
+  <p class="section-head__p">Photos are labeled finished or in progress, so you can see the preparation as well as the result.</p></div>
+  {gallery(s['gallery'], 'svc-' + s['slug'])}
+  {vid_html}
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head">{eyebrow('Related projects')}<h2 class="h2">See the full projects</h2></div>
+  {project_cards(s['projects'])}
+</div></section>
+<section class="section section--forest section--tight"><div class="wrap mini-process">
+  <div>{eyebrow('How it works', True)}<h2 class="h2">From first call to final walkthrough</h2></div>
+  <ol class="mini-process__list" role="list">{steps}</ol>
+</div></section>
+{faq_block(s['faq'], f"{s['name']}: common questions")}
+<section class="section section--tight related"><div class="wrap"><h2 class="h3">Related services</h2><ul class="related__list" role="list">{related}</ul></div></section>
+{cta_band(f"Planning {s['short'].lower()} work in Columbus?")}'''
+    svc_schema = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'serviceType': s['name'],
+                  'description': s['desc'], 'provider': {'@type': 'HomeAndConstructionBusiness', 'name': B['brand'], 'telephone': B['phone_e164']},
+                  'areaServed': ['Columbus, OH', 'Franklin County, OH', 'Powell, OH']}
+    if SITE_URL:
+        svc_schema['provider']['@id'] = abs_url('#business')
+    page(path, s['title'], s['desc'], body, schema=[svc_schema, crumb_schema(crumb_items), faq_schema(s['faq'])])
+
+def build_projects_index():
+    ctx.path = 'projects/'; ctx.depth = 1
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Projects', None)])}
+  {eyebrow('Projects')}<h1 class="h1">Remodeling Projects</h1>
+  <p class="page-hero__lead">Real work by our team: finished rooms, work in progress and the preparation behind them. Every photo is labeled so you know exactly what you are looking at.</p></div></section>
+<section class="section section--tight"><div class="wrap">{project_cards(heading_level='h2')}</div></section>
+{cta_band('Have a project like one of these?')}'''
+    page('projects/', 'Remodeling Projects | Diamalaye',
+         'Photos and walkthrough videos of remodeling projects by Diamalaye: kitchens, bathrooms, basements, media walls, accent walls, flooring and interior renovation.',
+         body, schema=crumb_schema([('Home', ''), ('Projects', None)]))
+
+def build_project(p):
+    path = f"projects/{p['slug']}/"
+    ctx.path = path; ctx.depth = 2
+    svc = SERVICE_BY_SLUG[p['service']]
+    crumb_items = [('Home', ''), ('Projects', 'projects/'), (p['name'], None)]
+    visible = ''.join(f'<li>{icon("check", 18)}<span>{e(x)}</span></li>' for x in p['visible'])
+    feature = ''
+    if p.get('before_after'):
+        feature = f'<section class="section section--forest section--tight"><div class="wrap">{eyebrow("Before & after", True)}<h2 class="h2 center">Before and after</h2>{before_after(p)}</div></section>'
+    elif p.get('sequence'):
+        feature = f'<section class="section section--tight"><div class="wrap">{eyebrow("Process documentation")}<h2 class="h2 center">Documenting the work</h2>{sequence(p)}</div></section>'
+    vids = ''.join(video(v) for v in p.get('videos', []))
+    vid_html = f'<div class="video-row video-row--compact">{vids}</div>' if vids else ''
+    others = [x['slug'] for x in PROJECTS if x['slug'] != p['slug'] and x['service'] == p['service']][:2]
+    others += [x['slug'] for x in PROJECTS if x['slug'] != p['slug'] and x['slug'] not in others][:3 - len(others)]
+    body = f'''<section class="svc-hero"><div class="wrap svc-hero__grid">
+  <div class="svc-hero__copy">{crumbs(crumb_items)}<p class="proj-card__tag">{e(svc['name'])} · {e(p['status'])}</p><h1 class="h1">{e(p['name'])}</h1>
+    <p class="page-hero__lead">{e(p['summary'])}</p>
+    <h2 class="h4">What the photos show</h2><ul class="checklist" role="list">{visible}</ul>
+    <div class="hero__ctas">{btn('Request an Estimate', link('contact/') + '?service=' + svc['slug'])}{btn(svc['name'], link('services/' + svc['slug'] + '/'), 'ghost')}</div></div>
+  <div class="svc-hero__media">{img(p['cover'], '(min-width: 960px) 42vw, 100vw', eager=True, cls='svc-hero__img', badge=True)}</div>
+</div></section>
+{feature}
+<section class="section section--ivory"><div class="wrap">
+  <div class="section-head">{eyebrow('Photos')}<h2 class="h2">Project photos</h2></div>
+  {gallery(p['photos'], 'proj-' + p['slug'])}{vid_html}
+</div></section>
+<section class="section"><div class="wrap"><div class="section-head">{eyebrow('More work')}<h2 class="h2">Other projects</h2></div>{project_cards(others)}</div></section>
+{cta_band()}'''
+    desc = f"{p['name']} by Diamalaye Home Remodeling, Columbus, Ohio. {p['summary']}"
+    page(path, f"{p['name']} | Diamalaye Projects", desc[:158], body, schema=crumb_schema(crumb_items), og_image=f"assets/img/{P[p['cover']][0]}-{MEDIA['images'][P[p['cover']][0]]['widths'][-1]}.webp")
+
+def build_about():
+    ctx.path = 'about/'; ctx.depth = 1
+    vals = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in VALUES)
+    steps = ''.join(f'<li class="process__step"><span class="process__n" aria-hidden="true">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(PROCESS))
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('About', None)])}
+  {eyebrow('About Diamalaye')}<h1 class="h1">A Columbus Remodeler Built on Hands-On Experience</h1>
+  <p class="page-hero__lead">18 years of hands-on experience. Serving homeowners since 2020.</p></div></section>
+<section class="section section--tight"><div class="wrap owner__grid">
+  <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}<figcaption>Illustrative portrait of the owner, edited for this preview.</figcaption></figure>
+  <div class="owner__copy prose">
+    <h2 class="h2">Our story</h2>
+    <p>Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
+    <p>The owner has spent 18 years working with his hands in homes and interiors: framing walls, hanging drywall, fitting cabinetry, laying floors and finishing the details. That experience shapes how we work today. We prepare properly, explain clearly and finish carefully.</p>
+    <h2 class="h3">What the name means</h2>
+    <p>Diamalaye carries a meaning close to the owner's heart: <em>peace from the Lord</em>. It is why our promise is about more than a finished room. We want you to feel at peace with the work in your home, from the first conversation to the final walkthrough.</p>
+  </div></div></section>
+<section class="section section--ivory"><div class="wrap">
+  <div class="section-head">{eyebrow('Our values')}<h2 class="h2">What you can expect from us</h2></div>
+  <ul class="values values--grid" role="list">{vals}</ul></div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head">{eyebrow('How we work')}<h2 class="h2">Our remodeling process</h2></div>
+  <ol class="process" role="list">{steps}</ol></div></section>
+<section class="section section--ivory"><div class="wrap">
+  <div class="section-head">{eyebrow('Our work')}<h2 class="h2">See what we have built</h2></div>
+  {project_cards(['interior-renovation', 'white-kitchen-remodel', 'custom-tv-media-wall'])}</div></section>
+{cta_band()}'''
+    page('about/', 'About Diamalaye | Columbus Home Remodeling',
+         'Diamalaye Construction LLC, established in 2020, brings 18 years of hands-on remodeling experience to homeowners in Columbus, Franklin County and Powell, Ohio.',
+         body, schema=crumb_schema([('Home', ''), ('About', None)]))
+
+def build_areas():
+    ctx.path = 'service-areas/'; ctx.depth = 1
+    body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Service Areas', None)])}
+  {eyebrow('Service areas')}<h1 class="h1">Home Remodeling Across Columbus, Franklin County and Powell</h1>
+  <p class="page-hero__lead">Diamalaye Home Remodeling works with homeowners in Columbus and nearby communities. Here is where we currently take on projects.</p></div></section>
+<section class="section section--tight"><div class="wrap areas">
+  <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Columbus, Ohio</h2>
+    <p>We take on projects across the east, north and west sides of Columbus: kitchens, bathrooms, basements, flooring, carpentry and interior remodeling.</p>
+    <p><a class="text-link" href="{link('services/')}">Services in Columbus {icon('arrow', 16)}</a></p></article>
+  <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Franklin County</h2>
+    <p>Beyond the city itself, we serve homeowners throughout Franklin County. Include your ZIP code when you get in touch so we can confirm.</p>
+    <p><a class="text-link" href="{link('contact/')}">Check your address {icon('arrow', 16)}</a></p></article>
+  <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Powell, Ohio</h2>
+    <p>We also work with homeowners in Powell, north of Columbus, on remodeling, basement and finishing projects.</p>
+    <p><a class="text-link" href="{link('contact/')}">Request an estimate in Powell {icon('arrow', 16)}</a></p></article>
+</div></section>
+<section class="section section--ivory"><div class="wrap narrow-center">
+  {eyebrow('Nearby?')}<h2 class="h2">Not sure if we cover your area?</h2>
+  <p>Send your ZIP code with a short description of your project. If your home is outside the area we serve, we will tell you straight away.</p>
+  <div class="hero__ctas center">{btn('Request an Estimate', link('contact/'))}{tel('btn btn--ghost', ev='areas')}</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head">{eyebrow('Services')}<h2 class="h2">What we do in Greater Columbus</h2></div>{service_cards()}</div></section>
+{cta_band()}'''
+    page('service-areas/', 'Service Areas: Columbus, Franklin County & Powell | Diamalaye',
+         'Diamalaye Home Remodeling serves Columbus (east, north and west sides), Franklin County and Powell, Ohio. Check your area and request an estimate.',
+         body, schema=[business_schema(), crumb_schema([('Home', ''), ('Service Areas', None)])])
+
+def build_contact():
+    ctx.path = 'contact/'; ctx.depth = 1
+    svc_opts = ''.join(f'<option value="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
+    time_opts = ''.join(f'<option>{e(t)}</option>' for t in TIMEFRAMES)
+    bud_opts = ''.join(f'<option>{e(b)}</option>' for b in BUDGETS)
+    netlify_attrs = 'data-netlify="true" netlify-honeypot="company_website"' if FORM_MODE == 'netlify' else ''
+    demo_note = ('<p class="form-mode" role="note"><strong>Demo mode.</strong> Requests are saved only in this browser so you can see them in the owner dashboard. '
+                 'Nothing is emailed or texted.</p>') if FORM_MODE == 'demo' else ''
+    body = f'''<section class="page-hero page-hero--compact"><div class="wrap">{crumbs([('Home', ''), ('Request an Estimate', None)])}
+  {eyebrow('Request an estimate')}<h1 class="h1">Tell Us About Your Project</h1>
+  <p class="page-hero__lead">Three short steps. Photos are optional but help us understand your space before we talk. No account needed.</p></div></section>
+<section class="section section--tight"><div class="wrap estimate">
+  <div class="estimate__form-wrap">
+  {demo_note}
+  <form class="est-form" name="estimate" method="POST" action="{link('contact/')}?sent=1" enctype="multipart/form-data" {netlify_attrs} data-estimate-form novalidate>
+    <input type="hidden" name="form-name" value="estimate">
+    <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+    <ol class="steps" aria-label="Form progress" data-steps>
+      <li class="is-current"><span>1</span> Project</li><li><span>2</span> Details</li><li><span>3</span> Contact</li></ol>
+
+    <fieldset class="step" data-step="1"><legend class="h3">Your project</legend>
+      <div class="field"><label for="f-service">Type of project <span class="req">required</span></label>
+        <select id="f-service" name="service" required><option value="">Choose a service</option>{svc_opts}<option value="other">Something else</option></select></div>
+      <div class="field"><label for="f-desc">Describe the project <span class="req">required</span></label>
+        <p class="hint" id="f-desc-hint">What would you like to change? Room sizes or rough measurements help.</p>
+        <textarea id="f-desc" name="description" rows="5" required minlength="15" maxlength="2000" aria-describedby="f-desc-hint"></textarea></div>
+      <div class="field"><label for="f-zip">ZIP code or city <span class="req">required</span></label>
+        <input id="f-zip" name="location" required maxlength="60" autocomplete="postal-code"></div>
+    </fieldset>
+
+    <fieldset class="step" data-step="2"><legend class="h3">A few details <span class="opt">(optional)</span></legend>
+      <div class="field-row">
+        <div class="field"><label for="f-budget">Budget range</label><select id="f-budget" name="budget"><option value="">Prefer not to say</option>{bud_opts}</select></div>
+        <div class="field"><label for="f-time">Desired timeframe</label><select id="f-time" name="timeframe"><option value="">No preference</option>{time_opts}</select></div>
+      </div>
+      <div class="field"><label for="f-photos">Photos of the space</label>
+        <p class="hint" id="f-photos-hint">Up to 5 photos, JPG, PNG, WebP or HEIC, 8 MB in total.</p>
+        <input id="f-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple aria-describedby="f-photos-hint">
+        <ul class="file-list" data-file-list aria-live="polite"></ul></div>
+    </fieldset>
+
+    <fieldset class="step" data-step="3"><legend class="h3">How can we reach you?</legend>
+      <div class="field"><label for="f-name">Full name <span class="req">required</span></label><input id="f-name" name="name" required maxlength="80" autocomplete="name"></div>
+      <div class="field-row">
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="f-contact-hint"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="f-contact-hint"></div>
+      </div>
+      <p class="hint" id="f-contact-hint">Please give a phone number or an email address, or both.</p>
+      <fieldset class="field radios"><legend>Preferred contact method</legend>
+        <label><input type="radio" name="preferred_contact" value="Phone call" checked> Phone call</label>
+        <label><input type="radio" name="preferred_contact" value="Text message"> Text message</label>
+        <label><input type="radio" name="preferred_contact" value="Email"> Email</label></fieldset>
+      <div class="field check"><label><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by Diamalaye Home Remodeling about this request. <span class="req">required</span></label>
+        <p class="hint">We use your details only to respond to this request. See our <a href="{link('privacy/')}">privacy notice</a>.</p></div>
+    </fieldset>
+
+    <div class="form-error" data-form-error role="alert" hidden></div>
+    <div class="form-nav">
+      <button type="button" class="btn btn--ghost" data-prev hidden>Back</button>
+      <button type="button" class="btn btn--primary" data-next>Continue{icon('arrow', 18)}</button>
+      <button type="submit" class="btn btn--primary" data-submit>Send request{icon('arrow', 18)}</button>
+    </div>
+  </form>
+  <div class="form-success" data-form-success hidden tabindex="-1">
+    <span class="form-success__icon">{icon('check', 30)}</span>
+    <h2 class="h3" data-success-h>Thank you. Your request was received.</h2>
+    <p data-success-p>We will contact you using your preferred method.</p>
+    <p><a class="text-link" href="{link('projects/')}">Browse our projects while you wait {icon('arrow', 16)}</a></p>
+  </div>
+  </div>
+  <aside class="estimate__aside" aria-label="Other ways to reach us">
+    <h2 class="h3">Prefer to talk?</h2>
+    <p>Call or text and tell us about your project.</p>
+    <p>{tel('aside-link', ev='contact_aside')}</p>
+    <p><a class="aside-link" href="mailto:{B['email']}">{icon('mail', 18)}<span>{B['email']}</span></a></p>
+    <h3 class="h4">Service area</h3><p>{e(B['coverage_line'])}</p>
+    <h3 class="h4">What happens next</h3>
+    <ol class="aside-steps">{''.join(f'<li>{e(t)}</li>' for t, d in PROCESS[:3])}</ol>
+  </aside>
+</div></section>'''
+    page('contact/', 'Request an Estimate | Diamalaye Home Remodeling',
+         'Request a remodeling estimate from Diamalaye Home Remodeling in Columbus, Ohio. Describe your project, add photos and choose how we contact you.',
+         body, schema=crumb_schema([('Home', ''), ('Request an Estimate', None)]))
+
+def build_privacy():
+    ctx.path = 'privacy/'; ctx.depth = 1
+    body = f'''<section class="page-hero page-hero--compact"><div class="wrap">{crumbs([('Home', ''), ('Privacy', None)])}<h1 class="h1">Privacy Notice</h1></div></section>
+<section class="section section--tight"><div class="wrap wrap--narrow prose">
+<p><em>Draft for owner review before launch.</em></p>
+<h2 class="h3">What we collect</h2><p>When you request an estimate, we collect the details you choose to send: your name, phone number and/or email address, preferred contact method, ZIP code or city, project description, optional budget range and timeframe, and any photos you upload.</p>
+<h2 class="h3">How we use it</h2><p>We use these details only to respond to your request, discuss your project and prepare an estimate. We do not sell your information.</p>
+<h2 class="h3">Analytics</h2><p>If analytics are enabled on this site, they load only after you accept them. Analytics record page visits and actions such as starting a call or sending a request. They do not receive your name, contact details, project description or photos.</p>
+<h2 class="h3">Storage and access</h2><p>Estimate requests are stored with our website provider and are accessible only to the business owner. Photos you upload are kept private and used only to understand your project.</p>
+<h2 class="h3">Your choices</h2><p>To ask what we hold about you, or to have your request deleted, contact {e(B['legal'])} at <a href="mailto:{B['email']}">{B['email']}</a> or {B['phone_display']}.</p>
+</div></section>'''
+    page('privacy/', 'Privacy Notice | Diamalaye Home Remodeling', 'How Diamalaye Home Remodeling handles the information you send with an estimate request.', body)
+
+def build_404():
+    ctx.path = '404.html'; ctx.depth = 0; ctx.absolute = LINK_MODE == 'pretty'
+    body = f'''<section class="page-hero"><div class="wrap narrow-center">{eyebrow('Page not found')}<h1 class="h1">This page is not here</h1>
+<p class="page-hero__lead">The link may be old or mistyped. These pages can help:</p>
+<div class="hero__ctas center">{btn('Home', link(''), 'ghost', None)}{btn('Services', link('services/'), 'ghost', None)}{btn('Request an Estimate', link('contact/'))}</div></div></section>'''
+    page('404.html', 'Page not found | Diamalaye', 'Page not found.', body, noindex=True)
+    ctx.absolute = False
+
+def build_dashboard():
+    ctx.path = 'dashboard/'; ctx.depth = 1
+    svc_opts = ''.join(f'<option value="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
+    if not DEMO_DASHBOARD:
+        body = '''<section class="page-hero"><div class="wrap narrow-center"><h1 class="h1">Owner dashboard</h1>
+<p class="page-hero__lead">The production dashboard needs server-backed storage, sign-in and notifications. It is not configured on this deployment. See README, “Production dashboard”.</p></div></section>'''
+        page('dashboard/', 'Owner Dashboard | Diamalaye', 'Private owner dashboard.', body, noindex=True)
+        return
+    photo_list = json.dumps([{'key': P[k][0], 'alt': P[k][1], 'stage': P[k][2], 'src': full_src(k)} for k in P if k != 'owner'])
+    review_svcs = json.dumps({s['slug']: s['name'] for s in SERVICES})
+    body = f'''<div class="dash" data-dashboard>
+<div class="dash-gate" data-gate>
+  <div class="dash-gate__card">
+    <img src="{asset('brand/diamalaye-shield.svg')}" alt="" width="64" height="72">
+    <h1 class="h2">Owner dashboard</h1>
+    <p class="dash-warn"><strong>Demo preview.</strong> All records here are synthetic examples plus any estimate requests you submit in this browser. Data is stored only in this browser (localStorage), has no sign-in, and is not shared with anyone. Production use requires server-backed storage, owner sign-in and notifications.</p>
+    <button type="button" class="btn btn--primary" data-enter>Open demo dashboard{icon('arrow', 18)}</button>
+  </div>
+</div>
+<div class="dash-app" data-app hidden>
+  <aside class="dash-side">
+    <img class="dash-side__logo" src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="Diamalaye Home Remodeling" width="1075" height="375">
+    <nav aria-label="Dashboard"><ul role="list" class="dash-tabs">
+      <li><button type="button" data-tab="leads" aria-current="true">Leads</button></li>
+      <li><button type="button" data-tab="reminders">Reminders</button></li>
+      <li><button type="button" data-tab="estimates">Estimates</button></li>
+      <li><button type="button" data-tab="photos">Photos</button></li>
+      <li><button type="button" data-tab="reviews">Review requests</button></li>
+      <li><button type="button" data-tab="metrics">Metrics</button></li>
+      <li><button type="button" data-tab="data">Data</button></li>
+    </ul></nav>
+    <p class="dash-side__demo">DEMO DATA · browser only</p>
+  </aside>
+  <div class="dash-main">
+    <p class="dash-banner" role="note">Demo preview: synthetic records, stored only in this browser. Not a live system.</p>
+
+    <section data-panel="leads" aria-labelledby="leads-h">
+      <div class="dash-head"><h1 id="leads-h" class="h2">Lead inbox</h1>
+        <div class="dash-tools"><label class="sr-only" for="q">Search leads</label><input id="q" type="search" placeholder="Search name, ZIP, notes" data-search>
+        <label class="sr-only" for="fs">Filter by status</label><select id="fs" data-filter-status><option value="">All statuses</option></select>
+        <label class="sr-only" for="fsv">Filter by service</label><select id="fsv" data-filter-service><option value="">All services</option>{svc_opts}<option value="other">Something else</option></select></div></div>
+      <div class="dash-split"><ul class="lead-list" role="list" data-lead-list></ul><div class="lead-detail" data-lead-detail><p class="muted">Select a lead to see details.</p></div></div>
+    </section>
+
+    <section data-panel="reminders" hidden aria-labelledby="rem-h"><div class="dash-head"><h1 id="rem-h" class="h2">Reminders</h1></div><ul class="rem-list" role="list" data-rem-list></ul></section>
+
+    <section data-panel="estimates" hidden aria-labelledby="est-h"><div class="dash-head"><h1 id="est-h" class="h2">Estimate drafts</h1>
+      <div class="dash-tools"><label for="est-lead">For lead</label><select id="est-lead" data-est-lead></select><button type="button" class="btn btn--primary btn--sm" data-est-new>New draft</button></div></div>
+      <div data-est-editor></div></section>
+
+    <section data-panel="photos" hidden aria-labelledby="ph-h"><div class="dash-head"><h1 id="ph-h" class="h2">Project photos</h1>
+      <div class="dash-tools"><label class="btn btn--ghost btn--sm">{icon('camera', 18)} Add photos<input type="file" accept="image/*" multiple data-photo-add class="sr-only"></label></div></div>
+      <p class="muted">Mark which photos are approved for the website and add notes for each. New photos you add are kept in this browser only.</p>
+      <ul class="photo-grid" role="list" data-photo-grid></ul></section>
+
+    <section data-panel="reviews" hidden aria-labelledby="rv-h"><div class="dash-head"><h1 id="rv-h" class="h2">Review request drafts</h1></div>
+      <p class="muted">Ask completed customers for an honest Google review. Never offer incentives or ask only happy customers. Messages open in your phone's text or email app; nothing is sent automatically.</p>
+      <div data-review-panel></div></section>
+
+    <section data-panel="metrics" hidden aria-labelledby="mt-h"><div class="dash-head"><h1 id="mt-h" class="h2">Metrics</h1></div><div data-metrics></div></section>
+
+    <section data-panel="data" hidden aria-labelledby="dt-h"><div class="dash-head"><h1 id="dt-h" class="h2">Data controls</h1></div>
+      <div class="data-actions">
+        <button type="button" class="btn btn--ghost" data-export="json">Export all (JSON)</button>
+        <button type="button" class="btn btn--ghost" data-export="csv">Export leads (CSV)</button>
+        <button type="button" class="btn btn--ghost" data-reset>Reset demo data</button>
+        <button type="button" class="btn btn--danger" data-wipe>Delete all data in this browser</button></div>
+      <p class="muted">Deleting a single lead is available in its detail view.</p></section>
+  </div>
+</div>
+</div>
+<script>window.DHR_PHOTOS={photo_list};window.DHR_SERVICES={review_svcs};</script>'''
+    page('dashboard/', 'Owner Dashboard (demo) | Diamalaye', 'Private owner dashboard.', body, noindex=True, body_cls='page-dash', scripts=('site', 'dashboard'))
+
+# ------------------------------------------------------------------ static files
+def write_static():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    shutil.copytree(ROOT / 'public', DIST)
+    (DIST / 'assets/css').mkdir(parents=True, exist_ok=True)
+    (DIST / 'assets/js').mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / 'src/site.css', DIST / 'assets/css/site.css')
+    for js in ['site.js', 'dashboard.js']:
+        shutil.copy(ROOT / 'src' / js, DIST / 'assets/js' / js)
+    # Reverse (light-on-dark) horizontal logo: recolor the wordmark group only.
+    svg = (ROOT / 'public/brand/diamalaye-horizontal.svg').read_text()
+    head, sep, tail = svg.partition('<g transform="translate(350,-255)">')
+    tail = tail.replace('fill="#0E4B2F"', 'fill="#F9F7EE"', 1).replace('fill="#477D50"', 'fill="#BFE6D1"', 1)
+    (DIST / 'brand/diamalaye-horizontal-reverse.svg').write_text(head + sep + tail)
+
+def write_seo_files():
+    if PROD:
+        robots = 'User-agent: *\nAllow: /\nDisallow: /dashboard/\n'
+        if SITE_URL:
+            robots += f'\nSitemap: {SITE_URL}/sitemap.xml\n'
+    else:
+        robots = 'User-agent: *\nDisallow: /\n'
+    (DIST / 'robots.txt').write_text(robots)
+    if SITE_URL:
+        urls = ''.join(f'<url><loc>{abs_url(p)}</loc></url>' for p in pages_built if not p.startswith('dashboard'))
+        (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    hdr = ['/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin',
+           '  Permissions-Policy: camera=(), microphone=(), geolocation=()', '  X-Frame-Options: SAMEORIGIN']
+    if not PROD:
+        hdr.append('  X-Robots-Tag: noindex, nofollow')
+    hdr += ['/dashboard/*', '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-store',
+            '/assets/*', '  Cache-Control: public, max-age=604800']
+    (DIST / '_headers').write_text('\n'.join(hdr) + '\n')
+
+def main():
+    write_static()
+    build_home(); build_services_index()
+    for s in SERVICES:
+        build_service(s)
+    build_projects_index()
+    for p in PROJECTS:
+        build_project(p)
+    build_about(); build_areas(); build_contact(); build_privacy(); build_404(); build_dashboard()
+    write_seo_files()
+    print(f'Built {len(pages_built)} indexable pages + 404 + dashboard into {DIST} (env={ENV}, form={FORM_MODE}, links={LINK_MODE}, site_url={SITE_URL or "unset"})')
+    if PROD and not SITE_URL:
+        print('WARNING: SITE_URL is not set: no canonical URLs or sitemap were generated.')
+
+if __name__ == '__main__':
+    main()

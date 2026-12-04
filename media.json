@@ -1,0 +1,446 @@
+{
+ "images": {
+  "basement-flooring/basement-flooring-reverse-view": {
+   "w": 768,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  },
+  "basement-flooring/basement-flooring-wide-view": {
+   "w": 768,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  },
+  "basement-flooring/basement-hallway-flooring": {
+   "w": 768,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  },
+  "basement-flooring/basement-wet-bar-and-flooring": {
+   "w": 768,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  },
+  "bathroom/double-vanity-and-mirror": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/shower-backer-board-preparation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/tiled-shower-alternate-view": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/tiled-shower-and-niche": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/tub-surround-panel-handling": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/tub-surround-panel-positioning": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/tub-surround-work": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/tub-wall-exposed-framing": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/tub-wall-exposed-insulation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "bathroom/vanity-faucet-installation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "custom-carpentry/geometric-wall-molding-installation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/metal-framing-work-detail": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "framing/metal-stud-framing-installation": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "kitchen/kitchen-remodel-after": {
+   "w": 1600,
+   "h": 1200,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "kitchen/kitchen-remodel-before": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "media-wall/media-wall-backing-installation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "media-wall/media-wall-finishing-work": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "media-wall/media-wall-near-completion": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "media-wall/media-wall-panel-installation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "owner/owner-branded-portrait": {
+   "w": 1199,
+   "h": 1312,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "interior-renovation/interior-renovation-ceiling-grid-installation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "interior-renovation/interior-renovation-ceiling-tile-fitting": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "interior-renovation/interior-renovation-drywall-fitting": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "interior-renovation/interior-renovation-drywall-hanging": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "interior-renovation/interior-renovation-finished-open-space": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "interior-renovation/interior-renovation-floor-track-fastening": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "interior-renovation/interior-renovation-floor-track-layout": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "interior-renovation/interior-renovation-stud-wall-framing": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "fluted-wall/fluted-wall-panel-adhesive": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "plank-flooring/plank-flooring-installation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-01-demolition": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-02-open-framing": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-03-shower-base": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-05-wall-tile-setting": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-06-grout-cleanup": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-08-toilet-and-vanity": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-10-shower-head": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "shower-remodel/shower-remodel-12-glass-door": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "panel-bathroom/panel-bathroom-black-gold-walls": {
+   "w": 576,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  },
+  "panel-bathroom/panel-bathroom-panel-installation": {
+   "w": 576,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  }
+ },
+ "videos": {
+  "basement-hallway-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 37.9,
+   "bytes": 3516355
+  },
+  "bathroom-double-vanity-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 28.7,
+   "bytes": 3189934
+  },
+  "fluted-wall-walkthrough": {
+   "w": 576,
+   "h": 1024,
+   "duration": 10.5,
+   "bytes": 891656
+  },
+  "interior-renovation-walkthrough": {
+   "w": 576,
+   "h": 1024,
+   "duration": 7.3,
+   "bytes": 586944
+  },
+  "panel-bathroom-installation": {
+   "w": 576,
+   "h": 1024,
+   "duration": 16.2,
+   "bytes": 2649981
+  },
+  "panel-bathroom-walkthrough": {
+   "w": 576,
+   "h": 1024,
+   "duration": 22.9,
+   "bytes": 3999862
+  },
+  "plank-flooring-walkthrough": {
+   "w": 576,
+   "h": 1024,
+   "duration": 33.1,
+   "bytes": 2811471
+  },
+  "shower-remodel-glass-door": {
+   "w": 576,
+   "h": 1024,
+   "duration": 5.6,
+   "bytes": 460940
+  },
+  "tub-surround-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 18.4,
+   "bytes": 2554710
+  },
+  "tub-surround-work-in-progress": {
+   "w": 512,
+   "h": 910,
+   "duration": 16.2,
+   "bytes": 1493358
+  }
+ }
+}

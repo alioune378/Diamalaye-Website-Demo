@@ -1,0 +1,7 @@
+dist/
+dist-*/
+__pycache__/
+.DS_Store
+.env
+tests/*.png
+tests/results.json

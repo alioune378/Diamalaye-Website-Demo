@@ -1,0 +1,27 @@
+# Netlify build settings for Diamalaye Home Remodeling.
+# Set SITE_ENV / SITE_URL / GA4_ID in Site settings → Environment variables (see .env.example).
+[build]
+  command = "python3 build.py"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+# Deploy previews and branch deploys are always non-production (noindex + demo form + preview ribbon).
+[context.deploy-preview.environment]
+  SITE_ENV = "staging"
+[context.branch-deploy.environment]
+  SITE_ENV = "staging"
+
+# Production dashboard protection (requires Netlify Identity with an "owner" role, or replace with another auth provider):
+# [[redirects]]
+#   from = "/dashboard/*"
+#   to = "/dashboard/:splat"
+#   status = 200
+#   force = true
+#   conditions = {Role = ["owner"]}
+# [[redirects]]
+#   from = "/dashboard/*"
+#   to = "/"
+#   status = 302
+#   force = true
