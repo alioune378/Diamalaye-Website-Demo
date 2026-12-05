@@ -371,6 +371,10 @@ section:not(.vsec) .vgal { margin-top: 36px; }
 .area { background: var(--paper); padding: 30px; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 .area__icon { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--mint-soft); color: var(--forest); margin-bottom: 14px; }
 @media (max-width: 900px) { .areas { grid-template-columns: 1fr; } }
+.suburbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.suburbs--home { margin-top: 16px; }
+.suburbs--home li { background: var(--paper); box-shadow: var(--shadow); }
+.suburbs li { background: var(--mint-soft); color: var(--forest); font-weight: 600; font-size: .9rem; padding: 5px 12px; border-radius: 999px; }
 
 /* scope */
 .scope { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); }
