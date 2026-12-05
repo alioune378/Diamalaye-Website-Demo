@@ -13,8 +13,8 @@ BUSINESS = {
     'email': 'Medouneane34@gmail.com',
     'founded': '2020',
     'experience': '18 years of hands-on experience',
-    'coverage': ['Columbus (east, north and west sides)', 'Franklin County', 'Powell'],
-    'coverage_line': 'Columbus, Franklin County and Powell, Ohio',
+    'coverage': ['Columbus (east, north and west sides)', 'Franklin County', 'Dublin, Hilliard and Powell'],
+    'coverage_line': 'Columbus, Franklin County, Dublin, Hilliard and Powell, Ohio',
 }
 
 # ZIP codes the quick checker treats as "in our usual service area": Columbus, Franklin County
@@ -420,7 +420,7 @@ SERVICE_OPTION_LABELS = {
 TRUST = [
     ('18 years', 'of hands-on experience'),
     ('Established 2020', 'Diamalaye Construction LLC'),
-    ('Greater Columbus', 'Columbus, Franklin County & Powell'),
+    ('Greater Columbus', 'Columbus, Dublin, Hilliard & Powell'),
     ('Real project photos', 'Every photo here shows our own work'),
 ]
 
@@ -442,7 +442,7 @@ VALUES = [
 ]
 
 HOME_FAQ = [
-    ('Which areas do you serve?', 'We serve Columbus, including the east, north and west sides, Franklin County and Powell, Ohio. If you are nearby and not sure, include your ZIP code in your request and we will let you know.'),
+    ('Which areas do you serve?', 'We serve Columbus, including the east, north and west sides, Franklin County and nearby suburbs such as Dublin, Hilliard and Powell, Ohio. If you are nearby and not sure, include your ZIP code in your request and we will let you know.'),
     ('What kinds of projects do you take on?', 'Kitchen remodeling, bathroom work, basement finishing, flooring, custom carpentry and accent walls, TV media walls, framing, drywall and painting.'),
     ('How long has Diamalaye been in business?', 'Diamalaye Construction LLC was established in 2020. The owner brings 18 years of hands-on experience in construction and remodeling.'),
     ('How do I request an estimate?', 'Use the estimate request form or call (614) 805-3345. Photos of the space help us understand your project before we talk.'),

@@ -183,6 +183,8 @@ def business_schema():
         'foundingDate': B['founded'],
         'areaServed': [{'@type': 'City', 'name': 'Columbus', 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}},
                        {'@type': 'AdministrativeArea', 'name': 'Franklin County, Ohio'},
+                       {'@type': 'City', 'name': 'Dublin', 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}},
+                       {'@type': 'City', 'name': 'Hilliard', 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}},
                        {'@type': 'City', 'name': 'Powell', 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}}],
         'knowsAbout': [s['name'] for s in SERVICES],
         'slogan': 'Building Better Homes. Bringing Peace of Mind.',
@@ -547,7 +549,7 @@ def build_service(s):
 {cta_band(f"Planning {s['short'].lower()} work in Columbus?")}'''
     svc_schema = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'serviceType': s['name'],
                   'description': s['desc'], 'provider': {'@type': 'HomeAndConstructionBusiness', 'name': B['brand'], 'telephone': B['phone_e164']},
-                  'areaServed': ['Columbus, OH', 'Franklin County, OH', 'Powell, OH']}
+                  'areaServed': ['Columbus, OH', 'Franklin County, OH', 'Dublin, OH', 'Hilliard, OH', 'Powell, OH']}
     if SITE_URL:
         svc_schema['provider']['@id'] = abs_url('#business')
     page(path, s['title'], s['desc'], body, schema=[svc_schema, crumb_schema(crumb_items), faq_schema(s['faq'])])
@@ -621,13 +623,13 @@ def build_about():
   {project_cards(['interior-renovation', 'white-kitchen-remodel', 'custom-tv-media-wall'])}</div></section>
 {cta_band()}'''
     page('about/', 'About Diamalaye | Columbus Home Remodeling',
-         'Diamalaye Construction LLC, established in 2020, brings 18 years of hands-on remodeling experience to homeowners in Columbus, Franklin County and Powell, Ohio.',
+         'Diamalaye Construction LLC, established in 2020, brings 18 years of hands-on remodeling experience to homeowners in Columbus, Franklin County, Dublin, Hilliard and Powell, Ohio.',
          body, schema=crumb_schema([('Home', ''), ('About', None)]))
 
 def build_areas():
     ctx.path = 'service-areas/'; ctx.depth = 1
     body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Service Areas', None)])}
-  {eyebrow('Service areas')}<h1 class="h1">Home Remodeling Across Columbus, Franklin County and Powell</h1>
+  {eyebrow('Service areas')}<h1 class="h1">Home Remodeling Across Columbus, Dublin, Hilliard and Powell</h1>
   <p class="page-hero__lead">Diamalaye Home Remodeling works with homeowners in Columbus and nearby communities. Here is where we currently take on projects.</p>
   {zip_check('areas')}</div></section>
 <section class="section section--tight"><div class="wrap areas">
@@ -637,9 +639,9 @@ def build_areas():
   <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Franklin County</h2>
     <p>Beyond the city itself, we serve homeowners throughout Franklin County. Include your ZIP code when you get in touch so we can confirm.</p>
     <p><a class="text-link" href="{link('contact/')}">Check your address {icon('arrow', 16)}</a></p></article>
-  <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Powell, Ohio</h2>
-    <p>We also work with homeowners in Powell, north of Columbus, on remodeling, basement and finishing projects.</p>
-    <p><a class="text-link" href="{link('contact/')}">Request an estimate in Powell {icon('arrow', 16)}</a></p></article>
+  <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Dublin, Hilliard and Powell</h2>
+    <p>We also take on projects in the suburbs around Columbus, including Dublin, Hilliard and Powell: remodeling, basements, flooring and finishing work.</p>
+    <p><a class="text-link" href="{link('contact/')}">Request an estimate in your suburb {icon('arrow', 16)}</a></p></article>
 </div></section>
 <section class="section section--ivory"><div class="wrap narrow-center">
   {eyebrow('Nearby?')}<h2 class="h2">Not sure if we cover your area?</h2>
@@ -647,8 +649,8 @@ def build_areas():
   <div class="hero__ctas center">{btn('Request an Estimate', link('contact/'))}{tel('btn btn--ghost', ev='areas')}</div></div></section>
 <section class="section"><div class="wrap"><div class="section-head">{eyebrow('Services')}<h2 class="h2">What we do in Greater Columbus</h2></div>{service_cards()}</div></section>
 {cta_band()}'''
-    page('service-areas/', 'Service Areas: Columbus, Franklin County & Powell | Diamalaye',
-         'Diamalaye Home Remodeling serves Columbus (east, north and west sides), Franklin County and Powell, Ohio. Check your area and request an estimate.',
+    page('service-areas/', 'Service Areas: Columbus, Dublin, Hilliard & Powell | Diamalaye',
+         'Diamalaye Home Remodeling serves Columbus (east, north and west sides), Franklin County, Dublin, Hilliard and Powell, Ohio. Check your area and request an estimate.',
          body, schema=[business_schema(), crumb_schema([('Home', ''), ('Service Areas', None)])])
 
 def build_contact():
