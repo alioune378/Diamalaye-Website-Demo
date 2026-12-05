@@ -468,7 +468,7 @@ def build_home():
     <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}
       <figcaption>{OWNER_CAPTION}</figcaption></figure>
     <div class="owner__copy">{eyebrow('Meet the owner')}<h2 id="owner-h" class="h2">Meet {e(B['owner_name'])}, the hands behind Diamalaye</h2>
-      <p class="owner__lead">{e(B['owner_name'])} founded Diamalaye Construction LLC in 2020, building on 18 years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
+      <p class="owner__lead">{e(B['owner_first'])} founded Diamalaye Construction LLC in 2020, building on 18 years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
       <ul class="values" role="list">{vals}</ul>
       <p><a class="text-link" href="{link('about/')}">More about Diamalaye {icon('arrow', 16)}</a></p></div>
   </div>
@@ -609,7 +609,7 @@ def build_about():
     <p>Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
     <p>{e(B['owner_name'])}, our owner, has spent 18 years working with his hands in homes and interiors: framing walls, hanging drywall, fitting cabinetry, laying floors and finishing the details. That experience shapes how we work today. We prepare properly, explain clearly and finish carefully.</p>
     <h2 class="h3">What the name means</h2>
-    <p>Diamalaye carries a meaning close to {e(B['owner_name'])}'s heart: <em>peace from the Lord</em>. It is why our promise is about more than a finished room. We want you to feel at peace with the work in your home, from the first conversation to the final walkthrough.</p>
+    <p>Diamalaye carries a meaning close to {e(B['owner_first'])}'s heart: <em>peace from the Lord</em>. It is why our promise is about more than a finished room. We want you to feel at peace with the work in your home, from the first conversation to the final walkthrough.</p>
   </div></div></section>
 <section class="section section--ivory"><div class="wrap">
   <div class="section-head">{eyebrow('Our values')}<h2 class="h2">What you can expect from us</h2></div>

@@ -11,7 +11,8 @@ BUSINESS = {
     'phone_display': '(614) 805-3345',
     'phone_e164': '+16148053345',
     'email': 'Medouneane34@gmail.com',
-    'owner_name': 'Medoune',   # first name only until his full name is confirmed
+    'owner_name': 'Medoune Hane',
+    'owner_first': 'Medoune',
     'founded': '2020',
     'experience': '18 years of hands-on experience',
     'coverage': ['Columbus (east, north and west sides)', 'Franklin County', 'Nearby suburbs from Dublin to Pickerington'],
@@ -98,7 +99,7 @@ P = {
     'cab_upper': ('cabinet-install/cabinet-install-01-upper-cabinets', 'Craftsperson fastening an oak upper cabinet beneath a vaulted ceiling', 'in-progress'),
     'cab_level': ('cabinet-install/cabinet-install-02-leveling', 'Craftsperson securing an upper cabinet above a run of new base cabinets', 'in-progress'),
     'cab_run': ('cabinet-install/cabinet-install-03-wall-run', 'Row of new oak upper cabinets installed along a kitchen wall', 'in-progress'),
-    'owner': ('owner/owner-installing-flooring', 'Medoune, owner of Diamalaye Home Remodeling, installing wood-look plank flooring beside a picture-frame molding wall', 'in-progress'),
+    'owner': ('owner/owner-installing-flooring', 'Medoune Hane, owner of Diamalaye Home Remodeling, installing wood-look plank flooring beside a picture-frame molding wall', 'in-progress'),
 }
 
 # key -> (file stem, accessible description, short project title shown under the thumbnail)
