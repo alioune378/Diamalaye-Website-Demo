@@ -40,9 +40,13 @@ PUBLISH = {
                        'shower-remodel-05-wall-tile-setting', 'shower-remodel-06-grout-cleanup', 'shower-remodel-10-shower-head',
                        'shower-remodel-12-glass-door', 'shower-remodel-08-toilet-and-vanity'},
     'panel-bathroom': None,  # stills taken from the owner's walkthrough video
+    # Dec 4 (late): sharper originals of the kitchen pair replace the master versions;
+    # media_src/held/ (AI-edited images, commercial site, new-build site, electrical) is never published.
+    'kitchen': None, 'basement-flooring': None, 'gray-vanity': None, 'basement-framing': None,
+    'garage': None, 'cabinet-install': None,
 }
 for group, keep in PUBLISH.items():
-    for f in sorted((ROOT / 'media_src' / group).glob('*.jpg')):
+    for f in sorted((ROOT / 'media_src' / group).glob('*.[jp][pn]g')):
         if keep is None or f.stem in keep:
             variants(f, group, f.stem)
 
@@ -53,7 +57,8 @@ UNREVIEWED = {'bathroom-walkthrough-01', 'bathroom-walkthrough-02', 'project-vid
 videos = {p.stem: p for p in (MASTER / 'video').glob('*.mp4') if p.stem not in UNREVIEWED}
 videos['interior-renovation-walkthrough'] = ROOT / 'media_src/interior-renovation-walkthrough.mov'
 for name in ['plank-flooring-walkthrough.mov', 'fluted-wall-walkthrough.mp4', 'shower-remodel-glass-door.mp4',
-             'panel-bathroom-walkthrough.mp4', 'panel-bathroom-installation.mp4']:
+             'panel-bathroom-walkthrough.mp4', 'panel-bathroom-installation.mp4',
+             'basement-block-wall-framing.mov', 'garage-epoxy-floor-coating.mp4']:
     videos[Path(name).stem] = ROOT / 'media_src/videos' / name
 vmeta = {}
 for stem, src in sorted(videos.items()):

@@ -8,6 +8,7 @@ PICK = {
     'fluted-wall-walkthrough': (.12, .60), 'panel-bathroom-installation': (.28, .40), 'basement-hallway-walkthrough': (.60, .58),
     'tub-surround-work-in-progress': (.12, .50), 'plank-flooring-walkthrough': (.76, .55), 'interior-renovation-walkthrough': (.44, .45),
     'tub-surround-walkthrough': (.28, .55),
+    'basement-block-wall-framing': (.45, .50), 'garage-epoxy-floor-coating': (.85, .52),
 }
 m = json.load(open(f'{ROOT}/media.json'))['videos']
 for stem, (frac, fy) in PICK.items():

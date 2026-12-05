@@ -144,21 +144,21 @@
    ]
   },
   "kitchen/kitchen-remodel-after": {
-   "w": 1600,
-   "h": 1200,
+   "w": 1448,
+   "h": 1086,
    "widths": [
     480,
     800,
-    1200,
-    1600
+    1200
    ]
   },
   "kitchen/kitchen-remodel-before": {
-   "w": 900,
-   "h": 1600,
+   "w": 1448,
+   "h": 1086,
    "widths": [
     480,
-    800
+    800,
+    1200
    ]
   },
   "media-wall/media-wall-backing-installation": {
@@ -379,6 +379,170 @@
    "widths": [
     480
    ]
+  },
+  "basement-flooring/basement-bar-and-ceiling-view": {
+   "w": 1448,
+   "h": 1086,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "gray-vanity/gray-vanity-01-opened-wall": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "gray-vanity/gray-vanity-02-rough-in": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "gray-vanity/gray-vanity-03-rough-in-detail": {
+   "w": 1600,
+   "h": 1200,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "gray-vanity/gray-vanity-04-wall-patched": {
+   "w": 1600,
+   "h": 1200,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "gray-vanity/gray-vanity-05-drywall-finishing": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "gray-vanity/gray-vanity-06-finished": {
+   "w": 1086,
+   "h": 1448,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "gray-vanity/gray-vanity-07-finished-detail": {
+   "w": 1600,
+   "h": 1200,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "basement-framing/basement-framing-01-block-wall-furring": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "basement-framing/basement-framing-02-furring-detail": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "basement-framing/basement-framing-03-insulation": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "basement-framing/basement-framing-04-insulation-detail": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "garage/garage-01-drywall-hanging": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "garage/garage-02-epoxy-floor": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "garage/garage-03-epoxy-floor-detail": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "cabinet-install/cabinet-install-01-upper-cabinets": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "cabinet-install/cabinet-install-02-leveling": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "cabinet-install/cabinet-install-03-wall-run": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
   }
  },
  "videos": {
@@ -441,6 +605,18 @@
    "h": 910,
    "duration": 16.2,
    "bytes": 1493358
+  },
+  "basement-block-wall-framing": {
+   "w": 576,
+   "h": 1024,
+   "duration": 27.5,
+   "bytes": 2387020
+  },
+  "garage-epoxy-floor-coating": {
+   "w": 576,
+   "h": 1024,
+   "duration": 21.5,
+   "bytes": 2257178
   }
  }
 }
