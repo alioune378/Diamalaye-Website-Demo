@@ -56,6 +56,7 @@
     }
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
+      if (!open && header) document.documentElement.style.setProperty('--hdr', Math.round(header.getBoundingClientRect().bottom) + 'px');
       toggle.setAttribute('aria-expanded', String(!open)); menu.classList.toggle('is-open', !open);
       if (!open) { var first = $('a', menu); if (first) first.focus(); }
     });
@@ -106,6 +107,7 @@
       var b = e.target.closest && e.target.closest('[data-video]');
       if (!b) return;
       var v = document.createElement('video');
+      var poster = b.querySelector('img'); if (poster) v.poster = poster.currentSrc || poster.src;
       v.src = b.getAttribute('data-video'); v.controls = true; v.muted = true; v.playsInline = true; v.preload = 'auto';
       v.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play video: ', ''));
       v.width = +b.getAttribute('data-w'); v.height = +b.getAttribute('data-h');
@@ -227,7 +229,10 @@
         s.hidden = false; s.focus();
         var note = $('.form-mode'); if (note) note.hidden = true;
       };
-      if (CFG.formMode === 'netlify') submitNetlify(form, done); else submitDemo(form, done);
+      if (CFG.formMode === 'netlify') {
+        // Preview builds also keep a browser copy so the demo dashboard can show the request.
+        submitNetlify(form, function (ok, msg) { if (ok && CFG.mirror) saveLocal(form, 'Website estimate form (delivered via Netlify Forms)', function () { done(true); }); else done(ok, msg); });
+      } else submitDemo(form, done);
     });
   }
 
@@ -251,25 +256,26 @@
       im.onerror = function () { res(null); }; im.src = url;
     });
   }
-  function submitDemo(form, done) {
+  function submitDemo(form, done) { saveLocal(form, 'Website estimate form', function (ok, msg) { if (ok) setTimeout(function () { done(true); }, 350); else done(false, msg); }); }
+  function saveLocal(form, source, cb) {
     var files = Array.prototype.slice.call(form.photos.files || []);
     Promise.all(files.map(thumb)).then(function (thumbs) {
       var v = function (n) { return (form[n] && form[n].value || '').trim(); };
       var lead = {
-        id: 'L' + Date.now().toString(36), created: new Date().toISOString(), source: 'Website estimate form',
+        id: 'L' + Date.now().toString(36), created: new Date().toISOString(), source: source,
         synthetic: false, status: 'New', name: v('name'), phone: v('phone'), email: v('email'),
         preferred: (form.querySelector('input[name="preferred_contact"]:checked') || {}).value || '',
         location: v('location'), service: v('service'), description: v('description'), budget: v('budget'), timeframe: v('timeframe'),
-        photos: thumbs.filter(Boolean), photoNames: files.map(function (f) { return f.name; }), notes: [], reminders: [], history: [{ at: new Date().toISOString(), text: 'Request received (demo mode)' }]
+        photos: thumbs.filter(Boolean), photoNames: files.map(function (f) { return f.name; }), notes: [], reminders: [], history: [{ at: new Date().toISOString(), text: CFG.formMode === 'demo' ? 'Request received (demo mode)' : 'Request delivered via Netlify Forms; browser copy kept for the demo dashboard' }]
       };
       var leads = store.get(LEADS_KEY, []);
       leads.unshift(lead);
       // Only claim success if the record was actually persisted
       if (!store.set(LEADS_KEY, leads) || !store.get(LEADS_KEY, []).some(function (l) { return l.id === lead.id; })) {
         lead.photos = []; leads[0] = lead;
-        if (!store.set(LEADS_KEY, leads)) return done(false, 'This browser could not save the request (storage is full or blocked). Nothing was sent.');
+        if (!store.set(LEADS_KEY, leads)) return cb(false, 'This browser could not save the request (storage is full or blocked). Nothing was sent.');
       }
-      setTimeout(function () { done(true); }, 350);
+      cb(true);
     });
   }
 

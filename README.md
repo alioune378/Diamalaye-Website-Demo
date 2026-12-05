@@ -16,9 +16,11 @@ cd dist && python3 -m http.server 8765     # open http://localhost:8765
 |---|---|
 | `python3 build.py` | Demo build: preview ribbon, `noindex`, the estimate form saves to the browser, demo dashboard |
 | `SITE_ENV=production SITE_URL=https://www.your-domain.com python3 build.py` | Production build: indexable pages, canonical URLs, sitemap, Netlify Forms |
+| `FORM_MODE=netlify SITE_ENV=staging python3 build.py` | Preview that stays hidden from search but delivers real estimate requests through Netlify Forms (used by the live demo) |
 | `LINK_MODE=files python3 build.py` | Links end in `index.html`, for opening pages straight from files |
 | `python3 scripts/prepare_media.py <master-asset-folder>` (needs the original uploads, kept in the private repo) | Rebuilds every responsive WebP, muted MP4, poster image and icon from the originals (needs Pillow and ffmpeg). Its output is committed, so Netlify never runs it. |
 | `node tests/e2e.test.js` | End-to-end checks against a running local server (needs Playwright) |
+| `node tests/netlify-form.test.js` | Netlify Forms submission path, with the network mocked |
 
 Environment variables: see `.env.example`.
 
@@ -40,7 +42,7 @@ To edit copy, change `content.py` and rebuild. Every service, project, photo cap
 
 ## Pages (27 indexable + 404 + dashboard)
 
-- `/`: hero, services, kitchen before/after, bathroom demolition-to-finish sequence, recent projects, walkthrough videos, owner, process, service area, FAQ, estimate CTA
+- `/`: full-width photo hero (completed kitchen), verified trust facts, services, 3-step How It Works, kitchen before/after, bathroom demolition-to-finish sequence, recent projects, walkthrough videos, owner, process, service area, FAQ, estimate CTA
 - `/services/` plus 7 service pages: kitchen, bathroom, basement finishing, custom carpentry & accent walls, TV media walls, flooring, interior remodeling
 - `/projects/` plus 13 project pages, each labeled honestly: finished, in progress, near completion or process documentation
 - `/about/`, `/service-areas/`, `/contact/` (Request an Estimate), `/privacy/`, `/404.html`
@@ -62,7 +64,7 @@ A three-step form: project → details → contact. It works without an account,
 
 | | Demo (`SITE_ENV` = demo or staging) | Production |
 |---|---|---|
-| Where requests go | This browser only (localStorage), so they show up in the demo dashboard | Netlify Forms (`data-netlify`) |
+| Where requests go | This browser only (localStorage), so they show up in the demo dashboard. Set `FORM_MODE=netlify` to deliver for real on a preview; a browser copy is still kept for the demo dashboard | Netlify Forms (`data-netlify`) |
 | Emails / SMS | None, ever | None until you set up notifications in Netlify and test them |
 | Success message | States that it is demo mode and nothing was sent | Shown only after the server responds OK |
 | Validation | In the browser | In the browser, plus Netlify's own checks |
@@ -105,9 +107,11 @@ The front end in `src/dashboard.js` is written so its storage calls can be swapp
 
 **Do not buy the domain or publish the site without the owner's approval.**
 
-## Test results (Dec 4 2026, demo build, Chromium via Playwright)
+## Test results (Dec 4 2026, Chromium via Playwright)
 
-37 of 37 checks passed:
+Demo build: 37 of 37 checks passed. Netlify Forms build: 4 of 4 checks passed, covering the multipart POST with all fields and the photo, a success message only after a 2xx response, an error with the phone fallback when the server fails, and the honeypot sent empty.
+
+Demo build details:
 
 - **Pages:** 27 pages crawled. Every one returns 200 with one H1, alt text on every image, image dimensions set, valid JSON-LD and no skipped heading levels. Titles and descriptions are all unique, and there are no broken local requests or JavaScript errors.
 - **Mobile and keyboard:** at 390 px the menu opens and closes, Escape returns focus, the skip link is the first tab stop, the sticky call/estimate bar shows, and no page scrolls sideways (dashboard included).

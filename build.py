@@ -7,6 +7,7 @@ Environment variables (see .env.example):
   GA4_ID          G-XXXXXXX                      (optional; loads only after visitor consent)
   GSC_VERIFICATION                               (optional Search Console meta token)
   LINK_MODE       pretty | files                 (files = links end in index.html, for file-based previews)
+  FORM_MODE       demo | netlify                 (default: netlify in production, demo otherwise)
   ENABLE_DEMO_DASHBOARD  true                    (production only: expose the local demo dashboard)
 """
 import html, json, os, re, shutil
@@ -21,7 +22,9 @@ GA4_ID = os.environ.get('GA4_ID', '').strip()
 GSC = os.environ.get('GSC_VERIFICATION', '').strip()
 LINK_MODE = os.environ.get('LINK_MODE', 'pretty')
 PROD = ENV == 'production'
-FORM_MODE = 'netlify' if PROD else 'demo'
+FORM_MODE = os.environ.get('FORM_MODE', '').strip().lower() or ('netlify' if PROD else 'demo')
+if FORM_MODE not in ('netlify', 'demo'):
+    FORM_MODE = 'demo'
 DEMO_DASHBOARD = (not PROD) or os.environ.get('ENABLE_DEMO_DASHBOARD', '').lower() == 'true'
 MEDIA = json.load(open(ROOT / 'media.json'))
 B = BUSINESS
@@ -87,9 +90,12 @@ def full_src(pkey):
     key = P[pkey][0]
     return asset(f'assets/img/{key}-{MEDIA["images"][key]["widths"][-1]}.webp')
 
-def gallery(keys, group, cols='gallery'):
+def completed_first(keys):
+    return sorted(keys, key=lambda k: STAGE_RANK.get(P[k][2], 2))
+
+def gallery(keys, group, cols='gallery', keep_order=False):
     items = []
-    for k in keys:
+    for k in (keys if keep_order else completed_first(keys)):
         items.append(f'<li><a class="gallery__item" href="{full_src(k)}" data-lightbox="{group}" data-caption="{e(P[k][1])}">'
                      f'{img(k, "(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 92vw", badge=True, cls="media--frame")}'
                      f'<span class="gallery__zoom">{icon("expand", 18)}<span class="sr-only">View larger photo</span></span></a></li>')
@@ -105,6 +111,9 @@ def video(vkey, cls=''):
             f'<img src="{asset(f"assets/video/{stem}-poster.webp")}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async">'
             f'<span class="video__play">{icon("play", 26)}</span><span class="video__meta">{dur} · no sound</span></button>'
             f'<figcaption>{e(label)}</figcaption></figure>')
+
+OWNER_CAPTION = ('Illustrative portrait of the owner (edited image).' if PROD else
+                 'Illustrative portrait of the owner (edited image). Pending owner approval or replacement before launch.')
 
 def eyebrow(text, light=False):
     return f'<p class="eyebrow{" eyebrow--light" if light else ""}"><span aria-hidden="true"></span>{e(text)}<span aria-hidden="true"></span></p>'
@@ -166,8 +175,9 @@ def header():
     nav = ''.join(f'<li><a href="{link(p)}"{" aria-current=page" if ctx.path.startswith(p) else ""}>{e(n)}</a></li>' for n, p in NAV)
     ribbon = ''
     if not PROD:
-        ribbon = ('<div class="ribbon" role="note"><strong>Preview build</strong> for client review. '
-                  'Estimate requests are saved only in this browser and are not sent.</div>')
+        note = ('Estimate requests are saved only in this browser and are not sent.' if FORM_MODE == 'demo'
+                else 'Estimate requests are delivered to the business.')
+        ribbon = f'<div class="ribbon" role="note"><strong>Preview build</strong> for client review. {note}</div>'
     return f'''{ribbon}<a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="wrap site-header__in">
@@ -221,7 +231,7 @@ def consent_banner():
             '<div class="consent__btns"><button type="button" class="btn btn--ghost" data-consent-no>Decline</button>'
             '<button type="button" class="btn btn--primary" data-consent-yes>Accept</button></div></div>')
 
-def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_image=None, scripts=('site',)):
+def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_image=None, scripts=('site',), preload=''):
     ctx.path = path
     ctx.depth = 0 if path in ('', '404.html') else path.rstrip('/').count('/') + 1
     robots = 'noindex, nofollow' if (noindex or not PROD) else 'index, follow, max-image-preview:large'
@@ -232,7 +242,7 @@ def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_im
     schemas = schema if isinstance(schema, list) else ([schema] if schema else [])
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, separators=(",", ":"))}</script>' for s in schemas)
     gsc = f'<meta name="google-site-verification" content="{e(GSC)}">' if GSC and PROD else ''
-    cfg = {'formMode': FORM_MODE, 'env': ENV, 'ga4': GA4_ID, 'home': link(''), 'dash': link('dashboard/')}
+    cfg = {'formMode': FORM_MODE, 'mirror': not PROD, 'env': ENV, 'ga4': GA4_ID, 'home': link(''), 'dash': link('dashboard/')}
     js = ''.join(f'<script src="{asset(f"assets/js/{s}.js")}" defer></script>' for s in scripts)
     doc = f'''<!doctype html>
 <html lang="en-US">
@@ -259,6 +269,7 @@ def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_im
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
 <link rel="stylesheet" href="{asset('assets/css/site.css')}">
+{preload}
 <script>document.documentElement.classList.add('js');window.DHR={json.dumps(cfg)};</script>
 {ld}
 {js}
@@ -285,6 +296,20 @@ def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_im
         pages_built.append(path)
 
 # ------------------------------------------------------------------ sections
+def how_it_works(dark=False, heading_id='how-h'):
+    steps = ''.join(f'<li class="how__step"><span class="how__n" aria-hidden="true">{i + 1}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>'
+                    for i, (t, d) in enumerate(HOW_IT_WORKS))
+    cls = ' section--forest' if dark else ''
+    return f'''<section class="section section--tight how{cls}" aria-labelledby="{heading_id}"><div class="wrap">
+  <div class="section-head">{eyebrow('How it works', dark)}<h2 id="{heading_id}" class="h2">Three simple steps</h2></div>
+  <ol class="how__list" role="list">{steps}</ol>
+  <p class="how__cta">{btn('Request an Estimate', link('contact/'), 'light' if dark else 'primary')}</p>
+</div></section>'''
+
+def trust_band():
+    items = ''.join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in TRUST)
+    return f'<section class="trust-band" aria-label="Why homeowners choose Diamalaye"><div class="wrap"><ul class="trust" role="list">{items}</ul></div></section>'
+
 def cta_band(heading='Ready to talk about your project?', text='Tell us what you have in mind. Photos help, but a short description is a great start.'):
     return f'''<section class="cta-band" aria-labelledby="cta-h"><div class="wrap cta-band__in">
   <div><h2 id="cta-h" class="h2">{e(heading)}</h2><p>{e(text)}</p></div>
@@ -304,9 +329,8 @@ def service_cards(slugs=None, heading_level='h3'):
 
 def project_cards(slugs=None, heading_level='h3'):
     items = []
-    for p in PROJECTS:
-        if slugs and p['slug'] not in slugs:
-            continue
+    ordered = sorted(PROJECTS, key=lambda p: STAGE_RANK.get(P[p['cover']][2], 2)) if not slugs else [PROJECT_BY_SLUG[s] for s in slugs]
+    for p in ordered:
         svc = SERVICE_BY_SLUG[p['service']]
         items.append(f'''<li class="proj-card"><a href="{link('projects/' + p['slug'] + '/')}">
   {img(p['cover'], '(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 92vw', cls='proj-card__img')}
@@ -331,28 +355,24 @@ def sequence(p):
 # ------------------------------------------------------------------ pages
 def build_home():
     ctx.path = ''; ctx.depth = 0
-    trust = ''.join(f'<li><strong>{a}</strong><span>{b}</span></li>' for a, b in [('18 years', 'of hands-on experience'), ('Established 2020', 'Diamalaye Construction LLC'), ('Greater Columbus', 'Columbus, Franklin County & Powell')])
     kitchen = PROJECT_BY_SLUG['white-kitchen-remodel']
     bo = PROJECT_BY_SLUG['tub-to-shower-bathroom-remodel']
-    steps = ''.join(f'<li class="process__step"><span class="process__n" aria-hidden="true">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(PROCESS))
     vals = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in VALUES)
     cov = ''.join(f'<li>{icon("pin", 18)}<span>{e(c)}</span></li>' for c in B['coverage'])
     body = f'''
-<section class="hero" aria-labelledby="hero-h">
-  <div class="wrap hero__grid">
+<section class="hero hero--photo" aria-labelledby="hero-h">
+  <div class="hero__bg">{img('kitchen_after', '100vw', eager=True, focus='62% 55%')}</div>
+  <div class="wrap hero__inner">
     <div class="hero__copy">
       <h1 id="hero-h" class="hero__h1">Home Remodeling in Columbus, Ohio</h1>
       <p class="hero__display">Building Better Homes. <em>Bringing Peace of Mind.</em></p>
       <p class="hero__lead">From kitchen upgrades and bathroom renovations to custom carpentry and basement finishing, Diamalaye brings 18 years of hands-on experience to your home improvement project. Serving the Columbus area since 2020.</p>
-      <div class="hero__ctas">{btn('Request an Estimate', link('contact/'))}{btn('Explore Our Work', link('projects/'), 'ghost')}</div>
-    </div>
-    <div class="hero__media">
-      {img('kitchen_after', '(min-width: 960px) 46vw, 100vw', eager=True, cls='hero__img', focus='40% 50%')}
-      <p class="hero__caption">White kitchen remodel · <a href="{link('projects/white-kitchen-remodel/')}">See the before</a></p>
+      <div class="hero__ctas">{btn('Request an Estimate', link('contact/'), 'light')}{btn('Explore Our Work', link('projects/'), 'outline-light')}</div>
     </div>
   </div>
-  <div class="wrap"><ul class="trust" role="list">{trust}</ul></div>
+  <p class="hero__caption"><span>Completed project:</span> white kitchen remodel<span class="hero__cap-link"> · <a href="{link('projects/white-kitchen-remodel/')}">See the before</a></span></p>
 </section>
+{trust_band()}
 
 <section class="section section--tight" aria-labelledby="svc-h">
   <div class="wrap">
@@ -361,6 +381,8 @@ def build_home():
     {service_cards()}
   </div>
 </section>
+
+{how_it_works()}
 
 <section class="section section--forest" aria-labelledby="ba-h">
   <div class="wrap ba-section">
@@ -384,7 +406,7 @@ def build_home():
   <div class="wrap">
     <div class="section-head section-head--split"><div>{eyebrow('Recent work')}<h2 id="proj-h" class="h2">Real projects, photographed on site</h2></div>
     <p class="section-head__p">No stock photos. Every image on this site shows work by our team, labeled honestly as in progress or finished.</p></div>
-    {project_cards(['interior-renovation', 'custom-tv-media-wall', 'basement-flooring-and-finish'])}
+    {project_cards(['tiled-shower-with-niche', 'basement-flooring-and-finish', 'custom-tv-media-wall'])}
     <p class="more-link"><a href="{link('projects/')}">See all projects {icon('arrow', 16)}</a></p>
   </div>
 </section>
@@ -400,7 +422,7 @@ def build_home():
 <section class="section section--ivory owner" aria-labelledby="owner-h">
   <div class="wrap owner__grid">
     <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}
-      <figcaption>Illustrative portrait of the owner, edited for this preview.</figcaption></figure>
+      <figcaption>{OWNER_CAPTION}</figcaption></figure>
     <div class="owner__copy">{eyebrow('Meet the owner')}<h2 id="owner-h" class="h2">Hands-on experience, a local company</h2>
       <p class="owner__lead">Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
       <ul class="values" role="list">{vals}</ul>
@@ -408,12 +430,7 @@ def build_home():
   </div>
 </section>
 
-<section class="section" aria-labelledby="process-h">
-  <div class="wrap">
-    <div class="section-head">{eyebrow('How it works')}<h2 id="process-h" class="h2">A simple, clear remodeling process</h2></div>
-    <ol class="process" role="list">{steps}</ol>
-  </div>
-</section>
+
 
 <section class="section section--mint coverage" aria-labelledby="cov-h">
   <div class="wrap coverage__grid">
@@ -428,7 +445,8 @@ def build_home():
 {cta_band()}'''
     page('', 'Home Remodeling Columbus, OH | Diamalaye',
          'Diamalaye Home Remodeling: kitchens, bathrooms, basements, flooring and custom carpentry in Columbus, Ohio. 18 years of hands-on experience. Request an estimate.',
-         body, schema=[business_schema(), faq_schema(HOME_FAQ)], body_cls='page-home')
+         body, schema=[business_schema(), faq_schema(HOME_FAQ)], body_cls='page-home',
+         preload=f'<link rel="preload" as="image" imagesrcset="{srcset(P["kitchen_after"][0])[0]}" imagesizes="100vw" fetchpriority="high">')
 
 def build_services_index():
     ctx.path = 'services/'; ctx.depth = 1
@@ -454,7 +472,7 @@ def build_service(s):
     bens = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in s['benefits'])
     vids = ''.join(video(v) for v in s.get('videos', []))
     vid_html = f'<div class="video-row video-row--compact">{vids}</div>' if vids else ''
-    steps = ''.join(f'<li><span class="process__n" aria-hidden="true">{i + 1:02d}</span><strong>{e(t)}</strong></li>' for i, (t, d) in enumerate(PROCESS))
+    steps = ''.join(f'<li><span class="process__n" aria-hidden="true">{i + 1:02d}</span><strong>{e(t)}</strong></li>' for i, (t, d) in enumerate(HOW_IT_WORKS))
     related = ''.join(f'<li><a href="{link("services/" + r + "/")}">{e(SERVICE_BY_SLUG[r]["name"])} {icon("arrow", 16)}</a></li>' for r in s['related'])
     body = f'''<section class="svc-hero"><div class="wrap svc-hero__grid">
   <div class="svc-hero__copy">{crumbs(crumb_items)}{eyebrow(s['name'])}<h1 class="h1">{e(s['h1'])}</h1>
@@ -477,7 +495,7 @@ def build_service(s):
   {project_cards(s['projects'])}
 </div></section>
 <section class="section section--forest section--tight"><div class="wrap mini-process">
-  <div>{eyebrow('How it works', True)}<h2 class="h2">From first call to final walkthrough</h2></div>
+  <div>{eyebrow('How it works', True)}<h2 class="h2">Three simple steps</h2></div>
   <ol class="mini-process__list" role="list">{steps}</ol>
 </div></section>
 {faq_block(s['faq'], f"{s['name']}: common questions")}
@@ -541,7 +559,7 @@ def build_about():
   {eyebrow('About Diamalaye')}<h1 class="h1">A Columbus Remodeler Built on Hands-On Experience</h1>
   <p class="page-hero__lead">18 years of hands-on experience. Serving homeowners since 2020.</p></div></section>
 <section class="section section--tight"><div class="wrap owner__grid">
-  <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}<figcaption>Illustrative portrait of the owner, edited for this preview.</figcaption></figure>
+  <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}<figcaption>{OWNER_CAPTION}</figcaption></figure>
   <div class="owner__copy prose">
     <h2 class="h2">Our story</h2>
     <p>Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
@@ -591,7 +609,7 @@ def build_areas():
 
 def build_contact():
     ctx.path = 'contact/'; ctx.depth = 1
-    svc_opts = ''.join(f'<option value="{s["slug"]}">{e(s["name"])}</option>' for s in SERVICES)
+    svc_opts = ''.join(f'<option value="{s["slug"]}">{e(SERVICE_OPTION_LABELS.get(s["slug"], s["name"]))}</option>' for s in SERVICES)
     time_opts = ''.join(f'<option>{e(t)}</option>' for t in TIMEFRAMES)
     bud_opts = ''.join(f'<option>{e(b)}</option>' for b in BUDGETS)
     netlify_attrs = 'data-netlify="true" netlify-honeypot="company_website"' if FORM_MODE == 'netlify' else ''
@@ -666,7 +684,7 @@ def build_contact():
     <p><a class="aside-link" href="mailto:{B['email']}">{icon('mail', 18)}<span>{B['email']}</span></a></p>
     <h3 class="h4">Service area</h3><p>{e(B['coverage_line'])}</p>
     <h3 class="h4">What happens next</h3>
-    <ol class="aside-steps">{''.join(f'<li>{e(t)}</li>' for t, d in PROCESS[:3])}</ol>
+    <ol class="aside-steps">{''.join(f'<li>{e(t)}</li>' for t, d in HOW_IT_WORKS)}</ol>
   </aside>
 </div></section>'''
     page('contact/', 'Request an Estimate | Diamalaye Home Remodeling',

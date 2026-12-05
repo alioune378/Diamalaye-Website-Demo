@@ -337,6 +337,30 @@ PROJECTS = [
 ]
 PROJECT_BY_SLUG = {p['slug']: p for p in PROJECTS}
 
+# Simple three-step version used on the home page, service pages and estimate page.
+HOW_IT_WORKS = [
+    ('Tell us about your project', 'Send a few photos and a short description online, or call (614) 805-3345. No account needed.'),
+    ('Discuss your vision and receive an estimate', 'We talk through what you want and what your space needs, then prepare an estimate based on the scope we agree on.'),
+    ('Transform your home', 'Once you approve the estimate, we schedule the work and walk through the finished result with you.'),
+]
+
+# Short labels for the estimate form's service dropdown (long names get cut off in phone pickers).
+SERVICE_OPTION_LABELS = {
+    'kitchen-remodeling': 'Kitchen remodeling', 'bathroom-remodeling': 'Bathroom remodeling',
+    'basement-finishing': 'Basement finishing', 'custom-carpentry': 'Carpentry & accent walls',
+    'media-walls': 'TV media wall', 'flooring': 'Flooring', 'interior-remodeling': 'Interior remodeling',
+}
+
+# Verified facts only (master prompt guardrails).
+TRUST = [
+    ('18 years', 'of hands-on experience'),
+    ('Established 2020', 'Diamalaye Construction LLC'),
+    ('Greater Columbus', 'Columbus, Franklin County & Powell'),
+    ('Real project photos', 'Every photo here shows our own work'),
+]
+
+STAGE_RANK = {'after': 0, 'finished': 0, 'near-completion': 1, 'in-progress': 2, 'before': 3, 'illustrative': 4}
+
 PROCESS = [
     ('Tell us about your project', 'Send photos and a short description, or call. We start by listening.'),
     ('Discuss scope and options', 'We talk through what you want, what the space needs and the choices available.'),

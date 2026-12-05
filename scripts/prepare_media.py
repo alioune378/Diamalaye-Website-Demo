@@ -64,8 +64,9 @@ for stem, src in sorted(videos.items()):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-an', '-c:v', 'copy', '-movflags', '+faststart', str(dst)], check=True)
     poster = VID_OUT / f'{stem}-poster.webp'
     tmp = VID_OUT / f'{stem}-poster.png'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1', '-i', str(dst), '-frames:v', '1', str(tmp)], check=True)
-    im = Image.open(tmp).convert('RGB'); im.thumbnail((1000, 1000)); im.save(poster, 'WEBP', quality=72); tmp.unlink()
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(dst)], capture_output=True, text=True).stdout or 2)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{dur * 0.4:.2f}', '-i', str(dst), '-frames:v', '1', str(tmp)], check=True)
+    im = Image.open(tmp).convert('RGB'); im.thumbnail((1000, 1000)); im.save(poster, 'WEBP', quality=80); tmp.unlink()
     pr = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', str(dst)], capture_output=True, text=True)
     j = json.loads(pr.stdout)
     vmeta[stem] = {'w': j['streams'][0]['width'], 'h': j['streams'][0]['height'], 'duration': round(float(j['format']['duration']), 1), 'bytes': dst.stat().st_size}
