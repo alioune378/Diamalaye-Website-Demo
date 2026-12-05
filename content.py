@@ -11,6 +11,7 @@ BUSINESS = {
     'phone_display': '(614) 805-3345',
     'phone_e164': '+16148053345',
     'email': 'Medouneane34@gmail.com',
+    'owner_name': 'Medoune',   # first name only until his full name is confirmed
     'founded': '2020',
     'experience': '18 years of hands-on experience',
     'coverage': ['Columbus (east, north and west sides)', 'Franklin County', 'Nearby suburbs from Dublin to Pickerington'],
@@ -97,7 +98,7 @@ P = {
     'cab_upper': ('cabinet-install/cabinet-install-01-upper-cabinets', 'Craftsperson fastening an oak upper cabinet beneath a vaulted ceiling', 'in-progress'),
     'cab_level': ('cabinet-install/cabinet-install-02-leveling', 'Craftsperson securing an upper cabinet above a run of new base cabinets', 'in-progress'),
     'cab_run': ('cabinet-install/cabinet-install-03-wall-run', 'Row of new oak upper cabinets installed along a kitchen wall', 'in-progress'),
-    'owner': ('owner/owner-installing-flooring', 'The owner of Diamalaye Home Remodeling installing wood-look plank flooring beside a picture-frame molding wall', 'in-progress'),
+    'owner': ('owner/owner-installing-flooring', 'Medoune, owner of Diamalaye Home Remodeling, installing wood-look plank flooring beside a picture-frame molding wall', 'in-progress'),
 }
 
 # key -> (file stem, accessible description, short project title shown under the thumbnail)
@@ -171,13 +172,13 @@ SERVICES = [
         'desc': 'Basement finishing in Columbus, Ohio: framing, drywall, ceilings and flooring that turn lower levels into rooms your family will use.',
         'h1': 'Basement Finishing in Columbus, Ohio',
         'card': 'Framing, drywall, ceilings and flooring that turn a lower level into usable living space.',
-        'hero': 'basement_wide',
+        'hero': 'basement_bar_wide',
         'lead': 'Many Columbus-area homes have a basement that is used for storage and little else. Finishing it can add a family room, a bar area or a quiet office, using the space you already own.',
         'scope': ['Wall framing and drywall', 'Suspended and finished ceilings', 'Wood-look and other durable flooring', 'Baseboards, trim and paint', 'Bar and built-in areas'],
         'benefits': [('More room, same footprint', 'A finished lower level adds everyday living space without an addition.'),
                      ('Durable surfaces', 'We discuss flooring and finishes suited to below-grade rooms.'),
                      ('Finished from floor to ceiling', 'Framing, drywall, ceilings, flooring and trim handled as one project.')],
-        'gallery': ['basement_bar_wide', 'basement_wide', 'basement_reverse', 'basement_hall', 'basement_bar', 'bf_furring', 'bf_insulation'],
+        'gallery': ['basement_bar_wide', 'basement_reverse', 'basement_wide', 'basement_hall', 'bf_furring', 'bf_insulation'],
         'videos': ['basement_walk', 'bf_walk'],
         'projects': ['basement-flooring-and-finish', 'block-wall-framing-and-insulation', 'interior-renovation'],
         'faq': [('What can a finished basement be used for?', 'Family rooms, bar areas, guest space and home offices are common choices. Tell us how you want to use the space and we will talk through what it needs.'),
@@ -365,8 +366,8 @@ PROJECTS = [
     {
         'slug': 'basement-flooring-and-finish', 'name': 'Basement Flooring & Finish', 'service': 'basement-finishing',
         'summary': 'Light wood-look flooring and white baseboards carried through a basement room, hallway and bar area.',
-        'cover': 'basement_wide', 'status': 'Finished',
-        'photos': ['basement_bar_wide', 'basement_wide', 'basement_reverse', 'basement_hall', 'basement_bar'],
+        'cover': 'basement_bar_wide', 'status': 'Finished',
+        'photos': ['basement_bar_wide', 'basement_reverse', 'basement_wide', 'basement_hall', 'basement_bar'],
         'videos': ['basement_walk'],
         'visible': ['Light wood-look flooring', 'White baseboards', 'Hallway and bar area', 'Suspended ceiling'],
     },

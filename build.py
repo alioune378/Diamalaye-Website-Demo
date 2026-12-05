@@ -134,7 +134,7 @@ def video(vkey, featured=False, heading='h3'):
 def video_grid(keys):
     return f'<div class="vgal">{"".join(video(k) for k in keys)}</div>' if keys else ''
 
-OWNER_CAPTION = 'On the job: the owner installing new plank flooring.'
+OWNER_CAPTION = f"On the job: {B['owner_name']}, owner, installing new plank flooring."
 
 def eyebrow(text, light=False):
     return f'<p class="eyebrow{" eyebrow--light" if light else ""}"><span aria-hidden="true"></span>{e(text)}<span aria-hidden="true"></span></p>'
@@ -180,7 +180,7 @@ def business_schema():
     s = {
         '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness',
         'name': B['brand'], 'legalName': B['legal'], 'telephone': B['phone_e164'], 'email': B['email'],
-        'foundingDate': B['founded'],
+        'foundingDate': B['founded'], 'founder': {'@type': 'Person', 'name': B['owner_name']},
         'areaServed': [{'@type': 'City', 'name': 'Columbus', 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}},
                        {'@type': 'AdministrativeArea', 'name': 'Franklin County, Ohio'},
                        *[{'@type': 'City', 'name': n, 'containedInPlace': {'@type': 'State', 'name': 'Ohio'}} for n in B['suburbs']]],
@@ -467,8 +467,8 @@ def build_home():
   <div class="wrap owner__grid">
     <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}
       <figcaption>{OWNER_CAPTION}</figcaption></figure>
-    <div class="owner__copy">{eyebrow('Meet the owner')}<h2 id="owner-h" class="h2">Hands-on experience, a local company</h2>
-      <p class="owner__lead">Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
+    <div class="owner__copy">{eyebrow('Meet the owner')}<h2 id="owner-h" class="h2">Meet {e(B['owner_name'])}, the hands behind Diamalaye</h2>
+      <p class="owner__lead">{e(B['owner_name'])} founded Diamalaye Construction LLC in 2020, building on 18 years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
       <ul class="values" role="list">{vals}</ul>
       <p><a class="text-link" href="{link('about/')}">More about Diamalaye {icon('arrow', 16)}</a></p></div>
   </div>
@@ -607,9 +607,9 @@ def build_about():
   <div class="owner__copy prose">
     <h2 class="h2">Our story</h2>
     <p>Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
-    <p>The owner has spent 18 years working with his hands in homes and interiors: framing walls, hanging drywall, fitting cabinetry, laying floors and finishing the details. That experience shapes how we work today. We prepare properly, explain clearly and finish carefully.</p>
+    <p>{e(B['owner_name'])}, our owner, has spent 18 years working with his hands in homes and interiors: framing walls, hanging drywall, fitting cabinetry, laying floors and finishing the details. That experience shapes how we work today. We prepare properly, explain clearly and finish carefully.</p>
     <h2 class="h3">What the name means</h2>
-    <p>Diamalaye carries a meaning close to the owner's heart: <em>peace from the Lord</em>. It is why our promise is about more than a finished room. We want you to feel at peace with the work in your home, from the first conversation to the final walkthrough.</p>
+    <p>Diamalaye carries a meaning close to {e(B['owner_name'])}'s heart: <em>peace from the Lord</em>. It is why our promise is about more than a finished room. We want you to feel at peace with the work in your home, from the first conversation to the final walkthrough.</p>
   </div></div></section>
 <section class="section section--ivory"><div class="wrap">
   <div class="section-head">{eyebrow('Our values')}<h2 class="h2">What you can expect from us</h2></div>
