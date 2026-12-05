@@ -374,6 +374,15 @@ def before_after(p):
   </div>
 </div>'''
 
+def zip_check(uid):
+    zips = ','.join(SERVICE_ZIPS)
+    return f'''<form class="zipcheck" data-zipcheck data-zips="{zips}" data-contact="{link('contact/')}" novalidate>
+  <label class="zipcheck__label" for="zip-{uid}">Do you serve my area?</label>
+  <div class="zipcheck__row"><input id="zip-{uid}" class="zipcheck__input" name="zip" inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5" autocomplete="postal-code" placeholder="Enter your ZIP code">
+  <button class="btn btn--primary zipcheck__btn" type="submit">Check</button></div>
+  <p class="zipcheck__out" role="status" aria-live="polite"></p>
+</form>'''
+
 def sequence(p):
     steps = ''.join(f'''<li class="seq__step"><a href="{full_src(k)}" data-lightbox="seq-{p['slug']}" data-caption="{e(lbl)}: {e(P[k][1])}">{img(k, '(min-width: 1000px) 19vw, (min-width: 600px) 30vw, 70vw', cls='seq__img')}</a>
   <span class="seq__n" aria-hidden="true">{i + 1:02d}</span><span class="seq__lbl">{e(lbl)}</span></li>''' for i, (lbl, k) in enumerate(p['sequence']))
@@ -471,7 +480,8 @@ def build_home():
 <section class="section section--mint coverage" aria-labelledby="cov-h">
   <div class="wrap coverage__grid">
     <div>{eyebrow('Service area')}<h2 id="cov-h" class="h2">Serving Greater Columbus</h2>
-      <p>We work with homeowners across Columbus and nearby. Not sure if your home is in our area? Include your ZIP code in your request and we will let you know.</p>
+      <p>We work with homeowners across Columbus and nearby. Check your ZIP code below, or include it in your request and we will let you know.</p>
+      {zip_check('home')}
       {btn('Service areas', link('service-areas/'), 'ghost')}</div>
     <ul class="coverage__list" role="list">{cov}</ul>
   </div>
@@ -619,7 +629,8 @@ def build_areas():
     ctx.path = 'service-areas/'; ctx.depth = 1
     body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Service Areas', None)])}
   {eyebrow('Service areas')}<h1 class="h1">Home Remodeling Across Columbus, Franklin County and Powell</h1>
-  <p class="page-hero__lead">Diamalaye Home Remodeling works with homeowners in Columbus and nearby communities. Here is where we currently take on projects.</p></div></section>
+  <p class="page-hero__lead">Diamalaye Home Remodeling works with homeowners in Columbus and nearby communities. Here is where we currently take on projects.</p>
+  {zip_check('areas')}</div></section>
 <section class="section section--tight"><div class="wrap areas">
   <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Columbus, Ohio</h2>
     <p>We take on projects across the east, north and west sides of Columbus: kitchens, bathrooms, basements, flooring, carpentry and interior remodeling.</p>

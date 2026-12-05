@@ -135,6 +135,36 @@
   /* ---------------- estimate form */
   var MAX_FILES = 5, MAX_TOTAL = 8 * 1024 * 1024, COOLDOWN_MS = 60 * 1000;
   var OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
+
+  function initZipCheck() {
+    document.querySelectorAll('[data-zipcheck]').forEach(function (form) {
+      var zips = (form.getAttribute('data-zips') || '').split(',');
+      var input = form.querySelector('input'), out = form.querySelector('.zipcheck__out');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var z = (input.value || '').replace(/\D/g, '').slice(0, 5);
+        var url = form.getAttribute('data-contact') + '?zip=' + encodeURIComponent(z);
+        out.className = 'zipcheck__out';
+        if (z.length !== 5) { out.textContent = 'Please enter a 5-digit ZIP code.'; out.classList.add('is-warn'); input.focus(); return; }
+        out.textContent = '';
+        var msg = document.createElement('span'), a = document.createElement('a');
+        a.href = url;
+        if (zips.indexOf(z) !== -1) {
+          msg.textContent = 'Yes, ' + z + ' is in our usual service area. ';
+          a.textContent = 'Request an estimate'; out.classList.add('is-yes');
+        } else {
+          msg.textContent = 'We may still be able to help in ' + z + '. ';
+          a.textContent = 'Send your project and we will confirm'; out.classList.add('is-maybe');
+        }
+        out.appendChild(msg); out.appendChild(a);
+        track('zip_check', { in_area: zips.indexOf(z) !== -1 });
+      });
+    });
+    // Prefill the estimate form's location from ?zip=
+    var f = document.getElementById('f-zip');
+    if (f && !f.value) { var m = /[?&]zip=(\d{5})/.exec(location.search); if (m) f.value = m[1]; }
+  }
+
   function initForm() {
     var form = $('[data-estimate-form]');
     if (!form) return;
@@ -295,7 +325,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initNav(); initMobileBar(); initLightbox(); initVideo(); initForm(); initConsent();
+    initNav(); initMobileBar(); initLightbox(); initVideo(); initZipCheck(); initForm(); initConsent();
     $$('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
   });
 })();

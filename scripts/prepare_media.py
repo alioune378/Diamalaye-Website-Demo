@@ -89,7 +89,7 @@ square(shield, 180, 0.1, (249, 247, 238, 255)).convert('RGB').save(ROOT / 'publi
 square(shield, 512, 0.1, (249, 247, 238, 255)).save(ROOT / 'public/icon-512.png')
 shutil.copy(B / 'diamalaye-shield.svg', ROOT / 'public/favicon.svg')
 # Open Graph image: retouched hero kitchen + logo strip
-k = ImageOps.fit(Image.open(ROOT / 'media_src/kitchen/kitchen-remodel-finished-retouched.jpg').convert('RGB'), (1200, 630), Image.LANCZOS, centering=(0.5, 0.4))
+k = ImageOps.fit(Image.open(ROOT / 'media_src/kitchen/kitchen-remodel-hero.jpg').convert('RGB'), (1200, 630), Image.LANCZOS, centering=(0.5, 0.45))
 strip = Image.new('RGBA', (1200, 130), (249, 247, 238, 240))
 logo = Image.open(B / 'diamalaye-horizontal.png').convert('RGBA'); logo.thumbnail((380, 110), Image.LANCZOS)
 strip.paste(logo, (40, (130 - logo.height) // 2), logo)

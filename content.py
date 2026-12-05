@@ -17,6 +17,14 @@ BUSINESS = {
     'coverage_line': 'Columbus, Franklin County and Powell, Ohio',
 }
 
+# ZIP codes the quick checker treats as "in our usual service area": Columbus, Franklin County
+# suburbs and Powell. Anything else gets "include your ZIP and we'll confirm", never a flat no.
+# Owner to confirm this list before launch (LAUNCH_CHECKLIST).
+SERVICE_ZIPS = sorted(set(
+    [f'432{n:02d}' for n in range(1, 41)] +          # Columbus 43201–43240
+    ['43002', '43004', '43016', '43017', '43026', '43054', '43065', '43068', '43081', '43085',
+     '43109', '43110', '43119', '43123', '43125', '43137']))
+
 NAV = [
     ('Services', 'services/'),
     ('Projects', 'projects/'),
