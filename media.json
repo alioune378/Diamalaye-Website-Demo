@@ -206,14 +206,6 @@
     1600
    ]
   },
-  "owner/owner-branded-portrait": {
-   "w": 1199,
-   "h": 1312,
-   "widths": [
-    480,
-    800
-   ]
-  },
   "interior-renovation/interior-renovation-ceiling-grid-installation": {
    "w": 1200,
    "h": 1600,
@@ -562,6 +554,15 @@
     800,
     1200,
     1448
+   ]
+  },
+  "owner/owner-installing-flooring": {
+   "w": 940,
+   "h": 1034,
+   "widths": [
+    480,
+    800,
+    940
    ]
   }
  },

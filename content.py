@@ -96,7 +96,7 @@ P = {
     'cab_upper': ('cabinet-install/cabinet-install-01-upper-cabinets', 'Craftsperson fastening an oak upper cabinet beneath a vaulted ceiling', 'in-progress'),
     'cab_level': ('cabinet-install/cabinet-install-02-leveling', 'Craftsperson securing an upper cabinet above a run of new base cabinets', 'in-progress'),
     'cab_run': ('cabinet-install/cabinet-install-03-wall-run', 'Row of new oak upper cabinets installed along a kitchen wall', 'in-progress'),
-    'owner': ('owner/owner-branded-portrait', 'Illustrative edited portrait of the owner of Diamalaye Home Remodeling in a branded polo shirt', 'illustrative'),
+    'owner': ('owner/owner-installing-flooring', 'The owner of Diamalaye Home Remodeling installing wood-look plank flooring beside a picture-frame molding wall', 'in-progress'),
 }
 
 # key -> (file stem, accessible description, short project title shown under the thumbnail)

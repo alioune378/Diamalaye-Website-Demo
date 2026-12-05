@@ -332,8 +332,8 @@ section:not(.vsec) .vgal { margin-top: 36px; }
 .owner__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
 .owner__fig { margin: 0; }
 .owner__img { aspect-ratio: 4 / 4.4; clip-path: var(--roof); }
-.owner__img img { object-position: 50% 20%; }
-.owner__fig figcaption { font-size: .8rem; color: var(--muted); margin-top: 10px; font-style: italic; }
+.owner__img img { object-position: 45% 30%; }
+.owner__fig figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; }
 .owner__lead { font-size: 1.12rem; }
 .values { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; margin: 26px 0; }
 .values h3 { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }

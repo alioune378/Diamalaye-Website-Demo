@@ -134,8 +134,7 @@ def video(vkey, featured=False, heading='h3'):
 def video_grid(keys):
     return f'<div class="vgal">{"".join(video(k) for k in keys)}</div>' if keys else ''
 
-OWNER_CAPTION = ('Illustrative portrait of the owner (edited image).' if PROD else
-                 'Illustrative portrait of the owner (edited image). Pending owner approval or replacement before launch.')
+OWNER_CAPTION = 'On the job: the owner installing new plank flooring.'
 
 def eyebrow(text, light=False):
     return f'<p class="eyebrow{" eyebrow--light" if light else ""}"><span aria-hidden="true"></span>{e(text)}<span aria-hidden="true"></span></p>'
