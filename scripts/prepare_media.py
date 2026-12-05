@@ -43,7 +43,7 @@ PUBLISH = {
     # Dec 4 (late): sharper originals of the kitchen pair replace the master versions;
     # media_src/held/ (AI-edited images, commercial site, new-build site, electrical) is never published.
     'kitchen': None, 'basement-flooring': None, 'gray-vanity': None, 'basement-framing': None,
-    'garage': None, 'cabinet-install': None,
+    'garage': None, 'cabinet-install': None, 'media-wall': None,  # Dec 5: owner-approved 4K enhanced originals
 }
 for group, keep in PUBLISH.items():
     for f in sorted((ROOT / 'media_src' / group).glob('*.[jp][pn]g')):

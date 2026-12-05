@@ -28,6 +28,7 @@ NAV = [
 # key -> (image key in media.json, alt text, stage)  stage: finished | in-progress | near-completion | before
 P = {
     'kitchen_after': ('kitchen/kitchen-remodel-after', 'White kitchen cabinetry with a center island and dark wood-look flooring', 'after'),
+    'kitchen_finished': ('kitchen/kitchen-remodel-finished', 'Finished kitchen with white shaker cabinets, marble-look countertops, a center island and a reclaimed-wood accent wall', 'finished'),
     'kitchen_before': ('kitchen/kitchen-remodel-before', 'Kitchen with natural wood cabinets and dark tile backsplash before renovation', 'before'),
     'shower_niche': ('bathroom/tiled-shower-and-niche', 'Marble-look shower tile with a recessed niche above a white shower base', 'finished'),
     'shower_alt': ('bathroom/tiled-shower-alternate-view', 'Marble-look shower wall tile with a recessed mosaic niche and handheld shower fixture', 'finished'),
@@ -121,13 +122,13 @@ SERVICES = [
         'desc': 'Kitchen remodeling in Columbus, Ohio: cabinetry, islands, flooring and paint from a local remodeler with 18 years of hands-on experience.',
         'h1': 'Kitchen Remodeling in Columbus, Ohio',
         'card': 'Cabinetry, islands, flooring and finishes for a kitchen that works the way you live.',
-        'hero': 'kitchen_after',
+        'hero': 'kitchen_finished',
         'lead': 'The kitchen is where most homes are tested every day. We help Columbus homeowners turn tired, dark or awkward kitchens into bright, practical rooms, starting with a clear conversation about how you cook, gather and store.',
         'scope': ['Kitchen cabinet installation and updates', 'Island additions and layout refinements', 'Flooring replacement through the kitchen and adjoining rooms', 'Interior painting and trim', 'Finishing details that tie the room together'],
         'benefits': [('Brighter, calmer space', 'Lighter cabinetry and continuous flooring can make a kitchen feel larger without moving a single wall.'),
                      ('Built around your routine', 'We talk through storage, work areas and traffic flow before anything is ordered.'),
                      ('One team, one conversation', 'Cabinetry, flooring and paint are coordinated together instead of as separate jobs.')],
-        'gallery': ['kitchen_before', 'kitchen_after', 'cab_upper', 'cab_level', 'cab_run'],
+        'gallery': ['kitchen_finished', 'kitchen_before', 'kitchen_after', 'cab_upper', 'cab_level', 'cab_run'],
         'projects': ['white-kitchen-remodel', 'kitchen-cabinet-installation'],
         'faq': [('Can you update cabinets without changing the whole kitchen?', 'Often, yes. Tell us what you want to keep and what is not working. We will talk through options for your space before any estimate is prepared.'),
                 ('Do you replace flooring as part of a kitchen remodel?', 'Flooring is one of the services we offer, so it can be planned together with cabinetry and paint. The right material depends on your home and budget, and we will discuss it with you.'),
@@ -275,9 +276,9 @@ PROJECTS = [
     {
         'slug': 'white-kitchen-remodel', 'name': 'White Kitchen Remodel', 'service': 'kitchen-remodeling',
         'summary': 'Natural wood cabinets and a dark backsplash replaced by white cabinetry, a center island and dark wood-look flooring.',
-        'cover': 'kitchen_after', 'status': 'Before and after',
+        'cover': 'kitchen_finished', 'status': 'Before and after',
         'before_after': ('kitchen_before', 'kitchen_after'),
-        'photos': ['kitchen_before', 'kitchen_after'],
+        'photos': ['kitchen_before', 'kitchen_after', 'kitchen_finished'],
         'visible': ['White kitchen cabinetry', 'Center island', 'Dark wood-look flooring', 'Updated lighting and finishes'],
     },
     {

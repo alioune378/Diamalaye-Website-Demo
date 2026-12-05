@@ -1,17 +1,23 @@
 {
  "images": {
   "basement-flooring/basement-flooring-reverse-view": {
-   "w": 768,
-   "h": 1024,
+   "w": 2880,
+   "h": 3840,
    "widths": [
-    480
+    480,
+    800,
+    1200,
+    1600
    ]
   },
   "basement-flooring/basement-flooring-wide-view": {
-   "w": 768,
-   "h": 1024,
+   "w": 2880,
+   "h": 3840,
    "widths": [
-    480
+    480,
+    800,
+    1200,
+    1600
    ]
   },
   "basement-flooring/basement-hallway-flooring": {
@@ -171,29 +177,33 @@
    ]
   },
   "media-wall/media-wall-finishing-work": {
-   "w": 1200,
-   "h": 1600,
+   "w": 2880,
+   "h": 3840,
    "widths": [
     480,
     800,
-    1200
+    1200,
+    1600
    ]
   },
   "media-wall/media-wall-near-completion": {
-   "w": 900,
-   "h": 1600,
-   "widths": [
-    480,
-    800
-   ]
-  },
-  "media-wall/media-wall-panel-installation": {
-   "w": 1200,
-   "h": 1600,
+   "w": 2160,
+   "h": 3840,
    "widths": [
     480,
     800,
-    1200
+    1200,
+    1600
+   ]
+  },
+  "media-wall/media-wall-panel-installation": {
+   "w": 2880,
+   "h": 3840,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
    ]
   },
   "owner/owner-branded-portrait": {
@@ -542,6 +552,17 @@
     480,
     800,
     1200
+   ]
+  },
+  "kitchen/kitchen-remodel-finished": {
+   "w": 3840,
+   "h": 2880,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600,
+    2400
    ]
   }
  },

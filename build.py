@@ -388,7 +388,7 @@ def build_home():
     cov = ''.join(f'<li>{icon("pin", 18)}<span>{e(c)}</span></li>' for c in B['coverage'])
     body = f'''
 <section class="hero hero--photo" aria-labelledby="hero-h">
-  <div class="hero__bg">{img('kitchen_after', '100vw', eager=True, focus='62% 55%')}</div>
+  <div class="hero__bg">{img('kitchen_finished', '100vw', eager=True, focus='50% 36%')}</div>
   <div class="wrap hero__inner">
     <div class="hero__copy">
       <h1 id="hero-h" class="hero__h1">Home Remodeling in Columbus, Ohio</h1>
@@ -482,7 +482,7 @@ def build_home():
     page('', 'Home Remodeling Columbus, OH | Diamalaye',
          'Diamalaye Home Remodeling: kitchens, bathrooms, basements, flooring and custom carpentry in Columbus, Ohio. 18 years of hands-on experience. Request an estimate.',
          body, schema=[business_schema(), faq_schema(HOME_FAQ)], body_cls='page-home',
-         preload=f'<link rel="preload" as="image" imagesrcset="{srcset(P["kitchen_after"][0])[0]}" imagesizes="100vw" fetchpriority="high">')
+         preload=f'<link rel="preload" as="image" imagesrcset="{srcset(P["kitchen_finished"][0])[0]}" imagesizes="100vw" fetchpriority="high">')
 
 def build_services_index():
     ctx.path = 'services/'; ctx.depth = 1
