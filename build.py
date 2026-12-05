@@ -832,6 +832,139 @@ def build_dashboard():
 <script>window.DHR_PHOTOS={photo_list};window.DHR_SERVICES={review_svcs};</script>'''
     page('dashboard/', 'Owner Dashboard (demo) | Diamalaye', 'Private owner dashboard.', body, noindex=True, body_cls='page-dash', scripts=('site', 'dashboard'))
 
+# ------------------------------------------------------------------ quotes & invoices (owner tool, phone-first)
+def build_billing():
+    ctx.path = 'billing/'; ctx.depth = 1
+    v = _ver('src/billing.js', 'src/billing.css')
+    cfg = {'brand': B['brand'], 'legal': B['legal'], 'phone': B['phone_display'], 'email': B['email'], 'website': 'diamalayeremodeling.com',
+           'city': 'Columbus, Ohio', 'owner': B['owner_first'], 'logo': asset('brand/diamalaye-horizontal.svg'), 'logoPng': asset('brand/diamalaye-horizontal-pdf.png')}
+    manifest = {'name': 'Diamalaye Quotes & Invoices', 'short_name': 'Quotes', 'start_url': './', 'scope': './', 'display': 'standalone',
+                'background_color': '#F9F7EE', 'theme_color': '#0E4B2F',
+                'icons': [{'src': '../brand/billing-icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '../brand/billing-icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+    out = DIST / 'billing'
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'manifest.webmanifest').write_text(json.dumps(manifest))
+    doc = f'''<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quotes &amp; Invoices | Diamalaye</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E4B2F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quotes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="{asset('brand/billing-icon-192.png')}">
+<link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="{asset('assets/css/billing.css')}?v={v}">
+<script>window.DHR_BILLING={json.dumps(cfg)};</script>
+<script src="{asset('assets/js/vendor/pdf-lib.min.js')}" defer></script>
+<script src="{asset('assets/js/billing.js')}?v={v}" defer></script>
+</head>
+<body>
+<header class="b-top">
+  <button type="button" class="b-icon" data-back hidden aria-label="Back">&#8592;</button>
+  <img src="{asset('brand/diamalaye-shield.svg')}" alt="" width="29" height="34">
+  <h1 data-title>Quotes &amp; Invoices</h1>
+  <a class="b-icon" href="#settings" aria-label="Settings">&#9881;</a>
+</header>
+<main data-view><p>Loading…</p></main>
+<noscript><p style="padding:16px">This tool needs JavaScript turned on.</p></noscript>
+</body>
+</html>'''
+    (out / 'index.html').write_text(doc, encoding='utf-8')
+
+# ------------------------------------------------------------------ digital business card (show the QR, client scans, contact saved)
+def build_card():
+    import sys as _s; _s.path.insert(0, str(ROOT))
+    from scripts.qr import qr_svg
+    site = 'https://diamalayeremodeling.com'
+    first, last = B['owner_name'].split(' ', 1)
+    vc = '\r\n'.join(['BEGIN:VCARD', 'VERSION:3.0', f'N:{last};{first};;;', f'FN:{B["owner_name"]}', f'ORG:{B["brand"]}', 'TITLE:Owner',
+                       f'TEL;TYPE=CELL:{B["phone_e164"]}', f'EMAIL:{B["email"]}', f'URL:{site}', 'ADR;TYPE=WORK:;;;Columbus;OH;;USA', 'END:VCARD'])
+    out = DIST / 'card'
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'mamadou-ane.vcf').write_text(vc + '\r\n', encoding='utf-8')
+    qr_contact = qr_svg(vc, title='QR code: save Mamadou Ane as a contact')
+    qr_site = qr_svg(site, title='QR code: open diamalayeremodeling.com')
+    manifest = {'name': 'Mamadou Ane · Diamalaye', 'short_name': 'My card', 'start_url': './', 'scope': './', 'display': 'standalone',
+                'background_color': '#0E4B2F', 'theme_color': '#0E4B2F',
+                'icons': [{'src': '../brand/billing-icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '../brand/billing-icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+    (out / 'manifest.webmanifest').write_text(json.dumps(manifest))
+    tel, sms = B['phone_e164'], B['phone_e164']
+    doc = f'''<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(B['owner_name'])} · {e(B['brand'])}</title>
+<meta name="description" content="Contact card for {e(B['owner_name'])}, owner of {e(B['brand'])}, Columbus, Ohio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E4B2F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My card">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="{asset('brand/billing-icon-192.png')}">
+<link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@700&display=swap">
+<style>
+*{{box-sizing:border-box}} body{{margin:0;min-height:100vh;background:#0E4B2F;font:16px/1.45 Montserrat,system-ui,-apple-system,sans-serif;color:#10251A;display:flex;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}}
+.c{{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}}
+.c__logo{{display:block;width:230px;max-width:70%;height:auto;margin:4px auto 2px}}
+.c__card{{background:#F9F7EE;border-radius:22px;padding:22px 20px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}}
+h1{{font-family:'Playfair Display',Georgia,serif;font-size:1.9rem;margin:0;color:#0E4B2F;line-height:1.1}}
+.c__role{{margin:6px 0 14px;font-weight:600;color:#3B5446}}
+.c__tabs{{display:inline-flex;background:#E6ECE7;border-radius:99px;padding:4px;gap:4px;margin-bottom:12px}}
+.c__tabs button{{border:0;border-radius:99px;min-height:40px;padding:6px 16px;font:inherit;font-weight:700;color:#0E4B2F;background:transparent;cursor:pointer}}
+.c__tabs button[aria-pressed="true"]{{background:#0E4B2F;color:#fff}}
+.c__qr{{width:100%;max-width:300px;margin:0 auto;background:#fff;border-radius:14px;padding:8px;border:1px solid #DCE5DD}}
+.c__qr svg{{display:block;width:100%;height:auto}}
+.c__hint{{margin:10px 0 0;font-size:.92rem;color:#3B5446}}
+.c__list{{list-style:none;margin:0;padding:0;display:grid;gap:10px}}
+.c__list a,.c__save{{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border-radius:14px;background:#fff;color:#0E4B2F;text-decoration:none;font-weight:700;overflow-wrap:anywhere;border:0;width:100%;font:inherit;font-weight:700;cursor:pointer;text-align:left}}
+.c__list svg{{flex:none;width:24px;height:24px}}
+.c__list small{{display:block;font-weight:500;color:#4B5E53;font-size:.8rem}}
+.c__save{{justify-content:center;background:#F2C14E;color:#10251A;font-size:1.05rem}}
+.c__foot{{text-align:center;color:#BFE6D1;font-size:.85rem;margin:4px 0 0}}
+[hidden]{{display:none!important}}
+</style>
+</head>
+<body>
+<main class="c">
+  <img class="c__logo" src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="{e(B['brand'])}" width="1570" height="500">
+  <section class="c__card" aria-labelledby="nm">
+    <h1 id="nm">{e(B['owner_name'])}</h1>
+    <p class="c__role">Owner · {e(B['brand'])}</p>
+    <div class="c__tabs" role="group" aria-label="What the QR code opens"><button type="button" aria-pressed="true" data-qr="contact">Save contact</button><button type="button" aria-pressed="false" data-qr="site">Website</button></div>
+    <div class="c__qr" data-panel="contact">{qr_contact}</div>
+    <div class="c__qr" data-panel="site" hidden>{qr_site}</div>
+    <p class="c__hint" data-hint>Point your phone camera here to save my number, email and website.</p>
+  </section>
+  <ul class="c__list" role="list">
+    <li><a href="tel:{tel}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>{e(B['phone_display'])}<small>Call</small></span></a></li>
+    <li><a href="sms:{sms}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>Send a text<small>{e(B['phone_display'])}</small></span></a></li>
+    <li><a href="mailto:{e(B['email'])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>{e(B['email'])}<small>Email</small></span></a></li>
+    <li><a href="{site}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>diamalayeremodeling.com<small>See our work and request an estimate</small></span></a></li>
+  </ul>
+  <a class="c__save" href="mamadou-ane.vcf" download>Save contact to this phone</a>
+  <p class="c__foot">Kitchens · Bathrooms · Basements · Flooring · Framing · Painting<br>Columbus, Ohio</p>
+</main>
+<script>
+(function(){{var b=document.querySelectorAll('[data-qr]'),h=document.querySelector('[data-hint]');
+b.forEach(function(x){{x.addEventListener('click',function(){{var k=x.getAttribute('data-qr');b.forEach(function(y){{y.setAttribute('aria-pressed',String(y===x));}});
+document.querySelectorAll('[data-panel]').forEach(function(p){{p.hidden=p.getAttribute('data-panel')!==k;}});
+h.textContent=k==='site'?'Point your phone camera here to open our website.':'Point your phone camera here to save my number, email and website.';}});}});}})();
+</script>
+</body>
+</html>'''
+    (out / 'index.html').write_text(doc, encoding='utf-8')
+
 # ------------------------------------------------------------------ static files
 def write_static():
     if DIST.exists():
@@ -840,13 +973,16 @@ def write_static():
     (DIST / 'assets/css').mkdir(parents=True, exist_ok=True)
     (DIST / 'assets/js').mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / 'src/site.css', DIST / 'assets/css/site.css')
-    for js in ['site.js', 'dashboard.js']:
+    for js in ['site.js', 'dashboard.js', 'billing.js']:
         shutil.copy(ROOT / 'src' / js, DIST / 'assets/js' / js)
+    shutil.copy(ROOT / 'src/billing.css', DIST / 'assets/css/billing.css')
+    (DIST / 'assets/js/vendor').mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / 'src/vendor/pdf-lib.min.js', DIST / 'assets/js/vendor/pdf-lib.min.js')
     # Reverse (light-on-dark) logo ships as its own file from the approved logo package (public/brand/).
 
 def write_seo_files():
     if PROD:
-        robots = 'User-agent: *\nAllow: /\nDisallow: /dashboard/\n'
+        robots = 'User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /billing/\n'
         if SITE_URL:
             robots += f'\nSitemap: {SITE_URL}/sitemap.xml\n'
     else:
@@ -860,6 +996,8 @@ def write_seo_files():
     if not PROD:
         hdr.append('  X-Robots-Tag: noindex, nofollow')
     hdr += ['/dashboard/*', '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-store',
+            '/billing/*', '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-cache',
+            '/card/*.vcf', '  Content-Type: text/vcard; charset=utf-8',
             '/assets/*', '  Cache-Control: public, max-age=604800']
     (DIST / '_headers').write_text('\n'.join(hdr) + '\n')
 
@@ -871,7 +1009,7 @@ def main():
     build_projects_index()
     for p in PROJECTS:
         build_project(p)
-    build_about(); build_areas(); build_contact(); build_privacy(); build_404(); build_dashboard()
+    build_about(); build_areas(); build_contact(); build_privacy(); build_404(); build_dashboard(); build_billing(); build_card()
     write_seo_files()
     print(f'Built {len(pages_built)} indexable pages + 404 + dashboard into {DIST} (env={ENV}, form={FORM_MODE}, links={LINK_MODE}, site_url={SITE_URL or "unset"})')
     if PROD and not SITE_URL:
