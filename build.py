@@ -27,6 +27,16 @@ if FORM_MODE not in ('netlify', 'demo'):
     FORM_MODE = 'demo'
 DEMO_DASHBOARD = (not PROD) or os.environ.get('ENABLE_DEMO_DASHBOARD', '').lower() == 'true'
 MEDIA = json.load(open(ROOT / 'media.json'))
+import hashlib
+def _ver(*paths):
+    h = hashlib.md5()
+    for p in paths:
+        h.update((ROOT / p).read_bytes())
+    return h.hexdigest()[:10]
+# Cache-busting versions: assets are cached for a week, so every changed file gets a new URL.
+VER_CSS = _ver('src/site.css')
+VER_JS = _ver('src/site.js', 'src/dashboard.js')
+VER_MEDIA = _ver('media.json')
 B = BUSINESS
 e = html.escape
 pages_built = []
@@ -106,9 +116,9 @@ def video(vkey, cls=''):
     m = MEDIA['videos'][stem]
     mins = int(m['duration'] // 60); secs = int(m['duration'] % 60)
     dur = f'{mins}:{secs:02d}'
-    return (f'<figure class="video {cls}"><button type="button" class="video__btn" data-video="{asset(f"assets/video/{stem}.mp4")}" '
+    return (f'<figure class="video {cls}"><button type="button" class="video__btn" data-video="{asset(f"assets/video/{stem}.mp4")}?v={VER_MEDIA}" '
             f'data-w="{m["w"]}" data-h="{m["h"]}" aria-label="Play video: {e(label)} ({dur}, no sound)">'
-            f'<img src="{asset(f"assets/video/{stem}-poster.webp")}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async">'
+            f'<img src="{asset(f"assets/video/{stem}-poster.webp")}?v={_ver('public/assets/video/' + stem + '-poster.webp')}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async">'
             f'<span class="video__play">{icon("play", 26)}</span><span class="video__meta">{dur} · no sound</span></button>'
             f'<figcaption>{e(label)}</figcaption></figure>')
 
@@ -243,7 +253,7 @@ def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_im
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, separators=(",", ":"))}</script>' for s in schemas)
     gsc = f'<meta name="google-site-verification" content="{e(GSC)}">' if GSC and PROD else ''
     cfg = {'formMode': FORM_MODE, 'mirror': not PROD, 'env': ENV, 'ga4': GA4_ID, 'home': link(''), 'dash': link('dashboard/')}
-    js = ''.join(f'<script src="{asset(f"assets/js/{s}.js")}" defer></script>' for s in scripts)
+    js = ''.join(f'<script src="{asset(f"assets/js/{s}.js")}?v={VER_JS}" defer></script>' for s in scripts)
     doc = f'''<!doctype html>
 <html lang="en-US">
 <head>
@@ -268,7 +278,7 @@ def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_im
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
-<link rel="stylesheet" href="{asset('assets/css/site.css')}">
+<link rel="stylesheet" href="{asset('assets/css/site.css')}?v={VER_CSS}">
 {preload}
 <script>document.documentElement.classList.add('js');window.DHR={json.dumps(cfg)};</script>
 {ld}

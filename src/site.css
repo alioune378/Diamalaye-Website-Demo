@@ -87,8 +87,8 @@ main:focus { outline: none; }
   .nav__toggle { display: inline-flex; align-items: center; justify-content: center; }
   .nav__toggle[aria-expanded="true"] .i-open { display: none; }
   .nav__toggle[aria-expanded="true"] .i-close { display: block; }
-  .nav__menu { position: fixed; inset: var(--hdr, 80px) 0 auto 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--ivory); border-top: 1px solid var(--line);
-    padding: 12px 20px 28px; box-shadow: 0 24px 40px rgba(14,75,47,.12); display: none; max-height: calc(100vh - var(--hdr, 80px)); overflow: auto; }
+  .nav__menu { position: fixed; top: 100%; left: 0; right: 0; height: calc(100vh - var(--hdr, 80px)); height: calc(100dvh - var(--hdr, 80px)); flex-direction: column; align-items: stretch; gap: 0; background: var(--ivory); border-top: 1px solid var(--line);
+    padding: 12px 20px 28px; box-shadow: 0 24px 40px rgba(14,75,47,.12); display: none; overflow: auto; overscroll-behavior: contain; }
   .nav__menu.is-open { display: flex; }
   .nav__menu ul { flex-direction: column; gap: 0; }
   .nav__menu ul a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 1.05rem; }

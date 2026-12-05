@@ -51,13 +51,14 @@
     }
     if (!toggle || !menu) return;
     function close(focus) {
-      toggle.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open'); document.body.style.overflow = '';
       if (focus) toggle.focus();
     }
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
       if (!open && header) document.documentElement.style.setProperty('--hdr', Math.round(header.getBoundingClientRect().bottom) + 'px');
       toggle.setAttribute('aria-expanded', String(!open)); menu.classList.toggle('is-open', !open);
+      document.body.style.overflow = open ? '' : 'hidden';
       if (!open) { var first = $('a', menu); if (first) first.focus(); }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) close(true); });
