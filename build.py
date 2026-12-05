@@ -507,7 +507,7 @@ def build_services_index():
 {cta_band()}'''
     ctx.path = 'services/'; ctx.depth = 1
     page('services/', 'Home Remodeling Services | Diamalaye',
-         'Remodeling services in Columbus, Ohio: kitchens, bathrooms, basements, flooring, carpentry, media walls, framing, painting and drywall.',
+         'Remodeling services in Columbus, Ohio: kitchens, bathrooms, basements, flooring, carpentry, media walls, framing, painting, drywall and electrical.',
          body, schema=crumb_schema([('Home', ''), ('Services', None)]))
 
 def build_service(s):

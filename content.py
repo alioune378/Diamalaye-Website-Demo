@@ -300,6 +300,24 @@ SERVICES = [
                 ('Do you paint trim and molding too?', 'Yes. Trim, baseboards and molding can be painted with the walls or in a contrasting color.')],
         'related': ['framing', 'interior-remodeling', 'custom-carpentry'],
     },
+    {
+        'slug': 'electrical', 'name': 'Electrical', 'short': 'Electrical',
+        'title': 'Electrical for Remodels Columbus, OH | Diamalaye',
+        'desc': 'Electrical work for remodels in Columbus, Ohio: lighting, fixtures, outlets and switches, coordinated with our licensed electrician.',
+        'h1': 'Electrical for Your Remodel in Columbus, Ohio',
+        'card': 'Lighting, fixtures, outlets and switches for your remodel, coordinated with our licensed electrician.',
+        'hero': 'gv_finished',
+        'lead': 'New kitchens, bathrooms, basements and media walls usually need new lighting and power. We plan the electrical side with the rest of your remodel, and the work is coordinated with our licensed electrician, so you deal with one team from start to finish.',
+        'scope': ['Light fixtures and vanity lighting', 'Accent and cabinet lighting', 'Outlets and switches in remodeled rooms', 'Power for media walls and built-ins', 'Electrical planned with framing and drywall'],
+        'benefits': [('Licensed electrician', 'Electrical work on our projects is coordinated with our licensed electrician.'),
+                     ('Planned with the remodel', 'Lighting and outlets are decided before walls close, not after.'),
+                     ('One point of contact', 'You talk to us; we coordinate the trades.')],
+        'gallery': ['gv_finished', 'pb_walls', 'media_complete', 'media_finishing', 'bo_ceiling2'],
+        'projects': ['custom-tv-media-wall', 'gray-double-vanity-remodel', 'interior-renovation'],
+        'faq': [('Who does the electrical work?', 'Electrical work on our projects is coordinated with our licensed electrician.'),
+                ('Can you add lighting as part of my remodel?', 'Yes. Tell us what you have in mind, like vanity lights, cabinet lighting or new fixtures, and we will plan it with the rest of the project.')],
+        'related': ['interior-remodeling', 'media-walls', 'kitchen-remodeling'],
+    },
 ]
 SERVICE_BY_SLUG = {s['slug']: s for s in SERVICES}
 
@@ -484,7 +502,7 @@ VALUES = [
 
 HOME_FAQ = [
     ('Which areas do you serve?', 'We serve Columbus, including the east, north and west sides, Franklin County and nearby suburbs: Dublin, Hilliard, Powell, Westerville, Worthington, Gahanna, New Albany, Reynoldsburg, Pickerington, Canal Winchester and Grove City. If you are nearby and not sure, include your ZIP code in your request and we will let you know.'),
-    ('What kinds of projects do you take on?', 'Kitchen remodeling, bathroom work, basement finishing, flooring, custom carpentry and accent walls, TV media walls, framing, drywall and painting.'),
+    ('What kinds of projects do you take on?', 'Kitchen remodeling, bathroom work, basement finishing, flooring, custom carpentry and accent walls, TV media walls, framing, drywall and painting, plus electrical coordinated with our licensed electrician.'),
     ('How long has Diamalaye been in business?', 'Diamalaye Construction LLC was established in 2020. The owner brings 18 years of hands-on experience in construction and remodeling.'),
     ('How do I request an estimate?', 'Use the estimate request form or call (614) 805-3345. Photos of the space help us understand your project before we talk.'),
     ('Can I send photos of my space?', 'Yes. The estimate request form accepts photos, and they help us prepare for the first conversation.'),
