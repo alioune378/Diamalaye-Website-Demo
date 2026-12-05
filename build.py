@@ -111,16 +111,28 @@ def gallery(keys, group, cols='gallery', keep_order=False):
                      f'<span class="gallery__zoom">{icon("expand", 18)}<span class="sr-only">View larger photo</span></span></a></li>')
     return f'<ul class="{cols}" role="list">{"".join(items)}</ul>'
 
-def video(vkey, cls=''):
-    stem, label = V[vkey]
+def MEDIA_DUR(vkey):
+    d = MEDIA['videos'][V[vkey][0]]['duration']
+    return f'{int(d // 60)}:{int(d % 60):02d}'
+
+def vthumb_srcset(stem):
+    return f"{asset(f'assets/video/{stem}-thumb-640.webp')} 640w, {asset(f'assets/video/{stem}-thumb.webp')} 1152w"
+
+def video(vkey, featured=False, heading='h3'):
+    """16:9 poster thumbnail that opens the video in a lightbox. The video file loads only when opened."""
+    stem, label, title = V[vkey]
     m = MEDIA['videos'][stem]
-    mins = int(m['duration'] // 60); secs = int(m['duration'] % 60)
-    dur = f'{mins}:{secs:02d}'
-    return (f'<figure class="video {cls}"><button type="button" class="video__btn" data-video="{asset(f"assets/video/{stem}.mp4")}?v={VER_MEDIA}" '
-            f'data-w="{m["w"]}" data-h="{m["h"]}" aria-label="Play video: {e(label)} ({dur}, no sound)">'
-            f'<img src="{asset(f"assets/video/{stem}-poster.webp")}?v={_ver('public/assets/video/' + stem + '-poster.webp')}" alt="" width="{m["w"]}" height="{m["h"]}" loading="lazy" decoding="async">'
-            f'<span class="video__play">{icon("play", 26)}</span><span class="video__meta">{dur} · no sound</span></button>'
-            f'<figcaption>{e(label)}</figcaption></figure>')
+    dur = f"{int(m['duration'] // 60)}:{int(m['duration'] % 60):02d}"
+    sizes = '(min-width: 1100px) 760px, (min-width: 700px) 66vw, 100vw' if featured else '(min-width: 1100px) 380px, (min-width: 700px) 31vw, 46vw'
+    return (f'<figure class="vcard{" vcard--featured" if featured else ""}">'
+            f'<button type="button" class="vcard__btn" data-video="{asset(f"assets/video/{stem}.mp4")}?v={VER_MEDIA}" data-w="{m["w"]}" data-h="{m["h"]}" '
+            f'data-title="{e(title)}" data-desc="{e(label)}" aria-label="Play video: {e(title)} ({dur})">'
+            f'<img src="{asset(f"assets/video/{stem}-thumb-640.webp")}" srcset="{vthumb_srcset(stem)}" sizes="{sizes}" alt="" width="1152" height="648" loading="lazy" decoding="async">'
+            f'<span class="vcard__play" aria-hidden="true">{icon("play", 26)}</span><span class="vcard__dur" aria-hidden="true">{dur}</span></button>'
+            f'<figcaption><{heading} class="vcard__t">{e(title)}</{heading}></figcaption></figure>')
+
+def video_grid(keys):
+    return f'<div class="vgal">{"".join(video(k) for k in keys)}</div>' if keys else ''
 
 OWNER_CAPTION = ('Illustrative portrait of the owner (edited image).' if PROD else
                  'Illustrative portrait of the owner (edited image). Pending owner approval or replacement before launch.')
@@ -291,6 +303,11 @@ def page(path, title, desc, body, schema=None, noindex=False, body_cls='', og_im
 </main>
 {footer()}
 {consent_banner()}
+<dialog class="vbox" data-vbox aria-label="Video player">
+  <div class="vbox__inner"><video class="vbox__video" controls playsinline preload="none" data-vbox-video></video>
+  <p class="vbox__cap"><strong data-vbox-title></strong> <span data-vbox-desc></span></p></div>
+  <button type="button" class="vbox__close" data-vbox-close aria-label="Close video">{icon('close', 26)}</button>
+</dialog>
 <dialog class="lightbox" data-lightbox-dialog aria-label="Photo viewer">
   <figure><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
   <button type="button" class="lightbox__btn lightbox__close" data-lb-close aria-label="Close photo viewer">{icon('close', 24)}</button>
@@ -421,11 +438,20 @@ def build_home():
   </div>
 </section>
 
-<section class="section" aria-labelledby="vid-h">
+<section class="section vsec" aria-labelledby="vid-h">
   <div class="wrap">
-    <div class="section-head">{eyebrow('Walk through the work')}<h2 id="vid-h" class="h2">See it the way you would in person</h2>
-    <p class="section-head__p">Short walkthrough clips from recent projects. Tap to play; videos have no sound.</p></div>
-    <div class="video-row">{video('sr_door_walk')}{video('pb_walk')}{video('basement_walk')}</div>
+    <div class="section-head">{eyebrow('Video walkthroughs')}<h2 id="vid-h" class="h2">Craftsmanship in Motion</h2>
+    <p class="section-head__p">Take a closer look at the quality and attention to detail behind our remodeling projects.</p></div>
+    <div class="vfeat">
+      {video(VIDEO_FEATURED[0], featured=True, heading='h3')}
+      <div class="vfeat__info">
+        <p class="proj-card__tag">Featured walkthrough · {e(MEDIA_DUR(VIDEO_FEATURED[0]))}</p>
+        <p class="vfeat__desc">{e(V[VIDEO_FEATURED[0]][1])}.</p>
+        <p class="vfeat__links"><button type="button" class="btn btn--primary" data-play-featured>{icon('play', 16)}Play video</button>
+        <a class="text-link" href="{link('projects/' + VIDEO_FEATURED[1] + '/')}">View the project {icon('arrow', 16)}</a></p>
+      </div>
+    </div>
+    {video_grid(VIDEO_GRID)}
   </div>
 </section>
 
@@ -480,8 +506,7 @@ def build_service(s):
     crumb_items = [('Home', ''), ('Services', 'services/'), (s['name'], None)]
     scope = ''.join(f'<li>{icon("check", 18)}<span>{e(x)}</span></li>' for x in s['scope'])
     bens = ''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in s['benefits'])
-    vids = ''.join(video(v) for v in s.get('videos', []))
-    vid_html = f'<div class="video-row video-row--compact">{vids}</div>' if vids else ''
+    vid_html = video_grid(s.get('videos', []))
     steps = ''.join(f'<li><span class="process__n" aria-hidden="true">{i + 1:02d}</span><strong>{e(t)}</strong></li>' for i, (t, d) in enumerate(HOW_IT_WORKS))
     related = ''.join(f'<li><a href="{link("services/" + r + "/")}">{e(SERVICE_BY_SLUG[r]["name"])} {icon("arrow", 16)}</a></li>' for r in s['related'])
     body = f'''<section class="svc-hero"><div class="wrap svc-hero__grid">
@@ -540,8 +565,7 @@ def build_project(p):
         feature = f'<section class="section section--forest section--tight"><div class="wrap">{eyebrow("Before & after", True)}<h2 class="h2 center">Before and after</h2>{before_after(p)}</div></section>'
     elif p.get('sequence'):
         feature = f'<section class="section section--tight"><div class="wrap">{eyebrow("Process documentation")}<h2 class="h2 center">Documenting the work</h2>{sequence(p)}</div></section>'
-    vids = ''.join(video(v) for v in p.get('videos', []))
-    vid_html = f'<div class="video-row video-row--compact">{vids}</div>' if vids else ''
+    vid_html = video_grid(p.get('videos', []))
     others = [x['slug'] for x in PROJECTS if x['slug'] != p['slug'] and x['service'] == p['service']][:2]
     others += [x['slug'] for x in PROJECTS if x['slug'] != p['slug'] and x['slug'] not in others][:3 - len(others)]
     body = f'''<section class="svc-hero"><div class="wrap svc-hero__grid">

@@ -65,9 +65,12 @@ const results = []; const ok = (name, pass, info = '') => { results.push({ name,
   await p.keyboard.press('Escape');
   ok('Lightbox closes with Escape', !(await p.evaluate(() => document.querySelector('[data-lightbox-dialog]').open)));
   await p.goto(BASE + 'projects/interior-renovation/', { waitUntil: 'networkidle' });
-  await p.locator('[data-video]').first().click();
-  const vid = await p.evaluate(() => { const v = document.querySelector('main video'); return v && { muted: v.muted, controls: v.controls }; });
-  ok('Video plays only after click, muted with controls', !!vid && vid.muted && vid.controls, JSON.stringify(vid));
+  ok('Video files are not loaded before a click', (await p.evaluate(() => [...document.querySelectorAll('video')].every(v => !v.getAttribute('src')))));
+  await p.locator('.vcard__btn').first().click(); await p.waitForTimeout(600);
+  const vid = await p.evaluate(() => { const d = document.querySelector('[data-vbox]'), v = d.querySelector('video'), r = v.getBoundingClientRect(); return { open: d.open, controls: v.controls, ratio: r.width / r.height, nat: v.videoWidth / v.videoHeight }; });
+  ok('Video opens in a lightbox with controls and its original aspect ratio', vid.open && vid.controls && Math.abs(vid.ratio - vid.nat) < 0.02, JSON.stringify(vid));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  ok('Closing the lightbox stops and unloads the video', await p.evaluate(() => !document.querySelector('[data-vbox]').open && !document.querySelector('[data-vbox] video').getAttribute('src')));
 
   // ---- estimate form
   await p.goto(BASE + 'contact/?service=flooring', { waitUntil: 'networkidle' });

@@ -72,18 +72,23 @@ P = {
     'owner': ('owner/owner-branded-portrait', 'Illustrative edited portrait of the owner of Diamalaye Home Remodeling in a branded polo shirt', 'illustrative'),
 }
 
+# key -> (file stem, accessible description, short project title shown under the thumbnail)
 V = {
-    'bo_walk': ('interior-renovation-walkthrough', 'Walkthrough of the finished interior renovation'),
-    'sr_door_walk': ('shower-remodel-glass-door', 'Installing the sliding glass shower door'),
-    'pb_walk': ('panel-bathroom-walkthrough', 'Walkthrough of a bathroom finished in black and gold marble-look wall panels'),
-    'pb_install_walk': ('panel-bathroom-installation', 'Installing black marble-look wall panels'),
-    'plank_walk': ('plank-flooring-walkthrough', 'Walkthrough of light wood-look plank flooring through a home'),
-    'fluted_walk': ('fluted-wall-walkthrough', 'Walkthrough of gold fluted wall panels installed below a painted wall'),
-    'basement_walk': ('basement-hallway-walkthrough', 'Walkthrough of a basement hallway and room with wood-look flooring'),
-    'vanity_walk': ('bathroom-double-vanity-walkthrough', 'Bathroom walkthrough showing a double vanity and tiled shower'),
-    'tub_walk': ('tub-surround-walkthrough', 'Walkthrough of a white bathtub surround'),
-    'tub_wip': ('tub-surround-work-in-progress', 'Craftsperson working on a white bathtub surround'),
+    'bo_walk': ('interior-renovation-walkthrough', 'Walkthrough of the finished interior renovation', 'Interior renovation walkthrough'),
+    'sr_door_walk': ('shower-remodel-glass-door', 'Installing the sliding glass shower door', 'Tub-to-shower remodel: glass door'),
+    'pb_walk': ('panel-bathroom-walkthrough', 'Walkthrough of a bathroom finished in black and gold marble-look wall panels', 'Black marble-look panel bathroom'),
+    'pb_install_walk': ('panel-bathroom-installation', 'Installing black marble-look wall panels', 'Installing marble-look wall panels'),
+    'plank_walk': ('plank-flooring-walkthrough', 'Walkthrough of light wood-look plank flooring through a home', 'Wood-look plank flooring'),
+    'fluted_walk': ('fluted-wall-walkthrough', 'Walkthrough of gold fluted wall panels installed below a painted wall', 'Gold fluted accent wainscot'),
+    'basement_walk': ('basement-hallway-walkthrough', 'Walkthrough of a basement hallway and room with wood-look flooring', 'Basement flooring and finish'),
+    'vanity_walk': ('bathroom-double-vanity-walkthrough', 'Bathroom walkthrough showing a double vanity and tiled shower', 'Double vanity and tiled shower'),
+    'tub_walk': ('tub-surround-walkthrough', 'Walkthrough of a white bathtub surround', 'Bathtub surround walkthrough'),
+    'tub_wip': ('tub-surround-work-in-progress', 'Craftsperson working on a white bathtub surround', 'Bathtub surround installation'),
 }
+
+# Home page "Craftsmanship in Motion" gallery: one featured clip, then a curated grid.
+VIDEO_FEATURED = ('vanity_walk', 'tiled-shower-with-niche')
+VIDEO_GRID = ['sr_door_walk', 'pb_walk', 'fluted_walk', 'pb_install_walk', 'basement_walk', 'tub_wip']
 
 STAGE_LABEL = {'finished': 'Finished', 'in-progress': 'In progress', 'near-completion': 'Near completion',
                'before': 'Before', 'after': 'After', 'illustrative': 'Illustrative'}
