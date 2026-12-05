@@ -146,7 +146,8 @@ main:focus { outline: none; }
 .hero__bg { position: absolute; inset: 0; z-index: -2; }
 .hero__bg img { width: 100%; height: 100%; object-fit: cover; }
 .hero--photo::before { content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(8,44,27,.94) 0%, rgba(8,44,27,.86) 34%, rgba(8,44,27,.45) 58%, rgba(8,44,27,.05) 82%); }
+  background: linear-gradient(90deg, rgba(8,44,27,.86) 0%, rgba(8,44,27,.74) 32%, rgba(8,44,27,.34) 54%, rgba(8,44,27,0) 74%); }
+.hero--photo .hero__copy { text-shadow: 0 1px 14px rgba(4,24,14,.45); }
 .hero__inner { padding: clamp(48px, 7vw, 88px) 0; }
 .hero--photo .hero__copy { max-width: 600px; }
 .hero--photo .hero__h1 { color: var(--mint); }

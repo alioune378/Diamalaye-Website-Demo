@@ -203,7 +203,7 @@ def header():
     return f'''{ribbon}<a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="wrap site-header__in">
-    <a class="logo" href="{link('')}" aria-label="{e(B['brand'])}, home"><img src="{asset('brand/diamalaye-horizontal.svg')}" alt="{e(B['brand'])}" width="1075" height="375"></a>
+    <a class="logo" href="{link('')}" aria-label="{e(B['brand'])}, home"><img src="{asset('brand/diamalaye-horizontal.svg')}" alt="{e(B['brand'])}" width="1570" height="500"></a>
     <nav class="nav" aria-label="Main">
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>{icon('menu', 24, 'icon i-open')}{icon('close', 24, 'icon i-close')}<span class="sr-only">Menu</span></button>
       <div class="nav__menu" id="nav-menu" data-nav-menu>
@@ -223,7 +223,7 @@ def footer():
   <div class="site-footer__body"><div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="{e(B['brand'])}" width="1075" height="375" loading="lazy">
+        <img src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="{e(B['brand'])}" width="1570" height="500" loading="lazy">
         <p>Building Better Homes. Bringing Peace of Mind.</p>
         <p class="footer-legal">{e(B['brand'])} is operated by {e(B['legal'])}. Serving homeowners since {B['founded']}.</p>
       </div>
@@ -759,7 +759,7 @@ def build_dashboard():
     body = f'''<div class="dash" data-dashboard>
 <div class="dash-gate" data-gate>
   <div class="dash-gate__card">
-    <img src="{asset('brand/diamalaye-shield.svg')}" alt="" width="64" height="72">
+    <img src="{asset('brand/diamalaye-shield.svg')}" alt="" width="64" height="76">
     <h1 class="h2">Owner dashboard</h1>
     <p class="dash-warn"><strong>Demo preview.</strong> All records here are synthetic examples plus any estimate requests you submit in this browser. Data is stored only in this browser (localStorage), has no sign-in, and is not shared with anyone. Production use requires server-backed storage, owner sign-in and notifications.</p>
     <button type="button" class="btn btn--primary" data-enter>Open demo dashboard{icon('arrow', 18)}</button>
@@ -767,7 +767,7 @@ def build_dashboard():
 </div>
 <div class="dash-app" data-app hidden>
   <aside class="dash-side">
-    <img class="dash-side__logo" src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="Diamalaye Home Remodeling" width="1075" height="375">
+    <img class="dash-side__logo" src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="Diamalaye Home Remodeling" width="1570" height="500">
     <nav aria-label="Dashboard"><ul role="list" class="dash-tabs">
       <li><button type="button" data-tab="leads" aria-current="true">Leads</button></li>
       <li><button type="button" data-tab="reminders">Reminders</button></li>
@@ -830,11 +830,7 @@ def write_static():
     shutil.copy(ROOT / 'src/site.css', DIST / 'assets/css/site.css')
     for js in ['site.js', 'dashboard.js']:
         shutil.copy(ROOT / 'src' / js, DIST / 'assets/js' / js)
-    # Reverse (light-on-dark) horizontal logo: recolor the wordmark group only.
-    svg = (ROOT / 'public/brand/diamalaye-horizontal.svg').read_text()
-    head, sep, tail = svg.partition('<g transform="translate(350,-255)">')
-    tail = tail.replace('fill="#0E4B2F"', 'fill="#F9F7EE"', 1).replace('fill="#477D50"', 'fill="#BFE6D1"', 1)
-    (DIST / 'brand/diamalaye-horizontal-reverse.svg').write_text(head + sep + tail)
+    # Reverse (light-on-dark) logo ships as its own file from the approved logo package (public/brand/).
 
 def write_seo_files():
     if PROD:

@@ -76,12 +76,10 @@ for stem, src in sorted(videos.items()):
     j = json.loads(pr.stdout)
     vmeta[stem] = {'w': j['streams'][0]['width'], 'h': j['streams'][0]['height'], 'duration': round(float(j['format']['duration']), 1), 'bytes': dst.stat().st_size}
 
-# 4. Brand
+# 4. Brand — approved logo package (Dec 5 2026) lives in public/brand/ and public/brand/package/;
+# it is no longer copied from MASTER. Icons and the Open Graph image are derived from it here.
 B = ROOT / 'public/brand'
-B.mkdir(parents=True, exist_ok=True)
-for f in ['diamalaye-horizontal.svg', 'diamalaye-shield.svg', 'diamalaye-stacked.svg', 'diamalaye-horizontal.png', 'diamalaye-shield.png']:
-    shutil.copy(MASTER / 'brand' / f, B / f)
-shield = Image.open(MASTER / 'brand/diamalaye-shield.png').convert('RGBA')
+shield = Image.open(B / 'diamalaye-shield.png').convert('RGBA')
 def square(im, size, pad=0.06, bg=None):
     c = Image.new('RGBA', (size, size), bg or (0, 0, 0, 0))
     t = im.copy(); t.thumbnail((int(size * (1 - 2 * pad)),) * 2, Image.LANCZOS)
@@ -89,13 +87,13 @@ def square(im, size, pad=0.06, bg=None):
 square(shield, 32, 0.02).save(ROOT / 'public/favicon-32.png')
 square(shield, 180, 0.1, (249, 247, 238, 255)).convert('RGB').save(ROOT / 'public/apple-touch-icon.png')
 square(shield, 512, 0.1, (249, 247, 238, 255)).save(ROOT / 'public/icon-512.png')
-shutil.copy(MASTER / 'brand/diamalaye-shield.svg', ROOT / 'public/favicon.svg')
-# Open Graph image: finished kitchen photo + logo strip
-k = ImageOps.fit(Image.open(MASTER / 'website/kitchen/kitchen-remodel-after.webp').convert('RGB'), (1200, 630), Image.LANCZOS, centering=(0.5, 0.55))
+shutil.copy(B / 'diamalaye-shield.svg', ROOT / 'public/favicon.svg')
+# Open Graph image: retouched hero kitchen + logo strip
+k = ImageOps.fit(Image.open(ROOT / 'media_src/kitchen/kitchen-remodel-finished-retouched.jpg').convert('RGB'), (1200, 630), Image.LANCZOS, centering=(0.5, 0.4))
 strip = Image.new('RGBA', (1200, 130), (249, 247, 238, 240))
-logo = Image.open(MASTER / 'brand/diamalaye-horizontal.png').convert('RGBA'); logo.thumbnail((360, 110), Image.LANCZOS)
+logo = Image.open(B / 'diamalaye-horizontal.png').convert('RGBA'); logo.thumbnail((380, 110), Image.LANCZOS)
 strip.paste(logo, (40, (130 - logo.height) // 2), logo)
-k.paste(strip, (0, 500), strip); k.save(ROOT / 'public/og-image.jpg', quality=84)
+k.paste(strip, (0, 500), strip); k.convert('RGB').save(ROOT / 'public/og-image.jpg', quality=84)
 
 json.dump({'images': manifest, 'videos': vmeta}, open(ROOT / 'media.json', 'w'), indent=1)
 print(len(manifest), 'images;', len(vmeta), 'videos')
