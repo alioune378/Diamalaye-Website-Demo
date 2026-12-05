@@ -507,7 +507,7 @@ def build_services_index():
 {cta_band()}'''
     ctx.path = 'services/'; ctx.depth = 1
     page('services/', 'Home Remodeling Services | Diamalaye',
-         'Remodeling services in Columbus, Ohio: kitchen and bathroom remodeling, basement finishing, flooring, custom carpentry, TV media walls and interior remodeling.',
+         'Remodeling services in Columbus, Ohio: kitchens, bathrooms, basements, flooring, carpentry, media walls, framing, painting and drywall.',
          body, schema=crumb_schema([('Home', ''), ('Services', None)]))
 
 def build_service(s):
@@ -633,7 +633,7 @@ def build_areas():
   {zip_check('areas')}</div></section>
 <section class="section section--tight"><div class="wrap areas">
   <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Columbus, Ohio</h2>
-    <p>We take on projects across the east, north and west sides of Columbus: kitchens, bathrooms, basements, flooring, carpentry and interior remodeling.</p>
+    <p>We take on projects across the east, north and west sides of Columbus: kitchens, bathrooms, basements, flooring, carpentry, framing, painting and interior remodeling.</p>
     <p><a class="text-link" href="{link('services/')}">Services in Columbus {icon('arrow', 16)}</a></p></article>
   <article class="area"><span class="area__icon">{icon('pin', 22)}</span><h2 class="h3">Franklin County</h2>
     <p>Beyond the city itself, we serve homeowners throughout Franklin County. Include your ZIP code when you get in touch so we can confirm.</p>
