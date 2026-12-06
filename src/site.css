@@ -617,3 +617,12 @@ html:not(.js) .form-nav [data-next], html:not(.js) .steps { display: none; }
 }
 .print-only { display: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Projects page: filter by service */
+.pf { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.pf-chip { font: 600 13px/1 var(--sans); letter-spacing: .04em; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.pf-chip span { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.pf-chip[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+.pf-chip[aria-pressed="true"] span { color: var(--mint); }
+.proj-card[hidden] { display: none; }
+@media (max-width: 600px) { .pf { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 0 20px 4px; scrollbar-width: none; } .pf-chip { flex: none; } }

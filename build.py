@@ -358,7 +358,7 @@ def project_cards(slugs=None, heading_level='h3'):
     ordered = sorted(PROJECTS, key=lambda p: STAGE_RANK.get(P[p['cover']][2], 2)) if not slugs else [PROJECT_BY_SLUG[s] for s in slugs]
     for p in ordered:
         svc = SERVICE_BY_SLUG[p['service']]
-        items.append(f'''<li class="proj-card"><a href="{link('projects/' + p['slug'] + '/')}">
+        items.append(f'''<li class="proj-card" data-service="{p['service']}"><a href="{link('projects/' + p['slug'] + '/')}">
   {img(p['cover'], '(min-width: 1100px) 31vw, (min-width: 700px) 46vw, 92vw', cls='proj-card__img')}
   <span class="proj-card__body"><span class="proj-card__tag">{e(svc['name'])} · {e(p['status'])}</span>
   <{heading_level} class="proj-card__h">{e(p['name'])}</{heading_level}><span class="proj-card__t">{e(p['summary'])}</span></span></a></li>''')
@@ -553,12 +553,26 @@ def build_service(s):
         svc_schema['provider']['@id'] = abs_url('#business')
     page(path, s['title'], s['desc'], body, schema=[svc_schema, crumb_schema(crumb_items), faq_schema(s['faq'])])
 
+def project_filter():
+    counts = {}
+    for p in PROJECTS: counts[p['service']] = counts.get(p['service'], 0) + 1
+    chips = [f'<button type="button" class="pf-chip" aria-pressed="true" data-pf="">All <span>{len(PROJECTS)}</span></button>']
+    for s in SERVICES:
+        if s['slug'] in counts:
+            chips.append(f'<button type="button" class="pf-chip" aria-pressed="false" data-pf="{s["slug"]}">{e(s["short"])} <span>{counts[s["slug"]]}</span></button>')
+    js = ('<script>(function(){var bs=document.querySelectorAll("[data-pf]");'
+          'function go(v){var cs=document.querySelectorAll(".proj-grid .proj-card");bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-pf")===v))});'
+          'cs.forEach(function(c){c.hidden=!!v&&c.getAttribute("data-service")!==v});}'
+          'bs.forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-pf");go(v);history.replaceState(null,"",v?"#"+v:location.pathname)})});'
+          'var h=location.hash.slice(1);if(h&&document.querySelector(\'[data-pf="\'+h+\'"]\'))document.addEventListener("DOMContentLoaded",function(){go(h)});})();</script>')
+    return f'<div class="pf" role="group" aria-label="Filter projects by service">{"".join(chips)}</div>' + js
+
 def build_projects_index():
     ctx.path = 'projects/'; ctx.depth = 1
     body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Projects', None)])}
   {eyebrow('Projects')}<h1 class="h1">Remodeling Projects</h1>
   <p class="page-hero__lead">Real work by our team: finished rooms, work in progress and the preparation behind them. Every photo is labeled so you know exactly what you are looking at.</p></div></section>
-<section class="section section--tight"><div class="wrap">{project_cards(heading_level='h2')}</div></section>
+<section class="section section--tight"><div class="wrap">{project_filter()}{project_cards(heading_level='h2')}</div></section>
 {cta_band('Have a project like one of these?')}'''
     page('projects/', 'Remodeling Projects | Diamalaye',
          'Photos and walkthrough videos of remodeling projects by Diamalaye: kitchens, bathrooms, basements, media walls, accent walls, flooring and interior renovation.',

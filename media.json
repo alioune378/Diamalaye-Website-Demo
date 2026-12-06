@@ -564,6 +564,182 @@
     800,
     940
    ]
+  },
+  "electrical/island-chandeliers-install-1": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/ceiling-fan-assembly": {
+   "w": 810,
+   "h": 1080,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "electrical/vanity-pendant-lights": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/island-chandeliers-install-2": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/led-ceiling-light-test": {
+   "w": 810,
+   "h": 1080,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "electrical/dining-crystal-linear-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/sunroom-ring-fan-light": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/stairwell-spiral-crystal-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/kitchen-lantern-pendant": {
+   "w": 810,
+   "h": 1080,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "electrical/cage-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/ceiling-fan-light-install": {
+   "w": 810,
+   "h": 1080,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "electrical/island-chandeliers-install-3": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/crystal-fan-chandelier-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/bedroom-fan-light-test": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/basement-recessed-lighting": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/tesla-ev-charger": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/vanity-light-bar": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/gold-bedroom-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/kitchen-crystal-linear-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/two-ring-led-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
   }
  },
  "videos": {
