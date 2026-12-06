@@ -1,5 +1,5 @@
 /* Diamalaye Quotes & Invoices: phone-first quote and invoice maker.
-   Everything is stored on this phone only (localStorage). PDF is built in the browser with pdf-lib
+   Saved on the device first, then synced to every signed-in device through /api (sync.js). PDF is built in the browser with pdf-lib
    and sent through the phone's share sheet (Messages, WhatsApp, Mail...). */
 (function () {
   'use strict';
@@ -27,7 +27,20 @@
     return d;
   }
   var db = load();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { toast('Could not save on this phone (storage full or blocked).'); return false; } }
+  var editing = null, pendingRemote = false;
+  var sync = window.DHRSync ? window.DHRSync.create('billing', {
+    key: KEY, lists: ['docs'], maxKeys: ['nextQ', 'nextI'],
+    get: function () { return db; },
+    set: function (d) { db = d; db.docs = db.docs || []; db.settings = Object.assign({}, DEFAULTS, db.settings || {}); db.docs.sort(function (a, b) { return (b.created || '') > (a.created || '') ? 1 : -1; }); },
+    onRemote: function () { var a = document.activeElement; if (a && a.closest && a.closest('[data-view]') && a.matches('input,textarea,select')) { pendingRemote = true; return; } route(); }
+  }) : null;
+  document.addEventListener('focusout', function () { if (pendingRemote) setTimeout(function () { var a = document.activeElement; if (pendingRemote && !(a && a.matches && a.matches('input,textarea,select'))) { pendingRemote = false; route(); } }, 400); });
+  function save() {
+    if (editing) { var i = db.docs.map(function (x) { return x.id; }).indexOf(editing.id); if (i > -1 && db.docs[i] !== editing) db.docs[i] = editing; else if (i < 0 && !(db.deleted || {})[editing.id]) db.docs.unshift(editing); }
+    var ok = sync ? sync.save() : (function () { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { return false; } })();
+    if (!ok) toast('Could not save on this device (storage full or blocked).');
+    return ok;
+  }
   function toast(msg) { $$('.b-toast').forEach(function (x) { x.remove(); }); var t = document.createElement('div'); t.className = 'b-toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
 
   function totals(doc) {
@@ -69,7 +82,8 @@
   window.addEventListener('hashchange', route);
   function route() {
     var h = location.hash.slice(1).split('/');
-    window.scrollTo(0, 0);
+    if (!pendingRemote) window.scrollTo(0, 0);
+    editing = (h[0] === 'edit' || h[0] === 'send') ? find(h[1]) || null : null;
     if (h[0] === 'edit' && find(h[1])) return renderEditor(find(h[1]));
     if (h[0] === 'send' && find(h[1])) return renderSend(find(h[1]));
     if (h[0] === 'settings') return renderSettings();
@@ -189,7 +203,7 @@
     });
     var cv = $('[data-convert]'); if (cv) cv.addEventListener('click', function () { var inv = newDoc('invoice', d); d.status = d.status === 'Draft' || d.status === 'Sent' ? 'Accepted' : d.status; save(); toast('Invoice ' + inv.number + ' created from this quote'); go('#edit/' + inv.id); });
     $('[data-dup]').addEventListener('click', function () { var c = newDoc(d.type, d); c.client = { name: '', phone: '', email: '', address: '' }; save(); toast('Copied as ' + c.number + '. Add the new customer.'); go('#edit/' + c.id); });
-    $('[data-del]').addEventListener('click', function () { if (!confirm('Delete ' + d.number + ' from this phone? This cannot be undone.')) return; db.docs = db.docs.filter(function (x) { return x.id !== d.id; }); save(); go('#'); });
+    $('[data-del]').addEventListener('click', function () { if (!confirm('Delete ' + d.number + '? It will be removed from all your devices.')) return; editing = null; if (sync) sync.remove(d.id); db.docs = db.docs.filter(function (x) { return x.id !== d.id; }); save(); go('#'); });
     refresh();
   }
   function field(id, label, path, val, type, ac, req, ph) {
@@ -363,13 +377,16 @@
       f('spay', 'How customers pay you', 'payment', 'area', 'Shown on invoices, e.g. "Check payable to Diamalaye Construction LLC, or Zelle to …". Leave empty to skip.') +
       f('sq', 'Default note on quotes', 'terms', 'area') + f('si', 'Default note on invoices', 'invoiceTerms', 'area') +
       '<div class="b-row">' + f('nq', 'Next quote number', 'nextQ', 'num') + f('ni', 'Next invoice number', 'nextI', 'num') + '</div></section>' +
-      '<section class="b-card"><h2>Backup</h2><p class="b-muted">Quotes and invoices are saved on this phone only. Save a backup file now and then, and keep it in your email or iCloud/Google Drive.</p>' +
-      '<div class="b-actions b-actions--2"><button type="button" class="b-btn b-btn--ghost" data-export>Save backup</button><label class="b-btn b-btn--ghost">Restore backup<input type="file" accept="application/json,.json" class="sr-only" data-import></label></div></section></form>';
+      '<section class="b-card"><h2>Backup</h2><p class="b-muted">Quotes and invoices sync to every device where you are signed in. You can still save a backup file now and then.</p>' +
+      '<div class="b-actions b-actions--2"><button type="button" class="b-btn b-btn--ghost" data-export>Save backup</button><label class="b-btn b-btn--ghost">Restore backup<input type="file" accept="application/json,.json" class="sr-only" data-import></label></div></section>' +
+      '<section class="b-card"><h2>Sync</h2><p class="b-muted">' + (sync && sync.online ? 'Signed in. Changes appear on your phone and computer.' : 'Not syncing. Sign in to see your quotes on every device.') + '</p>' +
+      '<div class="b-actions b-actions--2"><a class="b-btn b-btn--ghost" href="../books/">Open Books (pay, expenses, 1099)</a>' + (sync ? '<button type="button" class="b-btn b-btn--ghost" data-signout>' + (sync.online ? 'Sign out' : 'Sign in') + '</button>' : '') + '</div></section></form>';
+    var so = $('[data-signout]'); if (so) so.addEventListener('click', function () { sync.signOut(); });
     $('[data-settings]').addEventListener('input', function (e) { var k = e.target.getAttribute('data-s'); if (!k) return; var numKeys = ['taxRate', 'validDays', 'dueDays', 'nextQ', 'nextI']; s[k] = numKeys.indexOf(k) > -1 ? num(e.target.value) : e.target.value; save(); });
     $('[data-export]').addEventListener('click', function () { download(new File([JSON.stringify(db, null, 2)], 'diamalaye-quotes-backup-' + todayISO() + '.json', { type: 'application/json' })); });
     $('[data-import]').addEventListener('change', function (e) {
       var file = e.target.files[0]; if (!file) return;
-      file.text().then(function (txt) { var d = JSON.parse(txt); if (!d || !Array.isArray(d.docs)) throw new Error('bad'); if (!confirm('Replace everything on this phone with this backup (' + d.docs.length + ' documents)?')) return; db = d; db.settings = Object.assign({}, DEFAULTS, d.settings || {}); save(); toast('Backup restored'); go('#'); })
+      file.text().then(function (txt) { var d = JSON.parse(txt); if (!d || !Array.isArray(d.docs)) throw new Error('bad'); if (!confirm('Add this backup (' + d.docs.length + ' documents) to your quotes and invoices?')) return; d.docs.forEach(function (x) { x.updated = new Date().toISOString(); }); db = window.DHRSync ? window.DHRSync.merge(db, d, ['docs'], ['nextQ', 'nextI']) : d; db.settings = Object.assign({}, DEFAULTS, d.settings || {}); save(); toast('Backup restored'); go('#'); })
         .catch(function () { toast('That file is not a Diamalaye backup.'); });
     });
   }

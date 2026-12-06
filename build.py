@@ -835,7 +835,7 @@ def build_dashboard():
 # ------------------------------------------------------------------ quotes & invoices (owner tool, phone-first)
 def build_billing():
     ctx.path = 'billing/'; ctx.depth = 1
-    v = _ver('src/billing.js', 'src/billing.css')
+    v = _ver('src/billing.js', 'src/billing.css', 'src/sync.js')
     cfg = {'brand': B['brand'], 'legal': B['legal'], 'phone': B['phone_display'], 'email': B['email'], 'website': 'diamalayeremodeling.com',
            'city': 'Columbus, Ohio', 'owner': B['owner_first'], 'logo': asset('brand/diamalaye-horizontal.svg'), 'logoPng': asset('brand/diamalaye-horizontal-pdf.png')}
     manifest = {'name': 'Diamalaye Quotes & Invoices', 'short_name': 'Quotes', 'start_url': './', 'scope': './', 'display': 'standalone',
@@ -861,8 +861,9 @@ def build_billing():
 <link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="{asset('assets/css/billing.css')}?v={v}">
-<script>window.DHR_BILLING={json.dumps(cfg)};</script>
+<script>window.DHR_BILLING={json.dumps(cfg)};window.DHR_SHIELD={json.dumps(asset('brand/diamalaye-shield.svg'))};</script>
 <script src="{asset('assets/js/vendor/pdf-lib.min.js')}" defer></script>
+<script src="{asset('assets/js/sync.js')}?v={v}" defer></script>
 <script src="{asset('assets/js/billing.js')}?v={v}" defer></script>
 </head>
 <body>
@@ -873,6 +874,62 @@ def build_billing():
   <a class="b-icon" href="#settings" aria-label="Settings">&#9881;</a>
 </header>
 <main data-view><p>Loading…</p></main>
+<noscript><p style="padding:16px">This tool needs JavaScript turned on.</p></noscript>
+</body>
+</html>'''
+    (out / 'index.html').write_text(doc, encoding='utf-8')
+
+def build_books():
+    """Owner books: crew hours and pay, expenses, money in, job profit, year-end 1099 list. Synced like billing."""
+    ctx.path = 'books/'; ctx.depth = 1
+    v = _ver('src/books.js', 'src/books.css', 'src/billing.css', 'src/sync.js')
+    manifest = {'name': 'Diamalaye Books', 'short_name': 'Books', 'start_url': './', 'scope': './', 'display': 'standalone',
+                'background_color': '#F9F7EE', 'theme_color': '#0E4B2F',
+                'icons': [{'src': '../brand/billing-icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '../brand/billing-icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+    out = DIST / 'books'
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'manifest.webmanifest').write_text(json.dumps(manifest))
+    ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+    tabs = [('home', '#', 'Home', ic('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>')),
+            ('log', '#log', 'Log', ic('<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>')),
+            ('workers', '#workers', 'Workers', ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .6 3.2 2.4 3.5 5.2"/>')),
+            ('jobs', '#jobs', 'Jobs', ic('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>')),
+            ('reports', '#reports', 'Reports', ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'))]
+    nav = ''.join(f'<a href="{h}" data-tab="{k}">{svg}<span>{t}</span></a>' for k, h, t, svg in tabs)
+    side = ''.join(f'<a href="{h}" data-tab="{k}">{t}</a>' for k, h, t, _ in tabs)
+    doc = f'''<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Books | Diamalaye</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E4B2F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Books">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="{asset('brand/billing-icon-192.png')}">
+<link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="{asset('assets/css/billing.css')}?v={v}">
+<link rel="stylesheet" href="{asset('assets/css/books.css')}?v={v}">
+<script>window.DHR_SHIELD={json.dumps(asset('brand/diamalaye-shield.svg'))};</script>
+<script src="{asset('assets/js/sync.js')}?v={v}" defer></script>
+<script src="{asset('assets/js/books.js')}?v={v}" defer></script>
+</head>
+<body class="bk">
+<header class="b-top">
+  <button type="button" class="b-icon" data-back hidden aria-label="Back">&#8592;</button>
+  <img src="{asset('brand/diamalaye-shield.svg')}" alt="" width="29" height="34">
+  <h1 data-title>Books</h1>
+  <a class="b-icon b-icon--txt" href="../billing/">Quotes</a>
+  <a class="b-icon" href="#settings" aria-label="Settings">&#9881;</a>
+</header>
+<nav class="bk-side" aria-label="Sections">{side}</nav>
+<main data-view><p>Loading…</p></main>
+<nav class="bk-nav" aria-label="Sections">{nav}</nav>
 <noscript><p style="padding:16px">This tool needs JavaScript turned on.</p></noscript>
 </body>
 </html>'''
@@ -973,16 +1030,17 @@ def write_static():
     (DIST / 'assets/css').mkdir(parents=True, exist_ok=True)
     (DIST / 'assets/js').mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / 'src/site.css', DIST / 'assets/css/site.css')
-    for js in ['site.js', 'dashboard.js', 'billing.js']:
+    for js in ['site.js', 'dashboard.js', 'billing.js', 'sync.js', 'books.js']:
         shutil.copy(ROOT / 'src' / js, DIST / 'assets/js' / js)
     shutil.copy(ROOT / 'src/billing.css', DIST / 'assets/css/billing.css')
+    shutil.copy(ROOT / 'src/books.css', DIST / 'assets/css/books.css')
     (DIST / 'assets/js/vendor').mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / 'src/vendor/pdf-lib.min.js', DIST / 'assets/js/vendor/pdf-lib.min.js')
     # Reverse (light-on-dark) logo ships as its own file from the approved logo package (public/brand/).
 
 def write_seo_files():
     if PROD:
-        robots = 'User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /billing/\n'
+        robots = 'User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /billing/\nDisallow: /books/\n'
         if SITE_URL:
             robots += f'\nSitemap: {SITE_URL}/sitemap.xml\n'
     else:
@@ -997,6 +1055,7 @@ def write_seo_files():
         hdr.append('  X-Robots-Tag: noindex, nofollow')
     hdr += ['/dashboard/*', '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-store',
             '/billing/*', '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-cache',
+            '/books/*', '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-cache',
             '/card/*.vcf', '  Content-Type: text/vcard; charset=utf-8',
             '/assets/*', '  Cache-Control: public, max-age=604800']
     (DIST / '_headers').write_text('\n'.join(hdr) + '\n')
@@ -1009,7 +1068,7 @@ def main():
     build_projects_index()
     for p in PROJECTS:
         build_project(p)
-    build_about(); build_areas(); build_contact(); build_privacy(); build_404(); build_dashboard(); build_billing(); build_card()
+    build_about(); build_areas(); build_contact(); build_privacy(); build_404(); build_dashboard(); build_billing(); build_books(); build_card()
     write_seo_files()
     print(f'Built {len(pages_built)} indexable pages + 404 + dashboard into {DIST} (env={ENV}, form={FORM_MODE}, links={LINK_MODE}, site_url={SITE_URL or "unset"})')
     if PROD and not SITE_URL:

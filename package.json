@@ -1,0 +1,8 @@
+{
+  "name": "diamalaye-home-remodeling",
+  "private": true,
+  "description": "Static site built by build.py; the only Node dependency is for the owner sync function.",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

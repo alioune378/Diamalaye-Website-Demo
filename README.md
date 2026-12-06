@@ -129,3 +129,11 @@ Demo build details:
   - Photo upload, review drafts, metrics, CSV export and deleting a lead work.
 
 **Not checked here:** the sandbox has no internet access, so Google Fonts could not load during testing (fallback fonts were used) and Netlify Forms delivery could not be exercised. Re-test both on the first Netlify deploy, and run Lighthouse there for Core Web Vitals.
+
+## Owner tools: Quotes & Invoices, Books, sync
+
+- `/billing/`: quotes and invoices (PDF made on the device).
+- `/books/`: crew hours and pay, expenses with receipt photos, money in, profit per job, year-end 1099-NEC list and CSV exports.
+- Both save on the device first, then sync to every signed-in device through `netlify/functions/api.mjs` (Netlify Blobs store `owner`, daily backups under `backup/`).
+- Netlify environment variables: `OWNER_PASSWORD` (the one password Mamadou signs in with) and `SESSION_SECRET` (random). Changing `OWNER_PASSWORD` signs out every device.
+- Tests: `node tests/api.test.mjs`; `node tests/dev-server.mjs 8899` then `node tests/books.e2e.mjs` (two-device sync check).

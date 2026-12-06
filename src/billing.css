@@ -87,3 +87,15 @@ main { max-width: 720px; margin: 0 auto; padding: 16px 14px 24px; }
 .doc__notes { font-size: 12px; color: var(--muted); white-space: normal; }
 .doc__sign { font-size: 12px; margin-top: 18px; }
 @media (max-width: 420px) { .doc__meta { grid-template-columns: 1fr 1fr; } .b-line__nums { grid-template-columns: .7fr 1fr 1.2fr; } }
+/* sync status + sign-in (shared with Books) */
+.sync-pill { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,.16); color: #fff; white-space: nowrap; }
+.sync-pill[data-state="offline"], .sync-pill[data-state="off"] { background: #F2C14E; color: var(--ink); }
+.sync-login { position: fixed; inset: 0; z-index: 20; background: var(--g); display: grid; place-items: center; padding: 20px; }
+.sync-login__box { width: 100%; max-width: 380px; background: var(--ivory); border-radius: 20px; padding: 26px 22px; display: grid; gap: 8px; text-align: center; }
+.sync-login__box img { margin: 0 auto; }
+.sync-login__box h2 { margin: 4px 0 0; color: var(--g); }
+.sync-login__box p { margin: 0 0 6px; color: var(--muted); font-size: .92rem; }
+.sync-login__box label { text-align: left; font-weight: 700; font-size: .9rem; }
+.sync-login__box input { min-height: 50px; border: 1.5px solid #C9D3CC; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 16px; }
+.sync-login__err { color: var(--red) !important; min-height: 1em; font-weight: 600; }
+[hidden] { display: none !important; }
