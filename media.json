@@ -1240,6 +1240,373 @@
     800,
     1200
    ]
+  },
+  "commercial/hall-plank-flooring-wide": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/hall-plank-flooring-tables": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/hall-plank-flooring-long": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/plank-flooring-platform-railing": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/plank-flooring-passage": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/plank-flooring-step-nosing": {
+   "w": 722,
+   "h": 1600,
+   "widths": [
+    480
+   ]
+  },
+  "commercial/plank-flooring-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/office-partition-walls": {
+   "w": 1152,
+   "h": 2048,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "commercial/office-partition-counter": {
+   "w": 2048,
+   "h": 1152,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "commercial/office-partition-open-area": {
+   "w": 1152,
+   "h": 2048,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "commercial/corridor-gray-walls-doors": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/hallway-plank-floor": {
+   "w": 768,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  },
+  "commercial/painting-door-frame-ladder": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/painting-door-header": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "concrete/patio-new-steps": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "concrete/patio-steps-wide": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "concrete/patio-edge-finishing": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "concrete/patio-side-edge": {
+   "w": 2048,
+   "h": 1536,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "doors/interior-door-install-room": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "doors/interior-door-casing-drill": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "doors/interior-door-base-trim": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "doors/exterior-steel-door-install": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "doors/pantry-casing-cut": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "doors/pantry-casing-nail": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "doors/pantry-head-casing": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "carpentry/picture-frame-molding-wall": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "carpentry/fluted-panels-hallway": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/basement-framing-lumber": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/basement-partition-framing": {
+   "w": 2048,
+   "h": 1536,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "framing/basement-room-framing": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/basement-framing-long-view": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/multi-room-framing-wide": {
+   "w": 2048,
+   "h": 1536,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "framing/multi-room-framing-doorway": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/multi-room-framing-openings": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/multi-room-framing-partition": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "painting/staircase-painting-treads": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "painting/staircase-white-finish": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "flooring/cherry-plank-bay-window": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "flooring/cherry-plank-room": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "flooring/cherry-plank-wide": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "flooring/cherry-plank-install": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
   }
  },
  "videos": {
@@ -1392,6 +1759,66 @@
    "h": 832,
    "duration": 23.7,
    "bytes": 1860144
+  },
+  "office-partition-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 25.6,
+   "bytes": 1346531
+  },
+  "concrete-patio-edge-placing": {
+   "w": 512,
+   "h": 910,
+   "duration": 23.2,
+   "bytes": 3204275
+  },
+  "concrete-steps-and-patio-edge": {
+   "w": 512,
+   "h": 910,
+   "duration": 16.5,
+   "bytes": 1820873
+  },
+  "concrete-mixing-and-pouring": {
+   "w": 512,
+   "h": 910,
+   "duration": 28.9,
+   "bytes": 4491753
+  },
+  "picture-frame-molding-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 11.0,
+   "bytes": 445947
+  },
+  "pantry-door-trim-install": {
+   "w": 512,
+   "h": 910,
+   "duration": 13.4,
+   "bytes": 568214
+  },
+  "window-installation-work": {
+   "w": 512,
+   "h": 910,
+   "duration": 14.8,
+   "bytes": 533814
+  },
+  "home-interior-refresh-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 63.5,
+   "bytes": 3984086
+  },
+  "bathroom-black-fixtures-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 14.4,
+   "bytes": 515308
+  },
+  "gray-interior-and-bathroom-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 106.1,
+   "bytes": 5877659
   }
  }
 }

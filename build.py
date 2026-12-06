@@ -353,6 +353,15 @@ def service_cards(slugs=None, heading_level='h3'):
   <span class="svc-card__more">Explore {e(s['short'].lower())} {icon('arrow', 16)}</span></span></a></li>''')
     return f'<ul class="svc-grid" role="list">{"".join(items)}</ul>'
 
+def service_groups(group_h='h2', card_h='h3'):
+    """All services, grouped (Residential, Construction & Framing, Finishing, Commercial, Specialty)."""
+    out = []
+    for i, (title, desc, slugs) in enumerate(SERVICE_GROUPS):
+        gid = f'svc-g{i + 1}'
+        out.append(f'<div class="svc-group" aria-labelledby="{gid}"><div class="svc-group__head"><{group_h} id="{gid}" class="svc-group__h">{e(title)}</{group_h}>'
+                   f'<p class="svc-group__p">{e(desc)}</p></div>{service_cards(slugs, card_h)}</div>')
+    return ''.join(out)
+
 def project_cards(slugs=None, heading_level='h3'):
     items = []
     ordered = sorted(PROJECTS, key=lambda p: STAGE_RANK.get(P[p['cover']][2], 2)) if not slugs else [PROJECT_BY_SLUG[s] for s in slugs]
@@ -399,9 +408,9 @@ def build_home():
   <div class="hero__bg">{img('kitchen_finished', '100vw', eager=True, focus='50% 36%')}</div>
   <div class="wrap hero__inner">
     <div class="hero__copy">
-      <h1 id="hero-h" class="hero__h1">Home Remodeling in Columbus, Ohio</h1>
+      <h1 id="hero-h" class="hero__h1">Residential &amp; Commercial Remodeling in Columbus, Ohio</h1>
       <p class="hero__display">Building Better Homes. <em>Bringing Peace of Mind.</em></p>
-      <p class="hero__lead">From kitchen upgrades and bathroom renovations to custom carpentry and basement finishing, Diamalaye brings 18 years of hands-on experience to your home improvement project. Serving the Columbus area since 2020.</p>
+      <p class="hero__lead">From framing and interior build-outs to flooring, painting, windows, doors and detailed finishing, Diamalaye Remodeling brings practical craftsmanship to homes and businesses across Greater Columbus. 18 years of hands-on experience, in business since 2020.</p>
       <div class="hero__ctas">{btn('Request an Estimate', link('contact/'), 'light')}{btn('Explore Our Work', link('projects/'), 'outline-light')}</div>
     </div>
   </div>
@@ -411,9 +420,10 @@ def build_home():
 
 <section class="section section--tight" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="section-head">{eyebrow('What we do')}<h2 id="svc-h" class="h2">Remodeling services for Columbus homes</h2>
-    <p class="section-head__p">One local team for the rooms that matter most, from the first wall opened to the final trim.</p></div>
-    {service_cards()}
+    <div class="section-head">{eyebrow('What we do')}<h2 id="svc-h" class="h2">Remodeling services for Columbus homes and businesses</h2>
+    <p class="section-head__p">One local team from the first stud to the final trim. Every service is shown with photos of our own work.</p></div>
+    {service_groups('h3', 'h4')}
+    <p class="more-link"><a href="{link('services/')}">All services {icon('arrow', 16)}</a> · <a href="{link('contact/')}">Request an estimate {icon('arrow', 16)}</a></p>
   </div>
 </section>
 
@@ -441,7 +451,7 @@ def build_home():
   <div class="wrap">
     <div class="section-head section-head--split"><div>{eyebrow('Recent work')}<h2 id="proj-h" class="h2">Real projects, photographed on site</h2></div>
     <p class="section-head__p">No stock photos. Every image on this site shows work by our team, labeled honestly as in progress or finished.</p></div>
-    {project_cards(['tiled-shower-with-niche', 'basement-flooring-and-finish', 'custom-tv-media-wall'])}
+    {project_cards(['commercial-dining-hall-plank-flooring', 'multi-room-wood-partition-framing', 'tiled-shower-with-niche'])}
     <p class="more-link"><a href="{link('projects/')}">See all projects {icon('arrow', 16)}</a></p>
   </div>
 </section>
@@ -489,25 +499,26 @@ def build_home():
 
 {faq_block(HOME_FAQ)}
 {cta_band()}'''
-    page('', 'Home Remodeling Columbus, OH | Diamalaye',
-         'Diamalaye Home Remodeling: kitchens, bathrooms, basements, flooring and custom carpentry in Columbus, Ohio. 18 years of hands-on experience. Request an estimate.',
+    page('', 'Residential & Commercial Remodeling Columbus, OH | Diamalaye',
+         'Diamalaye Home Remodeling: residential and commercial remodeling in Columbus, Ohio. Framing, flooring, painting, windows, doors, kitchens, bathrooms and more. Request an estimate.',
          body, schema=[business_schema(), faq_schema(HOME_FAQ)], body_cls='page-home',
          preload=f'<link rel="preload" as="image" imagesrcset="{srcset(P["kitchen_finished"][0])[0]}" imagesizes="100vw" fetchpriority="high">')
 
 def build_services_index():
     ctx.path = 'services/'; ctx.depth = 1
     body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Services', None)])}
-  {eyebrow('Services')}<h1 class="h1">Home Remodeling Services in Columbus, Ohio</h1>
-  <p class="page-hero__lead">Kitchens, bathrooms, basements, flooring and the carpentry that ties a room together. Every service below is shown with photos of our own work.</p></div></section>
-<section class="section section--tight"><div class="wrap">{service_cards(heading_level='h2')}</div></section>
+  {eyebrow('Services')}<h1 class="h1">Remodeling Services in Columbus, Ohio</h1>
+  <p class="page-hero__lead">Residential and commercial remodeling across Greater Columbus: kitchens, bathrooms and basements, framing and drywall, flooring, windows and doors, trim and carpentry, concrete steps and more. Every service below is shown with photos of our own work.</p>
+  <div class="hero__ctas">{btn('Request an Estimate', link('contact/'))}</div></div></section>
+<section class="section section--tight"><div class="wrap">{service_groups('h2', 'h3')}</div></section>
 <section class="section section--ivory"><div class="wrap">
   <div class="section-head">{eyebrow('Not sure where to start?')}<h2 class="h2">Many projects combine several services</h2>
   <p class="section-head__p">A basement may need framing, drywall, a ceiling and flooring. A kitchen often pairs cabinetry with flooring and paint. Describe the whole project and we will talk through it together.</p></div>
 </div></section>
 {cta_band()}'''
     ctx.path = 'services/'; ctx.depth = 1
-    page('services/', 'Home Remodeling Services | Diamalaye',
-         'Remodeling services in Columbus, Ohio: kitchens, bathrooms, basements, flooring, carpentry, media walls, framing, painting, drywall and electrical.',
+    page('services/', 'Remodeling Services Columbus, OH | Diamalaye',
+         'Residential and commercial remodeling services in Columbus, Ohio: kitchens, bathrooms, basements, framing, drywall, flooring, windows, doors, carpentry, concrete steps and electrical.',
          body, schema=crumb_schema([('Home', ''), ('Services', None)]))
 
 def build_service(s):
@@ -956,7 +967,7 @@ def build_card():
     from scripts.qr import qr_svg
     site = 'https://diamalayeremodeling.com'
     card_email = 'hello@diamalayeremodeling.com'
-    services = [x['name'] for x in SERVICES]
+    services = [x['name'] for x in SERVICES if x['slug'] in CARD_SERVICES]
     first, last = B['owner_name'].split(' ', 1)
     note = 'Services: ' + ', '.join(services) + '. Serving Columbus, Franklin County and suburbs, Ohio.'
     vc = '\r\n'.join(['BEGIN:VCARD', 'VERSION:3.0', f'N:{last};{first};;;', f'FN:{B["owner_name"]}', f'ORG:{B["brand"]}', 'TITLE:Owner',

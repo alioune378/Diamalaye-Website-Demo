@@ -21,6 +21,7 @@ cd dist && python3 -m http.server 8765     # open http://localhost:8765
 | `python3 scripts/prepare_media.py <master-asset-folder>` (needs the original uploads, kept in the private repo) | Rebuilds every responsive WebP, muted MP4, poster image and icon from the originals (needs Pillow and ffmpeg). Its output is committed, so Netlify never runs it. |
 | `node tests/e2e.test.js` | End-to-end checks against a running local server (needs Playwright) |
 | `node tests/netlify-form.test.js` | Netlify Forms submission path, with the network mocked |
+| `node tests/services.test.js` | Service groups, estimate options, draft services hidden, media URLs/sizes, overflow (needs `OUT_DIR=dist-demo` build on :8765) |
 
 Environment variables: see `.env.example`.
 
