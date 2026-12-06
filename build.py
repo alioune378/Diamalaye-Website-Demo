@@ -937,12 +937,17 @@ def build_books():
 
 # ------------------------------------------------------------------ digital business card (show the QR, client scans, contact saved)
 def build_card():
+    """Digital business card: mirrors the printed card (front + back with all services), plus call/text/save/QR."""
     import sys as _s; _s.path.insert(0, str(ROOT))
     from scripts.qr import qr_svg
     site = 'https://diamalayeremodeling.com'
+    card_email = 'hello@diamalayeremodeling.com'
+    services = [x['name'] for x in SERVICES]
     first, last = B['owner_name'].split(' ', 1)
+    note = 'Services: ' + ', '.join(services) + '. Serving Columbus, Franklin County and suburbs, Ohio.'
     vc = '\r\n'.join(['BEGIN:VCARD', 'VERSION:3.0', f'N:{last};{first};;;', f'FN:{B["owner_name"]}', f'ORG:{B["brand"]}', 'TITLE:Owner',
-                       f'TEL;TYPE=CELL:{B["phone_e164"]}', f'EMAIL:{B["email"]}', f'URL:{site}', 'ADR;TYPE=WORK:;;;Columbus;OH;;USA', 'END:VCARD'])
+                       f'TEL;TYPE=CELL:{B["phone_e164"]}', f'EMAIL:{card_email}', f'URL:{site}', 'ADR;TYPE=WORK:;;;Columbus;OH;;USA',
+                       'NOTE:' + note.replace(',', '\\,'), 'END:VCARD'])
     out = DIST / 'card'
     out.mkdir(parents=True, exist_ok=True)
     (out / 'mamadou-ane.vcf').write_text(vc + '\r\n', encoding='utf-8')
@@ -952,14 +957,22 @@ def build_card():
                 'background_color': '#0E4B2F', 'theme_color': '#0E4B2F',
                 'icons': [{'src': '../brand/billing-icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '../brand/billing-icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
     (out / 'manifest.webmanifest').write_text(json.dumps(manifest))
-    tel, sms = B['phone_e164'], B['phone_e164']
+    tel = B['phone_e164']
+    ck = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#3E9B45"/><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    svc = ''.join(f'<li>{ck}<span>{e(n)}</span></li>' for n in services)
+    ico = {
+      'tel': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+      'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+      'web': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+      'sms': '<path d="M4 5h16v11H8l-4 4z"/>'}
+    I = lambda k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">{ico[k]}</svg>'
     doc = f'''<!doctype html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(B['owner_name'])} · {e(B['brand'])}</title>
-<meta name="description" content="Contact card for {e(B['owner_name'])}, owner of {e(B['brand'])}, Columbus, Ohio.">
+<meta name="description" content="Business card for {e(B['owner_name'])}, owner of {e(B['brand'])}, Columbus, Ohio.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0E4B2F">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -971,52 +984,84 @@ def build_card():
 <link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@700&display=swap">
 <style>
-*{{box-sizing:border-box}} body{{margin:0;min-height:100vh;background:#0E4B2F;font:16px/1.45 Montserrat,system-ui,-apple-system,sans-serif;color:#10251A;display:flex;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom))}}
-.c{{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}}
-.c__logo{{display:block;width:230px;max-width:70%;height:auto;margin:4px auto 2px}}
-.c__card{{background:#F9F7EE;border-radius:22px;padding:22px 20px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25)}}
-h1{{font-family:'Playfair Display',Georgia,serif;font-size:1.9rem;margin:0;color:#0E4B2F;line-height:1.1}}
-.c__role{{margin:6px 0 14px;font-weight:600;color:#3B5446}}
-.c__tabs{{display:inline-flex;background:#E6ECE7;border-radius:99px;padding:4px;gap:4px;margin-bottom:12px}}
-.c__tabs button{{border:0;border-radius:99px;min-height:40px;padding:6px 16px;font:inherit;font-weight:700;color:#0E4B2F;background:transparent;cursor:pointer}}
-.c__tabs button[aria-pressed="true"]{{background:#0E4B2F;color:#fff}}
-.c__qr{{width:100%;max-width:300px;margin:0 auto;background:#fff;border-radius:14px;padding:8px;border:1px solid #DCE5DD}}
-.c__qr svg{{display:block;width:100%;height:auto}}
-.c__hint{{margin:10px 0 0;font-size:.92rem;color:#3B5446}}
-.c__list{{list-style:none;margin:0;padding:0;display:grid;gap:10px}}
-.c__list a,.c__save{{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border-radius:14px;background:#fff;color:#0E4B2F;text-decoration:none;font-weight:700;overflow-wrap:anywhere;border:0;width:100%;font:inherit;font-weight:700;cursor:pointer;text-align:left}}
-.c__list svg{{flex:none;width:24px;height:24px}}
-.c__list small{{display:block;font-weight:500;color:#4B5E53;font-size:.8rem}}
-.c__save{{justify-content:center;background:#F2C14E;color:#10251A;font-size:1.05rem}}
-.c__foot{{text-align:center;color:#BFE6D1;font-size:.85rem;margin:4px 0 0}}
+*{{box-sizing:border-box}} body{{margin:0;min-height:100vh;background:#E9EEE9;font:16px/1.45 Montserrat,system-ui,-apple-system,sans-serif;color:#10251A;display:flex;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px max(22px,env(safe-area-inset-bottom))}}
+.c{{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px}}
+.front{{position:relative;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(14,75,47,.18);aspect-ratio:7/4;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5%}}
+.front img{{width:52%;height:auto}}
+.front svg.wave{{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%}}
+.front a{{position:absolute;bottom:6%;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:clamp(.85rem,3.8vw,1.05rem)}}
+.front a svg{{width:20px;height:20px}}
+.back{{background:#0E4B2F;color:#fff;border-radius:18px;padding:22px 20px 18px;box-shadow:0 12px 30px rgba(14,75,47,.25);position:relative;overflow:hidden}}
+.back:after{{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;border:10px solid #6CBF5A;opacity:.35}}
+.back h1{{font-family:'Playfair Display',Georgia,serif;font-size:2rem;line-height:1.1;margin:0}}
+.back .role{{letter-spacing:.35em;font-weight:600;font-size:.85rem;margin:6px 0 10px}}
+.gold{{width:64px;height:4px;border-radius:4px;background:#E2B33C;margin-bottom:14px}}
+.back ul{{list-style:none;margin:0;padding:0;display:grid;gap:4px}}
+.back a{{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;min-height:44px;overflow-wrap:anywhere}}
+.back a svg{{flex:none;width:22px;height:22px}}
+.back a.big{{font-size:1.25rem}}
+.svc{{background:#F7F8F3;border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(14,75,47,.12)}}
+.svc h2{{margin:0;font-size:1rem;letter-spacing:.08em;color:#0E4B2F;font-weight:800}}
+.svc .gold{{margin:8px 0 14px}}
+.svc ul{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}}
+.svc li{{display:flex;align-items:flex-start;gap:8px;font-weight:600;font-size:.92rem;line-height:1.25}}
+.svc li svg{{flex:none;width:20px;height:20px;margin-top:1px}}
+.svc p{{margin:14px 0 0;font-size:.85rem;color:#4B5852}}
+.acts{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.btn{{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;background:#0E4B2F;color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}}
+.btn svg{{width:20px;height:20px}}
+.btn--gold{{background:#F2C14E;color:#10251A;grid-column:1/-1;font-size:1.05rem}}
+.qr{{background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 12px 30px rgba(14,75,47,.12)}}
+.qr h2{{margin:0 0 10px;font-size:1rem;color:#0E4B2F}}
+.tabs{{display:inline-flex;background:#E6ECE7;border-radius:99px;padding:4px;gap:4px;margin-bottom:12px}}
+.tabs button{{border:0;border-radius:99px;min-height:40px;padding:6px 16px;font:inherit;font-weight:700;color:#0E4B2F;background:transparent;cursor:pointer}}
+.tabs button[aria-pressed="true"]{{background:#0E4B2F;color:#fff}}
+.qr .box{{max-width:260px;margin:0 auto}} .qr .box svg{{display:block;width:100%;height:auto}}
+.qr p{{margin:10px 0 0;font-size:.9rem;color:#3B5446}}
 [hidden]{{display:none!important}}
 </style>
 </head>
 <body>
 <main class="c">
-  <img class="c__logo" src="{asset('brand/diamalaye-horizontal-reverse.svg')}" alt="{e(B['brand'])}" width="1570" height="500">
-  <section class="c__card" aria-labelledby="nm">
-    <h1 id="nm">{e(B['owner_name'])}</h1>
-    <p class="c__role">Owner · {e(B['brand'])}</p>
-    <div class="c__tabs" role="group" aria-label="What the QR code opens"><button type="button" aria-pressed="true" data-qr="contact">Save contact</button><button type="button" aria-pressed="false" data-qr="site">Website</button></div>
-    <div class="c__qr" data-panel="contact">{qr_contact}</div>
-    <div class="c__qr" data-panel="site" hidden>{qr_site}</div>
-    <p class="c__hint" data-hint>Point your phone camera here to save my number, email and website.</p>
+  <section class="front" aria-label="{e(B['brand'])}">
+    <img src="{asset('brand/diamalaye-stacked.svg')}" alt="{e(B['brand'])}" width="1326" height="930">
+    <svg class="wave" viewBox="0 0 700 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 C160,20 250,62 350,62 C460,62 560,22 700,10 L700,140 L0,140Z" fill="#6CBF5A"/><path d="M0,34 C160,40 250,80 350,80 C460,80 560,42 700,30 L700,140 L0,140Z" fill="#0E4B2F"/></svg>
+    <a href="{site}">{I('web')}diamalayeremodeling.com</a>
   </section>
-  <ul class="c__list" role="list">
-    <li><a href="tel:{tel}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>{e(B['phone_display'])}<small>Call</small></span></a></li>
-    <li><a href="sms:{sms}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>Send a text<small>{e(B['phone_display'])}</small></span></a></li>
-    <li><a href="mailto:{e(B['email'])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>{e(B['email'])}<small>Email</small></span></a></li>
-    <li><a href="{site}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>diamalayeremodeling.com<small>See our work and request an estimate</small></span></a></li>
-  </ul>
-  <a class="c__save" href="mamadou-ane.vcf" download>Save contact to this phone</a>
-  <p class="c__foot">Kitchens · Bathrooms · Basements · Flooring · Framing · Painting<br>Columbus, Ohio</p>
+  <section class="back" aria-labelledby="nm">
+    <h1 id="nm">{e(B['owner_name'])}</h1>
+    <p class="role">OWNER</p>
+    <div class="gold"></div>
+    <ul role="list">
+      <li><a class="big" href="tel:{tel}">{I('tel')}{e(B['phone_display'])}</a></li>
+      <li><a href="mailto:{card_email}">{I('mail')}{card_email}</a></li>
+      <li><a href="{site}">{I('web')}diamalayeremodeling.com</a></li>
+    </ul>
+  </section>
+  <section class="svc" aria-labelledby="sv">
+    <h2 id="sv">HOME REMODELING SERVICES</h2>
+    <div class="gold"></div>
+    <ul role="list">{svc}</ul>
+    <p>Serving Columbus, Franklin County and the suburbs.</p>
+  </section>
+  <div class="acts">
+    <a class="btn" href="tel:{tel}">{I('tel')}Call</a>
+    <a class="btn" href="sms:{tel}">{I('sms')}Text</a>
+    <a class="btn btn--gold" href="mamadou-ane.vcf" download>Save my contact</a>
+  </div>
+  <section class="qr" aria-labelledby="qh">
+    <h2 id="qh">Scan with your phone camera</h2>
+    <div class="tabs" role="group" aria-label="What the QR code opens"><button type="button" aria-pressed="true" data-qr="contact">Save contact</button><button type="button" aria-pressed="false" data-qr="site">Website</button></div>
+    <div class="box" data-panel="contact">{qr_contact}</div>
+    <div class="box" data-panel="site" hidden>{qr_site}</div>
+    <p data-hint>Saves my number, email, website and services in your contacts.</p>
+  </section>
 </main>
 <script>
 (function(){{var b=document.querySelectorAll('[data-qr]'),h=document.querySelector('[data-hint]');
 b.forEach(function(x){{x.addEventListener('click',function(){{var k=x.getAttribute('data-qr');b.forEach(function(y){{y.setAttribute('aria-pressed',String(y===x));}});
 document.querySelectorAll('[data-panel]').forEach(function(p){{p.hidden=p.getAttribute('data-panel')!==k;}});
-h.textContent=k==='site'?'Point your phone camera here to open our website.':'Point your phone camera here to save my number, email and website.';}});}});}})();
+h.textContent=k==='site'?'Opens diamalayeremodeling.com.':'Saves my number, email, website and services in your contacts.';}});}});}})();
 </script>
 </body>
 </html>'''
