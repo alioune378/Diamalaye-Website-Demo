@@ -740,6 +740,506 @@
     800,
     1200
    ]
+  },
+  "electrical/fan-install-in-progress": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/living-room-crystal-tier-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/dining-ring-led-pendant": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/crystal-rain-chandelier-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/cafe-globe-pendant": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/chrome-led-swirl-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/vanity-four-light-bar": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/drum-crystal-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/kitchen-island-linear-pendant": {
+   "w": 1600,
+   "h": 1200,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "electrical/cafe-crystal-pendants": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/foyer-wagon-chandelier-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/slatwall-recessed-lighting": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/restaurant-booth-pendants": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/drum-crystal-chandelier-2": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/cafe-pendant-row": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/stairwell-ring-led": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/restaurant-booth-pendants-2": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/cafe-pendant-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/stairwell-crystal-ball-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/living-room-chandelier-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/globe-ring-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/cafe-pendant-install-2": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/spiral-crystal-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/kitchen-ring-led-pendant": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/chrome-tiered-crystal-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/mesh-drum-semi-flush": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/square-flush-mount-recessed": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/panel-rewire-in-progress": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/gold-crystal-dining-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/fan-chandelier-install-team": {
+   "w": 576,
+   "h": 1024,
+   "widths": [
+    480
+   ]
+  },
+  "electrical/multi-unit-panels": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/ceiling-fan-install": {
+   "w": 1202,
+   "h": 1599,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/kitchen-crystal-pendants": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/living-room-crystal-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/chrome-tiered-chandelier-2": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/crystal-vanity-light": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/crystal-fan-light-night": {
+   "w": 1024,
+   "h": 576,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "electrical/geometric-cube-pendant": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/fan-motor-mount": {
+   "w": 1202,
+   "h": 1599,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/vanity-bell-lights": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/chrome-chandelier-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/flush-mount-ceiling-light": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/restaurant-dining-pendants": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/crystal-vanity-bar": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/crystal-sputnik-flush-mount": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/black-gold-square-flush-mount": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/crystal-drum-flush-mount": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/gold-crystal-fan-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/geometric-cube-pendant-2": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/gold-vanity-light-round-mirror": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/sputnik-semi-flush": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/wood-orb-chandelier": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/gold-vanity-light-round-mirror-2": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/smoke-globe-linear-chandelier": {
+   "w": 738,
+   "h": 1600,
+   "widths": [
+    480
+   ]
+  },
+  "electrical/crystal-fan-chandelier-silver": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/kitchen-four-light-island-pendant": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
   }
  },
  "videos": {
@@ -814,6 +1314,84 @@
    "h": 1024,
    "duration": 21.5,
    "bytes": 2257178
+  },
+  "cafe-grab-and-go-lighting": {
+   "w": 576,
+   "h": 1024,
+   "duration": 16.7,
+   "bytes": 2184163
+  },
+  "glass-globe-pendant-cluster": {
+   "w": 464,
+   "h": 832,
+   "duration": 7.4,
+   "bytes": 408504
+  },
+  "ev-charger-installation": {
+   "w": 576,
+   "h": 1024,
+   "duration": 11.0,
+   "bytes": 1938397
+  },
+  "cage-fan-light-install": {
+   "w": 576,
+   "h": 1024,
+   "duration": 27.1,
+   "bytes": 1813062
+  },
+  "bedroom-ceiling-fan": {
+   "w": 576,
+   "h": 1024,
+   "duration": 13.9,
+   "bytes": 1613782
+  },
+  "bathroom-vanity-lighting": {
+   "w": 576,
+   "h": 1024,
+   "duration": 20.4,
+   "bytes": 3000769
+  },
+  "led-ceiling-light-remote": {
+   "w": 576,
+   "h": 1024,
+   "duration": 27.9,
+   "bytes": 2101068
+  },
+  "crystal-drum-pendant": {
+   "w": 576,
+   "h": 1024,
+   "duration": 30.2,
+   "bytes": 4984408
+  },
+  "gold-crystal-chandelier-install": {
+   "w": 576,
+   "h": 1024,
+   "duration": 14.0,
+   "bytes": 1347737
+  },
+  "basement-lighting-walkthrough": {
+   "w": 576,
+   "h": 1024,
+   "duration": 24.7,
+   "bytes": 2792931
+  },
+  "living-room-fan-chandelier": {
+   "w": 576,
+   "h": 1024,
+   "duration": 43.1,
+   "bytes": 2998196
+  },
+  "fan-chandelier-install": {
+   "w": 576,
+   "h": 1024,
+   "duration": 11.1,
+   "bytes": 679327
+  },
+  "living-room-fan-chandelier-2": {
+   "w": 464,
+   "h": 832,
+   "duration": 23.7,
+   "bytes": 1860144
   }
  }
 }
