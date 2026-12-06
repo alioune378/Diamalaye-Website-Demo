@@ -137,3 +137,9 @@ Demo build details:
 - Both save on the device first, then sync to every signed-in device through `netlify/functions/api.mjs` (Netlify Blobs store `owner`, daily backups under `backup/`).
 - Netlify environment variables: `OWNER_PASSWORD` (the one password Mamadou signs in with) and `SESSION_SECRET` (random). Changing `OWNER_PASSWORD` signs out every device.
 - Tests: `node tests/api.test.mjs`; `node tests/dev-server.mjs 8899` then `node tests/books.e2e.mjs` (two-device sync check).
+
+## Live site
+
+- Live at https://diamalayeremodeling.com (Namecheap DNS: A @ 75.2.60.5, CNAME www → diamalayehomeremodelingdemo.netlify.app).
+- Netlify production variables: `SITE_ENV=production`, `SITE_URL=https://diamalayeremodeling.com`. Deploy previews stay in staging mode.
+- Estimate requests go to Netlify Forms; turn on email notifications under Forms → Form notifications.
