@@ -157,7 +157,7 @@
         '<td><button type="button" class="btn btn--ghost btn--sm" data-rm="' + i + '" aria-label="Remove line ' + (i + 1) + '">Remove</button></td></tr>';
     }).join('');
     box.innerHTML = picker +
-      '<div class="print-only"><p><strong>Diamalaye Home Remodeling</strong> · Diamalaye Construction LLC · (614) 805-3345 · Medouneane34@gmail.com</p><p>DRAFT ESTIMATE · not a final price</p></div>' +
+      '<div class="print-only"><p><strong>Diamalaye Home Remodeling</strong> · Diamalaye Construction LLC · (614) 805-3345 · hello@diamalayeremodeling.com</p><p>DRAFT ESTIMATE · not a final price</p></div>' +
       '<div class="inline-form" style="margin-bottom:12px"><div><label for="et">Title</label><input id="et" data-title value="' + esc(e.title) + '"></div><div><label>For</label><p style="margin:10px 0 0"><strong>' + esc(l.name) + '</strong> · ' + esc(l.location) + '</p></div></div>' +
       '<table class="est-table"><thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th class="num">Unit price</th><th class="num">Line total</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="est-actions"><button type="button" class="btn btn--ghost btn--sm" data-add-line>Add line item</button></div>' +

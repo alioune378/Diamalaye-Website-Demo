@@ -10,7 +10,7 @@ BUSINESS = {
     'legal': 'Diamalaye Construction LLC',
     'phone_display': '(614) 805-3345',
     'phone_e164': '+16148053345',
-    'email': 'Medouneane34@gmail.com',
+    'email': 'hello@diamalayeremodeling.com',
     'owner_name': 'Mamadou Ane',
     'owner_first': 'Mamadou',
     'founded': '2020',
