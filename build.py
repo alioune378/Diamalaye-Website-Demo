@@ -705,12 +705,12 @@ def build_contact():
       <li class="is-current"><span>1</span> Project</li><li><span>2</span> Details</li><li><span>3</span> Contact</li></ol>
 
     <fieldset class="step" data-step="1"><legend class="h3">Your project</legend>
-      <div class="field"><label for="f-service">Type of project <span class="req">required</span></label>
+      <div class="field"><div class="field__label"><label for="f-service">Type of project</label><span class="req" aria-hidden="true">required</span></div>
         <select id="f-service" name="service" required><option value="">Choose a service</option>{svc_opts}<option value="other">Something else</option></select></div>
-      <div class="field"><label for="f-desc">Describe the project <span class="req">required</span></label>
+      <div class="field"><div class="field__label"><label for="f-desc">Describe the project</label><span class="req" aria-hidden="true">required</span></div>
         <p class="hint" id="f-desc-hint">What would you like to change? Room sizes or rough measurements help.</p>
         <textarea id="f-desc" name="description" rows="5" required minlength="15" maxlength="2000" aria-describedby="f-desc-hint"></textarea></div>
-      <div class="field"><label for="f-zip">ZIP code or city <span class="req">required</span></label>
+      <div class="field"><div class="field__label"><label for="f-zip">ZIP code or city</label><span class="req" aria-hidden="true">required</span></div>
         <input id="f-zip" name="location" required maxlength="60" autocomplete="postal-code"></div>
     </fieldset>
 
@@ -726,7 +726,7 @@ def build_contact():
     </fieldset>
 
     <fieldset class="step" data-step="3"><legend class="h3">How can we reach you?</legend>
-      <div class="field"><label for="f-name">Full name <span class="req">required</span></label><input id="f-name" name="name" required maxlength="80" autocomplete="name"></div>
+      <div class="field"><div class="field__label"><label for="f-name">Full name</label><span class="req" aria-hidden="true">required</span></div><input id="f-name" name="name" required maxlength="80" autocomplete="name"></div>
       <div class="field-row">
         <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="f-contact-hint"></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" aria-describedby="f-contact-hint"></div>
@@ -736,7 +736,7 @@ def build_contact():
         <label><input type="radio" name="preferred_contact" value="Phone call" checked> Phone call</label>
         <label><input type="radio" name="preferred_contact" value="Text message"> Text message</label>
         <label><input type="radio" name="preferred_contact" value="Email"> Email</label></fieldset>
-      <div class="field check"><label><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by Diamalaye Home Remodeling about this request. <span class="req">required</span></label>
+      <div class="field check"><label><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by Diamalaye Home Remodeling about this request.</label> <span class="req" aria-hidden="true">required</span>
         <p class="hint">We use your details only to respond to this request. See our <a href="{link('privacy/')}">privacy notice</a>.</p></div>
     </fieldset>
 
