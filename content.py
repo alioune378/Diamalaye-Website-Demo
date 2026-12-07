@@ -254,6 +254,8 @@ P = {
     'e4_marble_room': ('flooring/marble-look-room', 'Marble-look flooring in a room with white doors', 'finished'),
     'e4_marble_install': ('flooring/marble-look-install', 'Laying large-format marble-look flooring in a living room', 'in-progress'),
     'e4_fm_vaulted': ('framing/multi-room-framing-vaulted', 'Wood stud partitions framed under a vaulted roof', 'in-progress'),
+    'e4_cb_corridor': ('commercial/buildout-metal-stud-corridor', 'Metal stud walls lining a corridor in a large commercial build-out, with lifts parked along it', 'in-progress'),
+    'e4_cb_lift': ('commercial/buildout-lift-work', 'Crew member in a hard hat and harness working overhead from a mast lift', 'in-progress'),
 }
 
 # key -> (file stem, accessible description, short project title shown under the thumbnail)
@@ -301,6 +303,9 @@ V = {
     'fence_rails_walk': ('fence-posts-and-rails', 'Leveling and fastening rails between new fence posts', 'Fence posts and rails'),
     'fence_holes_walk': ('fence-post-hole-digging', 'Digging post holes for a new fence', 'Digging fence post holes'),
     'panel_walk': ('panel-wiring-in-progress', 'Electrician organizing wiring at a breaker panel', 'Panel wiring'),
+    'cb_mast': ('commercial-buildout-mast-lift', 'Overhead work from a mast lift in a commercial build-out', 'Commercial build-out: mast lift'),
+    'cb_scissor': ('commercial-buildout-scissor-lift', 'Working along the top of metal stud walls from a lift', 'Commercial build-out: overhead work'),
+    'cb_corridor': ('commercial-buildout-corridor', 'Walk along metal stud walls in a large commercial build-out', 'Commercial build-out corridor'),
 }
 
 # Home page "Craftsmanship in Motion" gallery: one featured clip, then a curated grid.
@@ -461,7 +466,7 @@ SERVICES = [
                      ('Ready for the next trade', 'Walls are framed and insulated so drywall can go up without surprises.')],
         'gallery': ['e3_fm_wide', 'bf_furring', 'e3_fr_partition', 'e3_fm_doorway', 'bf_furring2', 'e3_fr_rooms', 'bf_insulation', 'bo_track', 'bo_studs', 'framing_detail', 'framing_install', 'sr_framing'],
         'videos': ['bf_walk'],
-        'projects': ['multi-room-wood-partition-framing', 'block-wall-framing-and-insulation', 'overhead-metal-framing', 'interior-renovation'],
+        'projects': ['multi-room-wood-partition-framing', 'block-wall-framing-and-insulation', 'overhead-metal-framing', 'commercial-build-out-metal-stud-walls', 'interior-renovation'],
         'faq': [('Do you frame basement walls?', 'Yes. Our recent basement project shows wood framing fastened along concrete block walls, then insulated before drywall.'),
                 ('Wood or metal studs?', 'Both are part of our work. Which one fits depends on the room and the project, and we discuss it with you before the estimate.')],
         'related': ['basement-finishing', 'interior-remodeling', 'painting'],
@@ -554,9 +559,9 @@ SERVICES = [
         'benefits': [('Built for traffic', 'Finishes are chosen and installed with daily use in mind.'),
                      ('One team, several trades', 'Framing, flooring, paint and trim can be handled together.'),
                      ('Clear communication', 'We talk through the scope and sequence before work starts.')],
-        'gallery': ['e3_cf_wide', 'e4_cr_corridor', 'e3_cf_tables', 'e4_cr_green', 'e3_co_counter', 'e4_nl_door', 'e3_cf_platform', 'e3_ch_hall', 'e3_co_walls', 'e3_cp_ladder', 'e3_cf_install', 'e3_ch_narrow', 'e2_rest_dining'],
-        'videos': ['co_walk', 'v_grab'],
-        'projects': ['commercial-dining-hall-plank-flooring', 'commercial-rooms-and-corridors-repaint', 'commercial-door-and-trim-north-linden', 'commercial-partition-walls-and-paint', 'commercial-hallway-finishes', 'commercial-door-frame-painting', 'restaurant-and-cafe-lighting'],
+        'gallery': ['e3_cf_wide', 'e4_cr_corridor', 'e4_cb_corridor', 'e3_cf_tables', 'e4_cr_green', 'e3_co_counter', 'e4_nl_door', 'e3_cf_platform', 'e3_ch_hall', 'e3_co_walls', 'e3_cp_ladder', 'e3_cf_install', 'e3_ch_narrow', 'e2_rest_dining'],
+        'videos': ['cb_mast', 'cb_scissor', 'cb_corridor', 'co_walk', 'v_grab'],
+        'projects': ['commercial-dining-hall-plank-flooring', 'commercial-build-out-metal-stud-walls', 'commercial-rooms-and-corridors-repaint', 'commercial-door-and-trim-north-linden', 'commercial-partition-walls-and-paint', 'commercial-hallway-finishes', 'commercial-door-frame-painting', 'restaurant-and-cafe-lighting'],
         'faq': [('Do you work on commercial spaces?', 'Yes. Our projects include plank flooring in a large commercial dining hall, partition walls and paint, and commercial hallways.'),
                 ('Can you combine flooring, paint and partitions?', 'Yes. Describe the whole space and we will plan the work in a sensible order.')],
         'related': ['flooring', 'painting', 'framing'],
@@ -962,6 +967,14 @@ PROJECTS = [
         'photos': ['e4_fence_yard'],
         'visible': ['Pressure-treated privacy fence', 'Built-in gate with hardware', 'Crew building sections on site'],
         'videos': ['fence_yard_walk', 'fence_lines_walk', 'fence_gate_walk', 'fence_section_walk'],
+    },
+    {
+        'slug': 'commercial-build-out-metal-stud-walls', 'name': 'Commercial Build-Out, Metal Stud Walls', 'service': 'commercial-remodeling',
+        'summary': 'Our crew working on a large commercial build-out with metal stud walls, doing overhead work from mast and scissor lifts in coordination with the licensed trades on site.',
+        'cover': 'e4_cb_corridor', 'status': 'In progress',
+        'photos': ['e4_cb_corridor', 'e4_cb_lift'],
+        'visible': ['Metal stud walls through a large commercial building', 'Overhead work from mast and scissor lifts', 'Hard hats, safety glasses and harnesses on the crew'],
+        'videos': ['cb_mast', 'cb_scissor', 'cb_corridor'],
     },
     {
         'slug': 'commercial-rooms-and-corridors-repaint', 'name': 'Commercial Rooms & Corridors Repaint', 'service': 'commercial-remodeling',

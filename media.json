@@ -1932,6 +1932,20 @@
    "widths": [
     480
    ]
+  },
+  "commercial/buildout-metal-stud-corridor": {
+   "w": 512,
+   "h": 910,
+   "widths": [
+    480
+   ]
+  },
+  "commercial/buildout-lift-work": {
+   "w": 512,
+   "h": 910,
+   "widths": [
+    480
+   ]
   }
  },
  "videos": {
@@ -2192,6 +2206,24 @@
    "h": 910,
    "duration": 6.6,
    "bytes": 797911
+  },
+  "commercial-buildout-mast-lift": {
+   "w": 512,
+   "h": 910,
+   "duration": 30.7,
+   "bytes": 2217712
+  },
+  "commercial-buildout-scissor-lift": {
+   "w": 512,
+   "h": 910,
+   "duration": 64.9,
+   "bytes": 1704931
+  },
+  "commercial-buildout-corridor": {
+   "w": 512,
+   "h": 910,
+   "duration": 32.1,
+   "bytes": 974644
   }
  }
 }

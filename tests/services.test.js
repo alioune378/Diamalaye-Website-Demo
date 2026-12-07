@@ -94,7 +94,7 @@ let pass = 0, total = 0; const ok = (n, c, i = '') => { total++; if (c) pass++; 
   }
   await mob.goto(BASE + 'projects/#commercial-remodeling'); await mob.waitForTimeout(300);
   const vis = await mob.$$eval('.proj-card', c => c.filter(x => !x.hidden).length);
-  ok('Projects filter shows only commercial projects', vis === 6, vis + ' visible');
+  ok('Projects filter shows only commercial projects', vis === 7, vis + ' visible');
   await mob.goto(BASE + 'services/'); await mob.screenshot({ path: '/tmp/svc-mobile.png', fullPage: false });
   await desk.goto(BASE); await desk.locator('#svc-h').scrollIntoViewIfNeeded(); await desk.screenshot({ path: '/tmp/home-svc-desktop.png' });
   ok('No JS errors', errors.length === 0, errors.join(' | '));
