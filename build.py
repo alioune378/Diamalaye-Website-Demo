@@ -722,7 +722,8 @@ def build_contact():
       <div class="field"><label for="f-photos">Photos of the space</label>
         <p class="hint" id="f-photos-hint">Up to 5 photos, JPG, PNG, WebP or HEIC, 8 MB in total.</p>
         <input id="f-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple aria-describedby="f-photos-hint">
-        <ul class="file-list" data-file-list aria-live="polite"></ul></div>
+        <ul class="file-list" data-file-list aria-live="polite"></ul>
+        <p class="hint">Have a video of the space? Text it to <a href="sms:{B['phone_e164']}" data-track="click_to_text" data-where="estimate_form">{B['phone_display']}</a> after sending your request.</p></div>
     </fieldset>
 
     <fieldset class="step" data-step="3"><legend class="h3">How can we reach you?</legend>
