@@ -256,6 +256,7 @@ P = {
     'e4_fm_vaulted': ('framing/multi-room-framing-vaulted', 'Wood stud partitions framed under a vaulted roof', 'in-progress'),
     'e4_cb_corridor': ('commercial/buildout-metal-stud-corridor', 'Metal stud walls lining a corridor in a large commercial build-out, with lifts parked along it', 'in-progress'),
     'e4_cb_lift': ('commercial/buildout-lift-work', 'Crew member in a hard hat and harness working overhead from a mast lift', 'in-progress'),
+    'e4_ext_blue': ('exterior/blue-house-white-trim', 'Split-level home with bright blue siding, white trim, white doors and a white garage door', 'finished'),
 }
 
 # key -> (file stem, accessible description, short project title shown under the thumbnail)
@@ -306,6 +307,7 @@ V = {
     'cb_mast': ('commercial-buildout-mast-lift', 'Overhead work from a mast lift in a commercial build-out', 'Commercial build-out: mast lift'),
     'cb_scissor': ('commercial-buildout-scissor-lift', 'Working along the top of metal stud walls from a lift', 'Commercial build-out: overhead work'),
     'cb_corridor': ('commercial-buildout-corridor', 'Walk along metal stud walls in a large commercial build-out', 'Commercial build-out corridor'),
+    'ext_navy': ('navy-house-exterior-walkaround', 'Walk around a home with navy siding, white trim, shutters and doors', 'Navy exterior walkaround'),
 }
 
 # Home page "Craftsmanship in Motion" gallery: one featured clip, then a curated grid.
@@ -485,7 +487,7 @@ SERVICES = [
                      ('Clean finish', 'Edges, trim and ceilings are cut in carefully.')],
         'gallery': ['gar_drywall', 'e4_dw_tape', 'e4_cr_green', 'gar_floor', 'e3_st_finished', 'e4_dw_ceiling', 'e4_dw_room', 'e3_st_paint', 'e3_cp_ladder', 'e4_cr_painting', 'bo_drywall', 'bo_drywall2', 'gv_patched', 'gv_mud', 'gv_finished', 'bo_finished'],
         'videos': ['gar_coat_walk'],
-        'projects': ['drywall-taping-and-finishing', 'commercial-rooms-and-corridors-repaint', 'staircase-painting', 'commercial-door-frame-painting', 'garage-drywall-and-floor-coating', 'gray-double-vanity-remodel', 'interior-renovation'],
+        'projects': ['drywall-taping-and-finishing', 'exterior-siding-and-trim-refresh', 'commercial-rooms-and-corridors-repaint', 'staircase-painting', 'commercial-door-frame-painting', 'garage-drywall-and-floor-coating', 'gray-double-vanity-remodel', 'interior-renovation'],
         'faq': [('Can you patch a wall after plumbing or remodel work?', 'Yes. Our gray vanity project shows a wall opened behind the vanity, then closed up, patched and finished.'),
                 ('Do you paint trim and molding too?', 'Yes. Trim, baseboards and molding can be painted with the walls or in a contrasting color.')],
         'related': ['framing', 'interior-remodeling', 'custom-carpentry'],
@@ -989,6 +991,14 @@ PROJECTS = [
         'cover': 'e4_nl_door', 'status': 'In progress',
         'photos': ['e4_nl_door', 'e4_nl_frame', 'e4_nl_closet', 'e4_nl_saw'],
         'visible': ['Six-panel interior doors', 'Door frames fitted in hallways and closets', 'Trim cut on a miter saw on site'],
+    },
+    {
+        'slug': 'exterior-siding-and-trim-refresh', 'name': 'Exterior Siding & Trim Refresh', 'service': 'painting',
+        'summary': 'Two home exteriors finished in bold blue tones with crisp white trim, shutters, doors and garage doors.',
+        'cover': 'e4_ext_blue', 'status': 'Finished',
+        'photos': ['e4_ext_blue'],
+        'visible': ['Bright blue and navy siding', 'White trim, shutters and doors', 'White garage doors'],
+        'videos': ['ext_navy'],
     },
     {
         'slug': 'drywall-taping-and-finishing', 'name': 'Drywall Taping & Finishing', 'service': 'painting',

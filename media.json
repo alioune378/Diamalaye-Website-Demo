@@ -1946,6 +1946,15 @@
    "widths": [
     480
    ]
+  },
+  "exterior/blue-house-white-trim": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
   }
  },
  "videos": {
@@ -2224,6 +2233,12 @@
    "h": 910,
    "duration": 32.1,
    "bytes": 974644
+  },
+  "navy-house-exterior-walkaround": {
+   "w": 720,
+   "h": 406,
+   "duration": 7.3,
+   "bytes": 347763
   }
  }
 }

@@ -27,7 +27,7 @@ Nothing specific is published. To publish, provide: credential name, issuing bod
 Site says "18+ years of hands-on experience" and "in business since 2020" (owner-confirmed Dec 7 2026).
 
 ## Other scope to confirm before claiming
-- Exterior siding or exterior painting: the exterior house video (VIDEO-17-56-12) was not published.
+- Exterior: two houses published Dec 7 2026 as 'Exterior Siding & Trim Refresh' under Painting & Drywall (owner approved use; house number removed from the blue-house photo). Confirm whether the siding was painted or replaced, and adjust the project wording.
 - Window replacement: one window video is published; confirm window types and whether replacements include exterior trim/flashing.
 - Concrete: published scope is limited to steps, patio edges and small pads, as shown.
 - Metal stud framing is shown in existing projects; no load-bearing, structural or roof framing is claimed.
