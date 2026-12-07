@@ -447,7 +447,7 @@ def build_home():
   </div>
 </section>
 
-<section class="section section--ivory" aria-labelledby="proj-h">
+<section class="section section--white" aria-labelledby="proj-h">
   <div class="wrap">
     <div class="section-head section-head--split"><div>{eyebrow('Recent work')}<h2 id="proj-h" class="h2">Real projects, photographed on site</h2></div>
     <p class="section-head__p">No stock photos. Every image on this site shows work by our team, labeled honestly as in progress or finished.</p></div>
@@ -540,7 +540,7 @@ def build_service(s):
   <div>{eyebrow('Scope of work')}<h2 class="h2">What we can help with</h2><ul class="checklist" role="list">{scope}</ul></div>
   <ul class="benefits" role="list">{bens}</ul>
 </div></section>
-<section class="section section--ivory"><div class="wrap">
+<section class="section section--white"><div class="wrap">
   <div class="section-head">{eyebrow('Our work')}<h2 class="h2">{e(s['name'])} photos from our projects</h2>
   <p class="section-head__p">Photos are labeled finished or in progress, so you can see the preparation as well as the result.</p></div>
   {gallery(s['gallery'], 'svc-' + s['slug'])}
@@ -589,7 +589,7 @@ def build_projects_index():
     body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('Projects', None)])}
   {eyebrow('Projects')}<h1 class="h1">Remodeling Projects</h1>
   <p class="page-hero__lead">Real work by our team: finished rooms, work in progress and the preparation behind them. Every photo is labeled so you know exactly what you are looking at.</p></div></section>
-<section class="section section--tight"><div class="wrap">{project_filter()}{project_cards(heading_level='h2')}</div></section>
+<section class="section section--tight section--white"><div class="wrap">{project_filter()}{project_cards(heading_level='h2')}</div></section>
 {cta_band('Have a project like one of these?')}'''
     page('projects/', 'Remodeling Projects | Diamalaye',
          'Photos and walkthrough videos of remodeling projects by Diamalaye: kitchens, bathrooms, basements, media walls, accent walls, flooring and interior renovation.',
@@ -617,7 +617,7 @@ def build_project(p):
   <div class="svc-hero__media">{img(p['cover'], '(min-width: 960px) 42vw, 100vw', eager=True, cls='svc-hero__img', badge=True)}</div>
 </div></section>
 {feature}
-<section class="section section--ivory"><div class="wrap">
+<section class="section section--white"><div class="wrap">
   <div class="section-head">{eyebrow('Photos')}<h2 class="h2">Project photos</h2></div>
   {gallery(p['photos'], 'proj-' + p['slug'])}{vid_html}
 </div></section>
