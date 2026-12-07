@@ -630,3 +630,8 @@ html:not(.js) .form-nav [data-next], html:not(.js) .steps { display: none; }
 .pf-chip[aria-pressed="true"] span { color: var(--mint); }
 .proj-card[hidden] { display: none; }
 @media (max-width: 600px) { .pf { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 0 20px 4px; scrollbar-width: none; } .pf-chip { flex: none; } }
+
+.local-seo__grid { display: grid; gap: 22px 48px; grid-template-columns: 1.3fr 1fr; align-items: start; }
+.area-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.area-chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem; background: #fff; }
+@media (max-width: 860px) { .local-seo__grid { grid-template-columns: 1fr; } }

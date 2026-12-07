@@ -1607,6 +1607,331 @@
     800,
     1200
    ]
+  },
+  "fencing/privacy-fence-bottom-board": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "fencing/privacy-fence-board-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "fencing/privacy-fence-nailing": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/rooms-corridor-long": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/rooms-corridor-exit": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/rooms-green-accent": {
+   "w": 2048,
+   "h": 1536,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "commercial/rooms-green-window": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/rooms-tan-two-tone": {
+   "w": 2048,
+   "h": 1536,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "commercial/rooms-pattern-floor": {
+   "w": 2048,
+   "h": 1536,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "commercial/rooms-painting-green": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "commercial/door-trim-miter-saw": {
+   "w": 740,
+   "h": 1183,
+   "widths": [
+    480
+   ]
+  },
+  "commercial/door-frame-fitting": {
+   "w": 740,
+   "h": 1183,
+   "widths": [
+    480
+   ]
+  },
+  "commercial/closet-door-install": {
+   "w": 740,
+   "h": 1183,
+   "widths": [
+    480
+   ]
+  },
+  "commercial/new-six-panel-door": {
+   "w": 740,
+   "h": 1183,
+   "widths": [
+    480
+   ]
+  },
+  "drywall/drywall-taping-ladder": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "drywall/drywall-mud-wall": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "drywall/drywall-ceiling-joint": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "drywall/drywall-ceiling-taping": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "drywall/drywall-hung-room": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/panel-wiring-two-panels": {
+   "w": 1152,
+   "h": 2048,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "electrical/panel-wiring-terminations": {
+   "w": 1152,
+   "h": 2048,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "electrical/breaker-panel-closed": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/breaker-panel-directory": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/breaker-panel-open-conduit": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "electrical/breaker-panel-open": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "cabinetry/white-cabinet-leveling": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "cabinetry/white-cabinet-hanging": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "cabinetry/white-cabinet-corner": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "cabinetry/white-cabinet-fastening": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "media-wall/wave-panel-tv-wall": {
+   "w": 1600,
+   "h": 1489,
+   "widths": [
+    480,
+    800,
+    1200,
+    1600
+   ]
+  },
+  "media-wall/wave-panel-wall-finished": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "media-wall/wave-panel-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "flooring/marble-look-open-plan": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "flooring/marble-look-room": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "flooring/marble-look-install": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "framing/multi-room-framing-vaulted": {
+   "w": 1536,
+   "h": 2048,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "fencing/backyard-fence-finished-frame": {
+   "w": 512,
+   "h": 910,
+   "widths": [
+    480
+   ]
   }
  },
  "videos": {
@@ -1819,6 +2144,54 @@
    "h": 910,
    "duration": 106.1,
    "bytes": 5877659
+  },
+  "privacy-fence-board-install": {
+   "w": 512,
+   "h": 910,
+   "duration": 13.5,
+   "bytes": 2320927
+  },
+  "backyard-fence-finished-walkthrough": {
+   "w": 512,
+   "h": 910,
+   "duration": 16.2,
+   "bytes": 2916417
+  },
+  "backyard-fence-and-gate-install": {
+   "w": 512,
+   "h": 910,
+   "duration": 45.0,
+   "bytes": 4722890
+  },
+  "backyard-fence-finished-lines": {
+   "w": 512,
+   "h": 910,
+   "duration": 42.0,
+   "bytes": 5309250
+  },
+  "fence-gate-section-install": {
+   "w": 512,
+   "h": 910,
+   "duration": 64.8,
+   "bytes": 8061257
+  },
+  "fence-posts-and-rails": {
+   "w": 512,
+   "h": 910,
+   "duration": 22.5,
+   "bytes": 3711636
+  },
+  "fence-post-hole-digging": {
+   "w": 512,
+   "h": 910,
+   "duration": 30.0,
+   "bytes": 5715440
+  },
+  "panel-wiring-in-progress": {
+   "w": 512,
+   "h": 910,
+   "duration": 6.6,
+   "bytes": 797911
   }
  }
 }
