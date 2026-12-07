@@ -20,6 +20,12 @@ Before any wording that says Diamalaye itself performs electrical or panel work,
 - That the panel photos (multi-unit basement) were this electrician's work
 No licensed/bonded/insured/certified/code-compliant claims for the company until documented.
 
+## Certifications (owner says confirmed, details not supplied)
+Nothing specific is published. To publish, provide: credential name, issuing body, holder (Mamadou or the electrician), license/registration number, and expiry. Electrical licensing in Ohio is issued through OCILB (commercial) and local registrations; confirm which applies.
+
+## Experience
+Site says "18 years of hands-on experience" and "in business since 2020" (owner-confirmed Dec 2026). Change to "18+" only if the owner prefers.
+
 ## Other scope to confirm before claiming
 - Exterior siding or exterior painting: the exterior house video (VIDEO-17-56-12) was not published.
 - Window replacement: one window video is published; confirm window types and whether replacements include exterior trim/flashing.
@@ -32,3 +38,12 @@ No licensed/bonded/insured/certified/code-compliant claims for the company until
 - Exact/near duplicates: IMG_1831/1832 (1) copies, both "(1)" video copies, IMG_1801 (same shot as the existing fluted panel photo), IMG_1806, 1821, 1822, 1824, 1839, 1840, 1852, 1861, 1866 (near-duplicates of published shots).
 - Uncertain context: IMG_1799, 1858, 1859.
 - VIDEO-17-56-12 (exterior, scope unconfirmed), VIDEO-17-56-14 (4 s, duplicate of other walkthroughs), VIDEO-17-57-41 (0.3 s).
+
+## Media from the Dec 7 2026 final delivery (3 parts, 140 assets) not published
+- 61 photos/videos already on the site from the Dec 6 package (matched by perceptual hash and duration) — not duplicated.
+- Near-duplicates of published shots: multi-panel-wiring-03/04, breaker-panels-04/05, wood-framing-09, doors-and-trim-03/07/08/10, wood-look-flooring-02/09, dark-wood-look-06, north-linden-03/06/07, rooms-and-corridors-06/07/09, textured-white-accent-wall-04, white-cabinet-installation-03, wood-privacy-fence-05/08/09/10/11 (11 = same file as 12).
+- Scope to confirm, not published: commercial-construction videos 01–03 (metal-stud building with lifts; whose project and which trade?), exteriors/scope-to-confirm-01 (blue house, house number visible), outdoor-projects 01/02 (post hole by a slab; ground anchors on turf).
+- Uncertain context: residential general-03, dark-wood-look-01, kitchens/white-cabinets-01.
+- Too short/obstructed: wood-framing-11 (1.8 s), rooms-and-corridors-11 (finger over lens), review/video-unclassified-01 (0.3 s).
+- Edits to working copies only: phone-screen UI cropped from North Linden door photos; a whiteboard with a phone number blurred in rooms-and-corridors-10; fence videos 13/14/15 trimmed for size. Originals untouched.
+- Location: "North Linden" (Columbus neighborhood) comes from the photo metadata and appears in one project name. Remove it if the client prefers.

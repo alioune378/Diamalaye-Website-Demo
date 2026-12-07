@@ -554,6 +554,12 @@ def build_service(s):
   <div>{eyebrow('How it works', True)}<h2 class="h2">Three simple steps</h2></div>
   <ol class="mini-process__list" role="list">{steps}</ol>
 </div></section>
+<section class="section section--tight local-seo"><div class="wrap local-seo__grid">
+  <div>{eyebrow('Service area')}<h2 class="h2">{e(s['short'])} in Columbus, Franklin County and nearby suburbs</h2>
+  <p class="section-head__p">{e(SERVICE_LOCAL[s['slug']])}</p>
+  <p class="more-link"><a href="{link('service-areas/')}">See all service areas {icon('arrow', 16)}</a> · <a href="{link('contact/')}?service={s['slug']}">Request an estimate {icon('arrow', 16)}</a></p></div>
+  <ul class="area-chips" role="list">{''.join(f'<li>{e(n)}</li>' for n in ['Columbus', 'Franklin County'] + B['suburbs'])}</ul>
+</div></section>
 {faq_block(s['faq'], f"{s['name']}: common questions")}
 <section class="section section--tight related"><div class="wrap"><h2 class="h3">Related services</h2><ul class="related__list" role="list">{related}</ul></div></section>
 {cta_band(f"Planning {s['short'].lower()} work in Columbus?")}'''
