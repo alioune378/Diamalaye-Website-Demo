@@ -13,11 +13,12 @@ Owner reports at least five installations. `DRAFT_SERVICES` in content.py keeps 
 Do not claim certified installation, inspection or load testing unless documented.
 
 ## Electrical and panel work (published with coordination wording only)
-Current wording: electrical work is "coordinated with our licensed electrician" (owner-confirmed, Dec 2026).
+Current wording: electrical work is "coordinated with our licensed electrical partner" (owner-confirmed, Dec 2026).
+Owner decision (Dec 7 2026): do NOT publish the partner's name, license number or license type. The site only says Diamalaye works with a licensed electrical partner.
 Before any wording that says Diamalaye itself performs electrical or panel work, confirm:
 - Who holds the electrical license and its number/type (Ohio OCILB or local registration)
 - Who pulls permits and who performs regulated work
-- Panel photos confirmed as the licensed electrician's work (Dec 7 2026); site now says panel work is performed by our licensed electrician
+- Panel photos confirmed as the licensed electrician's work (Dec 7 2026); site attributes electrical work to the licensed electrical partner
 No licensed/bonded/insured/certified/code-compliant claims for the company until documented.
 
 ## Certifications (owner says confirmed, details not supplied)

@@ -495,19 +495,19 @@ SERVICES = [
     {
         'slug': 'electrical', 'name': 'Electrical', 'short': 'Electrical',
         'title': 'Electrical for Remodels Columbus, OH | Diamalaye',
-        'desc': 'Electrical work for remodels in Columbus, Ohio: lighting, fixtures, outlets and switches, coordinated with our licensed electrician.',
+        'desc': 'Electrical work for remodels in Columbus, Ohio: lighting, fixtures, outlets and switches, coordinated with our licensed electrical partner.',
         'h1': 'Electrical for Your Remodel in Columbus, Ohio',
-        'card': 'Lighting, fixtures, outlets and switches for your remodel, coordinated with our licensed electrician.',
+        'card': 'Lighting, fixtures, outlets and switches for your remodel, coordinated with our licensed electrical partner.',
         'hero': 'el_kitchen_linear',
-        'lead': 'New kitchens, bathrooms, basements and media walls usually need new lighting and power. We plan the electrical side with the rest of your remodel, and the work is coordinated with our licensed electrician, so you deal with one team from start to finish.',
+        'lead': 'New kitchens, bathrooms, basements and media walls usually need new lighting and power. We plan the electrical side with the rest of your remodel, and the work is coordinated with our licensed electrical partner, so you deal with one team from start to finish.',
         'scope': ['Chandeliers, pendants and light fixtures', 'Ceiling fans and fan lights', 'Recessed, flush-mount and vanity lighting', 'Restaurant and retail lighting', 'Breaker panels and rewiring', 'EV charger installation', 'Outlets and switches in remodeled rooms', 'Power for media walls and built-ins'],
-        'benefits': [('Licensed electrician', 'Electrical work on our projects is coordinated with our licensed electrician.'),
+        'benefits': [('Licensed electrical partner', 'We work with a licensed electrical partner, who handles the electrical work on our projects.'),
                      ('Planned with the remodel', 'Lighting and outlets are decided before walls close, not after.'),
                      ('One point of contact', 'You talk to us; we coordinate the trades.')],
         'gallery': ['el_stair', 'e2_spiral', 'e2_rest_dining', 'el_island3', 'e2_cube1', 'e2_liv_tier', 'el_kitchen_linear', 'e2_gold_vanity', 'e2_gold_fanch', 'el_sunroom_fan', 'e2_cafe_row', 'e2_sq_flush', 'el_ev', 'e4_pn_wiring', 'e4_pn_closed', 'e2_panels', 'e2_smoke_globe'],
         'videos': ['v_fanch1', 'v_goldinst', 'v_ev', 'panel_walk', 'v_grab', 'v_cage', 'v_basement'],
         'projects': ['crystal-chandeliers', 'restaurant-and-cafe-lighting', 'breaker-panels-and-panel-wiring', 'kitchen-island-chandeliers'],
-        'faq': [('Who does the electrical work?', 'Electrical work on our projects is coordinated with our licensed electrician.'),
+        'faq': [('Who does the electrical work?', 'Electrical work on our projects is coordinated with our licensed electrical partner.'),
                 ('Can you add lighting as part of my remodel?', 'Yes. Tell us what you have in mind, like vanity lights, cabinet lighting or new fixtures, and we will plan it with the rest of the project.')],
         'related': ['interior-remodeling', 'media-walls', 'kitchen-remodeling'],
     },
@@ -557,7 +557,7 @@ SERVICES = [
         'card': 'Partitions, flooring, paint and finish work for business spaces.',
         'hero': 'e3_cf_wide',
         'lead': 'Business spaces need durable finishes and clear planning. We handle interior build-outs and partition walls, plank flooring through large rooms, painting of walls, doors and frames, and the finish details that make a space ready to open.',
-        'scope': ['Interior build-outs and partition walls', 'Plank flooring through large commercial rooms', 'Repainting rooms and corridors', 'Door, frame and trim installation', 'Painting walls, doors and frames', 'Hallway and corridor finishes', 'Drop ceiling areas and trim', 'Lighting coordinated with our licensed electrician'],
+        'scope': ['Interior build-outs and partition walls', 'Plank flooring through large commercial rooms', 'Repainting rooms and corridors', 'Door, frame and trim installation', 'Painting walls, doors and frames', 'Hallway and corridor finishes', 'Drop ceiling areas and trim', 'Lighting coordinated with our licensed electrical partner'],
         'benefits': [('Built for traffic', 'Finishes are chosen and installed with daily use in mind.'),
                      ('One team, several trades', 'Framing, flooring, paint and trim can be handled together.'),
                      ('Clear communication', 'We talk through the scope and sequence before work starts.')],
@@ -621,10 +621,10 @@ SERVICE_LOCAL = {
     'windows-and-doors': 'Interior door, entry door and window installation in Columbus and Franklin County, with casing and trim cut on site. We install doors and windows for homes and commercial buildings across Columbus, including North Linden, and suburbs like Westerville and Worthington.',
     'custom-carpentry': 'Custom carpentry in Columbus and Franklin County: geometric and picture-frame molding, fluted panels, door casing and trim. We build accent walls and trim details in Columbus homes and suburbs including Dublin, New Albany, Hilliard and Grove City.',
     'media-walls': 'Custom TV media walls in Columbus and Franklin County, from plywood backing and marble-look panels to textured wave-panel walls and floating cabinets. We build media walls in Columbus and suburbs such as Powell, Westerville, Gahanna and Pickerington.',
-    'commercial-remodeling': 'Commercial remodeling for business spaces in Columbus and Franklin County: partition walls, plank flooring, repainting rooms and corridors, doors and trim, and lighting coordinated with our licensed electrician. We work in commercial buildings across Columbus and nearby communities.',
+    'commercial-remodeling': 'Commercial remodeling for business spaces in Columbus and Franklin County: partition walls, plank flooring, repainting rooms and corridors, doors and trim, and lighting coordinated with our licensed electrical partner. We work in commercial buildings across Columbus and nearby communities.',
     'fencing': 'Wood privacy fence and gate installation in Columbus and Franklin County. We build backyard fences in Columbus and suburbs including Hilliard, Grove City, Reynoldsburg, Canal Winchester and Westerville.',
     'concrete-patios-and-steps': 'Concrete step and patio edge work in Columbus and Franklin County, from forming and pouring steps to repairing patio edges and small pads. We serve Columbus and nearby suburbs such as Gahanna, Pickerington, Grove City and Dublin.',
-    'electrical': 'Lighting, fixtures, ceiling fans, EV chargers and panel work for homes and businesses in Columbus and Franklin County, coordinated with our licensed electrician. We install chandeliers, pendants and fans in Columbus and suburbs including Powell, New Albany, Worthington and Hilliard.',
+    'electrical': 'Lighting, fixtures, ceiling fans, EV chargers and panel work for homes and businesses in Columbus and Franklin County, coordinated with our licensed electrical partner. We install chandeliers, pendants and fans in Columbus and suburbs including Powell, New Albany, Worthington and Hilliard.',
 }
 assert set(SERVICE_LOCAL) == set(SERVICE_BY_SLUG), 'local copy missing for a service'
 
@@ -638,7 +638,7 @@ SERVICE_GROUPS = [
      ['flooring', 'cabinet-installation', 'windows-and-doors', 'custom-carpentry', 'media-walls']),
     ('Commercial Remodeling', 'Partitions, flooring, paint and finish work for business spaces.',
      ['commercial-remodeling']),
-    ('Exterior & Specialty Projects', 'Wood fences and gates, concrete steps and patio edges, and electrical work coordinated with our licensed electrician.',
+    ('Exterior & Specialty Projects', 'Wood fences and gates, concrete steps and patio edges, and electrical work coordinated with our licensed electrical partner.',
      ['fencing', 'concrete-patios-and-steps', 'electrical']),
 ]
 assert sorted(x for g in SERVICE_GROUPS for x in g[2]) == sorted(SERVICE_BY_SLUG), 'service groups out of sync'
@@ -861,7 +861,7 @@ PROJECTS = [
     },
     {
         'slug': 'electrical-panels-and-rewiring', 'name': 'Electrical Panels & Rewiring', 'service': 'electrical',
-        'summary': 'Breaker panel work in the basement of a multi-unit building, performed by our licensed electrician.',
+        'summary': 'Breaker panel work in the basement of a multi-unit building, performed by our licensed electrical partner.',
         'cover': 'e2_panels', 'status': 'Work in progress',
         'photos': ['e2_panels', 'e2_panel_wip'],
         'visible': ['A row of five breaker panels', 'Circuits being organized at the panels'],
@@ -1009,7 +1009,7 @@ PROJECTS = [
     },
     {
         'slug': 'breaker-panels-and-panel-wiring', 'name': 'Breaker Panels & Panel Wiring', 'service': 'electrical',
-        'summary': 'Panel wiring in progress and finished breaker panels with labeled circuit directories, performed by our licensed electrician. Photos are from more than one job.',
+        'summary': 'Panel wiring in progress and finished breaker panels with labeled circuit directories, performed by our licensed electrical partner. Photos are from more than one job.',
         'cover': 'e4_pn_wiring', 'status': 'Wiring to finish',
         'photos': ['e4_pn_wiring', 'e4_pn_term', 'e4_pn_conduit', 'e4_pn_open', 'e4_pn_closed', 'e4_pn_dir'],
         'visible': ['Wiring organized at side-by-side panels', 'Conduit runs into the panel', 'Finished panels with circuit directories'],
@@ -1081,7 +1081,7 @@ VALUES = [
 
 HOME_FAQ = [
     ('Which areas do you serve?', 'We serve Columbus, including the east, north and west sides, Franklin County and nearby suburbs: Dublin, Hilliard, Powell, Westerville, Worthington, Gahanna, New Albany, Reynoldsburg, Pickerington, Canal Winchester and Grove City. If you are nearby and not sure, include your ZIP code in your request and we will let you know.'),
-    ('What kinds of projects do you take on?', 'Kitchen remodeling, bathroom work, basement finishing, flooring, custom carpentry and accent walls, TV media walls, framing, drywall and painting, plus electrical coordinated with our licensed electrician.'),
+    ('What kinds of projects do you take on?', 'Kitchen remodeling, bathroom work, basement finishing, flooring, custom carpentry and accent walls, TV media walls, framing, drywall and painting, plus electrical coordinated with our licensed electrical partner.'),
     ('How long has Diamalaye been in business?', 'Diamalaye Construction LLC was established in 2020. The owner brings 18+ years of hands-on experience in construction and remodeling.'),
     ('How do I request an estimate?', 'Use the estimate request form or call (614) 805-3345. Photos of the space help us understand your project before we talk.'),
     ('Can I send photos of my space?', 'Yes. The estimate request form accepts photos, and they help us prepare for the first conversation.'),
