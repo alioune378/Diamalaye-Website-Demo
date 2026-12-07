@@ -410,7 +410,7 @@ def build_home():
     <div class="hero__copy">
       <h1 id="hero-h" class="hero__h1">Residential &amp; Commercial Remodeling in Columbus, Ohio</h1>
       <p class="hero__display">Building Better Homes. <em>Bringing Peace of Mind.</em></p>
-      <p class="hero__lead">From framing and interior build-outs to flooring, painting, windows, doors and detailed finishing, Diamalaye Remodeling brings practical craftsmanship to homes and businesses across Greater Columbus. 18 years of hands-on experience, in business since 2020.</p>
+      <p class="hero__lead">From framing and interior build-outs to flooring, painting, windows, doors and detailed finishing, Diamalaye Remodeling brings practical craftsmanship to homes and businesses across Greater Columbus. 18+ years of hands-on experience, in business since 2020.</p>
       <div class="hero__ctas">{btn('Request an Estimate', link('contact/'), 'light')}{btn('Explore Our Work', link('projects/'), 'outline-light')}</div>
     </div>
   </div>
@@ -478,7 +478,7 @@ def build_home():
     <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}
       <figcaption>{OWNER_CAPTION}</figcaption></figure>
     <div class="owner__copy">{eyebrow('Meet the owner')}<h2 id="owner-h" class="h2">Meet {e(B['owner_name'])}, the hands behind Diamalaye</h2>
-      <p class="owner__lead">{e(B['owner_first'])} founded Diamalaye Construction LLC in 2020, building on 18 years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
+      <p class="owner__lead">{e(B['owner_first'])} founded Diamalaye Construction LLC in 2020, building on 18+ years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
       <ul class="values" role="list">{vals}</ul>
       <p><a class="text-link" href="{link('about/')}">More about Diamalaye {icon('arrow', 16)}</a></p></div>
   </div>
@@ -632,13 +632,13 @@ def build_about():
     steps = ''.join(f'<li class="process__step"><span class="process__n" aria-hidden="true">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(PROCESS))
     body = f'''<section class="page-hero"><div class="wrap">{crumbs([('Home', ''), ('About', None)])}
   {eyebrow('About Diamalaye')}<h1 class="h1">A Columbus Remodeler Built on Hands-On Experience</h1>
-  <p class="page-hero__lead">18 years of hands-on experience. Serving homeowners since 2020.</p></div></section>
+  <p class="page-hero__lead">18+ years of hands-on experience. Serving homeowners since 2020.</p></div></section>
 <section class="section section--tight"><div class="wrap owner__grid">
   <figure class="owner__fig">{img('owner', '(min-width: 900px) 38vw, 90vw', cls='owner__img')}<figcaption>{OWNER_CAPTION}</figcaption></figure>
   <div class="owner__copy prose">
     <h2 class="h2">Our story</h2>
     <p>Diamalaye Construction LLC was established in 2020, building on years of hands-on experience in construction and remodeling. Our approach centers on reliability, clear communication, integrity and quality workmanship.</p>
-    <p>{e(B['owner_name'])}, our owner, has spent 18 years working with his hands in homes and interiors: framing walls, hanging drywall, fitting cabinetry, laying floors and finishing the details. That experience shapes how we work today. We prepare properly, explain clearly and finish carefully.</p>
+    <p>{e(B['owner_name'])}, our owner, has spent more than 18 years working with his hands in homes and interiors: framing walls, hanging drywall, fitting cabinetry, laying floors and finishing the details. That experience shapes how we work today. We prepare properly, explain clearly and finish carefully.</p>
     <h2 class="h3">What the name means</h2>
     <p>Diamalaye carries a meaning close to {e(B['owner_first'])}'s heart: <em>peace from the Lord</em>. It is why our promise is about more than a finished room. We want you to feel at peace with the work in your home, from the first conversation to the final walkthrough.</p>
   </div></div></section>
@@ -653,7 +653,7 @@ def build_about():
   {project_cards(['interior-renovation', 'white-kitchen-remodel', 'custom-tv-media-wall'])}</div></section>
 {cta_band()}'''
     page('about/', 'About Diamalaye | Columbus Home Remodeling',
-         'Diamalaye Construction LLC, established in 2020, brings 18 years of hands-on remodeling experience to homeowners in Columbus, Franklin County and nearby suburbs, Ohio.',
+         'Diamalaye Construction LLC, established in 2020, brings 18+ years of hands-on remodeling experience to homeowners in Columbus, Franklin County and nearby suburbs, Ohio.',
          body, schema=crumb_schema([('Home', ''), ('About', None)]))
 
 def build_areas():

@@ -17,14 +17,14 @@ Current wording: electrical work is "coordinated with our licensed electrician" 
 Before any wording that says Diamalaye itself performs electrical or panel work, confirm:
 - Who holds the electrical license and its number/type (Ohio OCILB or local registration)
 - Who pulls permits and who performs regulated work
-- That the panel photos (multi-unit basement) were this electrician's work
+- Panel photos confirmed as the licensed electrician's work (Dec 7 2026); site now says panel work is performed by our licensed electrician
 No licensed/bonded/insured/certified/code-compliant claims for the company until documented.
 
 ## Certifications (owner says confirmed, details not supplied)
 Nothing specific is published. To publish, provide: credential name, issuing body, holder (Mamadou or the electrician), license/registration number, and expiry. Electrical licensing in Ohio is issued through OCILB (commercial) and local registrations; confirm which applies.
 
 ## Experience
-Site says "18 years of hands-on experience" and "in business since 2020" (owner-confirmed Dec 2026). Change to "18+" only if the owner prefers.
+Site says "18+ years of hands-on experience" and "in business since 2020" (owner-confirmed Dec 7 2026).
 
 ## Other scope to confirm before claiming
 - Exterior siding or exterior painting: the exterior house video (VIDEO-17-56-12) was not published.
@@ -46,4 +46,4 @@ Site says "18 years of hands-on experience" and "in business since 2020" (owner-
 - Uncertain context: residential general-03, dark-wood-look-01, kitchens/white-cabinets-01.
 - Too short/obstructed: wood-framing-11 (1.8 s), rooms-and-corridors-11 (finger over lens), review/video-unclassified-01 (0.3 s).
 - Edits to working copies only: phone-screen UI cropped from North Linden door photos; a whiteboard with a phone number blurred in rooms-and-corridors-10; fence videos 13/14/15 trimmed for size. Originals untouched.
-- Location: "North Linden" (Columbus neighborhood) comes from the photo metadata and appears in one project name. Remove it if the client prefers.
+- Location: "North Linden" in one project name, approved by the client (Dec 7 2026).

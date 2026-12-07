@@ -14,7 +14,7 @@ BUSINESS = {
     'owner_name': 'Mamadou Ane',
     'owner_first': 'Mamadou',
     'founded': '2020',
-    'experience': '18 years of hands-on experience',
+    'experience': '18+ years of hands-on experience',
     'coverage': ['Columbus (east, north and west sides)', 'Franklin County', 'Nearby suburbs from Dublin to Pickerington'],
     'suburbs': ['Dublin', 'Hilliard', 'Powell', 'Westerville', 'Worthington', 'Gahanna', 'New Albany', 'Reynoldsburg', 'Pickerington', 'Canal Winchester', 'Grove City'],
     'coverage_line': 'Columbus, Franklin County and nearby suburbs, Ohio',
@@ -315,7 +315,7 @@ SERVICES = [
     {
         'slug': 'kitchen-remodeling', 'name': 'Kitchen Remodeling', 'short': 'Kitchens',
         'title': 'Kitchen Remodeling Columbus, OH | Diamalaye',
-        'desc': 'Kitchen remodeling in Columbus, Ohio: cabinetry, islands, flooring and paint from a local remodeler with 18 years of hands-on experience.',
+        'desc': 'Kitchen remodeling in Columbus, Ohio: cabinetry, islands, flooring and paint from a local remodeler with 18+ years of hands-on experience.',
         'h1': 'Kitchen Remodeling in Columbus, Ohio',
         'card': 'Cabinetry, islands, flooring and finishes for a kitchen that works the way you live.',
         'hero': 'kitchen_finished',
@@ -854,7 +854,7 @@ PROJECTS = [
     },
     {
         'slug': 'electrical-panels-and-rewiring', 'name': 'Electrical Panels & Rewiring', 'service': 'electrical',
-        'summary': 'Breaker panel work in progress in the basement of a multi-unit building, coordinated with our licensed electrician.',
+        'summary': 'Breaker panel work in the basement of a multi-unit building, performed by our licensed electrician.',
         'cover': 'e2_panels', 'status': 'Work in progress',
         'photos': ['e2_panels', 'e2_panel_wip'],
         'visible': ['A row of five breaker panels', 'Circuits being organized at the panels'],
@@ -986,7 +986,7 @@ PROJECTS = [
     },
     {
         'slug': 'breaker-panels-and-panel-wiring', 'name': 'Breaker Panels & Panel Wiring', 'service': 'electrical',
-        'summary': 'Panel wiring in progress and finished breaker panels with labeled circuit directories, from electrical work coordinated with our licensed electrician. Photos are from more than one job.',
+        'summary': 'Panel wiring in progress and finished breaker panels with labeled circuit directories, performed by our licensed electrician. Photos are from more than one job.',
         'cover': 'e4_pn_wiring', 'status': 'Wiring to finish',
         'photos': ['e4_pn_wiring', 'e4_pn_term', 'e4_pn_conduit', 'e4_pn_open', 'e4_pn_closed', 'e4_pn_dir'],
         'visible': ['Wiring organized at side-by-side panels', 'Conduit runs into the panel', 'Finished panels with circuit directories'],
@@ -1033,7 +1033,7 @@ SERVICE_OPTION_LABELS = {
 
 # Verified facts only (master prompt guardrails).
 TRUST = [
-    ('18 years', 'of hands-on experience'),
+    ('18+ years', 'of hands-on experience'),
     ('Established 2020', 'Diamalaye Construction LLC'),
     ('Greater Columbus', 'Columbus & nearby suburbs'),
     ('Real project photos', 'Every photo here shows our own work'),
@@ -1059,7 +1059,7 @@ VALUES = [
 HOME_FAQ = [
     ('Which areas do you serve?', 'We serve Columbus, including the east, north and west sides, Franklin County and nearby suburbs: Dublin, Hilliard, Powell, Westerville, Worthington, Gahanna, New Albany, Reynoldsburg, Pickerington, Canal Winchester and Grove City. If you are nearby and not sure, include your ZIP code in your request and we will let you know.'),
     ('What kinds of projects do you take on?', 'Kitchen remodeling, bathroom work, basement finishing, flooring, custom carpentry and accent walls, TV media walls, framing, drywall and painting, plus electrical coordinated with our licensed electrician.'),
-    ('How long has Diamalaye been in business?', 'Diamalaye Construction LLC was established in 2020. The owner brings 18 years of hands-on experience in construction and remodeling.'),
+    ('How long has Diamalaye been in business?', 'Diamalaye Construction LLC was established in 2020. The owner brings 18+ years of hands-on experience in construction and remodeling.'),
     ('How do I request an estimate?', 'Use the estimate request form or call (614) 805-3345. Photos of the space help us understand your project before we talk.'),
     ('Can I send photos of my space?', 'Yes. The estimate request form accepts photos, and they help us prepare for the first conversation.'),
 ]
