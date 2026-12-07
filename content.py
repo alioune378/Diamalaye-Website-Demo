@@ -481,7 +481,7 @@ SERVICES = [
         'card': 'Drywall hanging, patching and finishing, then clean paint on walls and trim.',
         'hero': 'gar_floor',
         'lead': 'A good paint job starts with the wall underneath. We hang and finish drywall, patch openings left by plumbing or remodel work, and paint walls, ceilings and trim so the room looks finished, not just covered.',
-        'scope': ['Drywall hanging on new framing', 'Patching walls after remodel work', 'Joint compound and finishing', 'Interior wall and ceiling painting', 'Trim, baseboard and molding paint', 'Staircase painting', 'Door frames and walls in commercial spaces', 'Painting as part of a larger remodel'],
+        'scope': ['Drywall hanging on new framing', 'Patching walls after remodel work', 'Joint compound and finishing', 'Interior wall and ceiling painting', 'Trim, baseboard and molding paint', 'Exterior painting and new siding', 'Staircase painting', 'Door frames and walls in commercial spaces', 'Painting as part of a larger remodel'],
         'benefits': [('Smooth before color', 'Seams and patches are finished first, so the paint looks even.'),
                      ('One team for the whole wall', 'Framing, drywall and paint can be handled together.'),
                      ('Clean finish', 'Edges, trim and ceilings are cut in carefully.')],
@@ -993,11 +993,11 @@ PROJECTS = [
         'visible': ['Six-panel interior doors', 'Door frames fitted in hallways and closets', 'Trim cut on a miter saw on site'],
     },
     {
-        'slug': 'exterior-siding-and-trim-refresh', 'name': 'Exterior Siding & Trim Refresh', 'service': 'painting',
-        'summary': 'Two home exteriors finished in bold blue tones with crisp white trim, shutters, doors and garage doors.',
+        'slug': 'exterior-siding-and-trim-refresh', 'name': 'New Siding & Exterior Painting', 'service': 'painting',
+        'summary': 'New siding and exterior painting on two homes, finished in bold blue tones with crisp white trim, shutters, doors and garage doors.',
         'cover': 'e4_ext_blue', 'status': 'Finished',
         'photos': ['e4_ext_blue'],
-        'visible': ['Bright blue and navy siding', 'White trim, shutters and doors', 'White garage doors'],
+        'visible': ['New siding in bright blue and navy', 'Exterior painting with white trim and shutters', 'White doors and garage doors'],
         'videos': ['ext_navy'],
     },
     {
