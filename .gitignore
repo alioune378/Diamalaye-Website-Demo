@@ -6,3 +6,4 @@ __pycache__/
 tests/*.png
 tests/results.json
 dist-netlify/
+.netlify/
