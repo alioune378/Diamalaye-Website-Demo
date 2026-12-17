@@ -264,6 +264,8 @@ P = {
     'dc_partition': ('daycare/daycare-partition-and-ceiling-lights', 'Daycare partition wall beside a checkered floor, with LED ceiling panels overhead', 'finished'),
     'dc_exit': ('daycare/daycare-exit-sign-and-play-area', 'Daycare play area with a striped and checkered floor leading to a rear door with a lit exit sign', 'finished'),
     'dc_hall': ('daycare/daycare-hallway-doors-and-windows', 'Daycare hallway with classroom doors and interior windows', 'finished'),
+    'dc_hang': ('daycare/daycare-drywall-hanging-overhead', 'Two crew members on ladders hanging drywall above a ceiling grid in the daycare', 'in-progress'),
+    'dc_finish': ('daycare/daycare-partition-drywall-finishing', 'Crew member applying joint compound to a drywall partition corner in the daycare', 'in-progress'),
 }
 
 # key -> (file stem, accessible description, short project title shown under the thumbnail)
@@ -316,6 +318,12 @@ V = {
     'cb_corridor': ('commercial-buildout-corridor', 'Walk along metal stud walls in a large commercial build-out', 'Commercial build-out corridor'),
     'ext_navy': ('navy-house-exterior-walkaround', 'Walk around a home with navy siding, white trim, shutters and doors', 'Navy exterior walkaround'),
     'dc_walk': ('daycare-walkthrough', 'Walkthrough of a finished daycare: classrooms, corridor, activity floor and restrooms under LED ceiling lights', 'Daycare walkthrough'),
+    'dc_parts': ('daycare-partitions-in-progress', 'Walk along new drywall partitions in the daycare before finishing', 'Daycare: partitions in progress'),
+    'dc_walls': ('daycare-drywall-walls', 'Drywall hung and taped on daycare walls', 'Daycare: drywall walls'),
+    'dc_tape': ('daycare-drywall-taping', 'Crew member taping and coating drywall seams on daycare partitions', 'Daycare: drywall taping'),
+    'dc_pfin': ('daycare-partition-finishing', 'Finishing coats on daycare partition walls', 'Daycare: partition finishing'),
+    'dc_trim': ('daycare-window-trim-and-caulk', 'Crew member fitting and caulking trim around an interior window in the daycare', 'Daycare: window trim and caulk'),
+    'dc_rooms': ('daycare-rooms-before-finish', 'Walk through daycare rooms and partitions before the final finish', 'Daycare: rooms before finish'),
 }
 
 # Home page "Craftsmanship in Motion" gallery: one featured clip, then a curated grid.
@@ -495,7 +503,7 @@ SERVICES = [
                      ('Clean finish', 'Edges, trim and ceilings are cut in carefully.')],
         'gallery': ['gar_drywall', 'e4_dw_tape', 'e4_cr_green', 'gar_floor', 'e3_st_finished', 'e4_dw_ceiling', 'e4_dw_room', 'e3_st_paint', 'e3_cp_ladder', 'e4_cr_painting', 'bo_drywall', 'bo_drywall2', 'gv_patched', 'gv_mud', 'gv_finished', 'bo_finished'],
         'videos': ['gar_coat_walk'],
-        'projects': ['drywall-taping-and-finishing', 'exterior-siding-and-trim-refresh', 'commercial-rooms-and-corridors-repaint', 'staircase-painting', 'commercial-door-frame-painting', 'garage-drywall-and-floor-coating', 'gray-double-vanity-remodel', 'interior-renovation'],
+        'projects': ['drywall-taping-and-finishing', 'daycare-electrical-and-lighting', 'exterior-siding-and-trim-refresh', 'commercial-rooms-and-corridors-repaint', 'staircase-painting', 'commercial-door-frame-painting', 'garage-drywall-and-floor-coating', 'gray-double-vanity-remodel', 'interior-renovation'],
         'faq': [('Can you patch a wall after plumbing or remodel work?', 'Yes. Our gray vanity project shows a wall opened behind the vanity, then closed up, patched and finished.'),
                 ('Do you paint trim and molding too?', 'Yes. Trim, baseboards and molding can be painted with the walls or in a contrasting color.')],
         'related': ['framing', 'interior-remodeling', 'custom-carpentry'],
@@ -570,8 +578,8 @@ SERVICES = [
                      ('One team, several trades', 'Framing, flooring, paint and trim can be handled together.'),
                      ('Clear communication', 'We talk through the scope and sequence before work starts.')],
         'gallery': ['e3_cf_wide', 'e4_cr_corridor', 'e4_cb_corridor', 'e3_cf_tables', 'e4_cr_green', 'e3_co_counter', 'e4_nl_door', 'e3_cf_platform', 'e3_ch_hall', 'e3_co_walls', 'e3_cp_ladder', 'e3_cf_install', 'e3_ch_narrow', 'e2_rest_dining'],
-        'videos': ['cb_mast', 'cb_scissor', 'cb_corridor', 'co_walk', 'v_grab'],
-        'projects': ['commercial-dining-hall-plank-flooring', 'commercial-build-out-metal-stud-walls', 'commercial-rooms-and-corridors-repaint', 'commercial-door-and-trim-north-linden', 'commercial-partition-walls-and-paint', 'commercial-hallway-finishes', 'commercial-door-frame-painting', 'restaurant-and-cafe-lighting'],
+        'videos': ['dc_tape', 'cb_mast', 'cb_scissor', 'cb_corridor', 'co_walk', 'v_grab'],
+        'projects': ['daycare-electrical-and-lighting', 'commercial-dining-hall-plank-flooring', 'commercial-build-out-metal-stud-walls', 'commercial-rooms-and-corridors-repaint', 'commercial-door-and-trim-north-linden', 'commercial-partition-walls-and-paint', 'commercial-hallway-finishes', 'commercial-door-frame-painting', 'restaurant-and-cafe-lighting'],
         'faq': [('Do you work on commercial spaces?', 'Yes. Our projects include plank flooring in a large commercial dining hall, partition walls and paint, and commercial hallways.'),
                 ('Can you combine flooring, paint and partitions?', 'Yes. Describe the whole space and we will plan the work in a sensible order.')],
         'related': ['flooring', 'painting', 'framing'],
@@ -836,12 +844,13 @@ PROJECTS = [
         'visible': ['Tesla wall connector EV charger', 'Recessed LED lights in a basement hallway'],
     },
     {
-        'slug': 'daycare-electrical-and-lighting', 'name': 'Daycare Electrical & Lighting', 'service': 'electrical',
-        'summary': 'Electrical work for a daycare build-out, coordinated with our licensed electrical partner. The finished space has rows of LED flat-panel lights across the drop ceiling over the classrooms, corridor and activity area, and is now ready for children.',
-        'cover': 'dc_open', 'status': 'Finished',
-        'photos': ['dc_open', 'dc_activity', 'dc_partitions', 'dc_corridor', 'dc_exit', 'dc_partition', 'dc_hall'],
-        'visible': ['LED flat-panel lights across the drop ceiling', 'Lighting through classrooms, corridor and activity area', 'Lit exit sign at the rear door'],
-        'videos': ['dc_walk'],
+        'slug': 'daycare-electrical-and-lighting', 'name': 'Daycare Build-Out: Drywall & Electrical', 'service': 'commercial-remodeling',
+        'summary': 'A daycare build-out where our crew hung and finished the drywall on the walls and partitions and trimmed the interior windows, with electrical work coordinated with our licensed electrical partner. The finished space has rows of LED flat-panel lights over the classrooms, corridor and activity area, and is now ready for children.',
+        'cover': 'dc_open', 'status': 'Drywall to finish',
+        'sequence': [('Hanging drywall', 'dc_hang'), ('Finishing partitions', 'dc_finish'), ('Finished', 'dc_open')],
+        'photos': ['dc_open', 'dc_activity', 'dc_partitions', 'dc_corridor', 'dc_exit', 'dc_partition', 'dc_hall', 'dc_hang', 'dc_finish'],
+        'visible': ['Drywall hung and finished on walls and partitions', 'Trim around interior windows', 'LED flat-panel lights across the drop ceiling', 'Lit exit sign at the rear door'],
+        'videos': ['dc_walk', 'dc_tape', 'dc_trim', 'dc_parts', 'dc_walls', 'dc_pfin', 'dc_rooms'],
     },
     {
         'slug': 'restaurant-and-cafe-lighting', 'name': 'Restaurant & Cafe Lighting', 'service': 'electrical',

@@ -2012,6 +2012,24 @@
     800,
     1200
    ]
+  },
+  "daycare/daycare-drywall-hanging-overhead": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
+  },
+  "daycare/daycare-partition-drywall-finishing": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
   }
  },
  "videos": {
@@ -2302,6 +2320,42 @@
    "h": 1024,
    "duration": 48.4,
    "bytes": 4103771
+  },
+  "daycare-partitions-in-progress": {
+   "w": 576,
+   "h": 1024,
+   "duration": 22.4,
+   "bytes": 3229979
+  },
+  "daycare-drywall-walls": {
+   "w": 576,
+   "h": 1024,
+   "duration": 12.2,
+   "bytes": 1677190
+  },
+  "daycare-drywall-taping": {
+   "w": 576,
+   "h": 1024,
+   "duration": 50.9,
+   "bytes": 6725880
+  },
+  "daycare-partition-finishing": {
+   "w": 576,
+   "h": 1024,
+   "duration": 17.0,
+   "bytes": 1432570
+  },
+  "daycare-window-trim-and-caulk": {
+   "w": 576,
+   "h": 1024,
+   "duration": 31.2,
+   "bytes": 2043478
+  },
+  "daycare-rooms-before-finish": {
+   "w": 576,
+   "h": 1024,
+   "duration": 34.0,
+   "bytes": 2619117
   }
  }
 }
