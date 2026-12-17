@@ -257,6 +257,13 @@ P = {
     'e4_cb_corridor': ('commercial/buildout-metal-stud-corridor', 'Metal stud walls lining a corridor in a large commercial build-out, with lifts parked along it', 'in-progress'),
     'e4_cb_lift': ('commercial/buildout-lift-work', 'Crew member in a hard hat and harness working overhead from a mast lift', 'in-progress'),
     'e4_ext_blue': ('exterior/blue-house-white-trim', 'Split-level home with bright blue siding, white trim, white doors and a white garage door', 'finished'),
+    'dc_partitions': ('daycare/daycare-classroom-partitions-and-lighting', 'Daycare room divided by half-height partitions under rows of LED flat-panel ceiling lights', 'finished'),
+    'dc_activity': ('daycare/daycare-activity-floor-and-restrooms', 'Daycare activity area with a colorful checkered floor, drinking fountains and restroom doors, lit by LED ceiling panels', 'finished'),
+    'dc_corridor': ('daycare/daycare-corridor-and-led-panels', 'Long daycare corridor with wood-look flooring and LED flat-panel lights down the ceiling', 'finished'),
+    'dc_open': ('daycare/daycare-open-room-led-ceiling', 'Open daycare space with rows of LED flat-panel lights across the drop ceiling', 'finished'),
+    'dc_partition': ('daycare/daycare-partition-and-ceiling-lights', 'Daycare partition wall beside a checkered floor, with LED ceiling panels overhead', 'finished'),
+    'dc_exit': ('daycare/daycare-exit-sign-and-play-area', 'Daycare play area with a striped and checkered floor leading to a rear door with a lit exit sign', 'finished'),
+    'dc_hall': ('daycare/daycare-hallway-doors-and-windows', 'Daycare hallway with classroom doors and interior windows', 'finished'),
 }
 
 # key -> (file stem, accessible description, short project title shown under the thumbnail)
@@ -308,6 +315,7 @@ V = {
     'cb_scissor': ('commercial-buildout-scissor-lift', 'Working along the top of metal stud walls from a lift', 'Commercial build-out: overhead work'),
     'cb_corridor': ('commercial-buildout-corridor', 'Walk along metal stud walls in a large commercial build-out', 'Commercial build-out corridor'),
     'ext_navy': ('navy-house-exterior-walkaround', 'Walk around a home with navy siding, white trim, shutters and doors', 'Navy exterior walkaround'),
+    'dc_walk': ('daycare-walkthrough', 'Walkthrough of a finished daycare: classrooms, corridor, activity floor and restrooms under LED ceiling lights', 'Daycare walkthrough'),
 }
 
 # Home page "Craftsmanship in Motion" gallery: one featured clip, then a curated grid.
@@ -504,9 +512,9 @@ SERVICES = [
         'benefits': [('Licensed electrical partner', 'We work with a licensed electrical partner, who handles the electrical work on our projects.'),
                      ('Planned with the remodel', 'Lighting and outlets are decided before walls close, not after.'),
                      ('One point of contact', 'You talk to us; we coordinate the trades.')],
-        'gallery': ['el_stair', 'e2_spiral', 'e2_rest_dining', 'el_island3', 'e2_cube1', 'e2_liv_tier', 'el_kitchen_linear', 'e2_gold_vanity', 'e2_gold_fanch', 'el_sunroom_fan', 'e2_cafe_row', 'e2_sq_flush', 'el_ev', 'e4_pn_wiring', 'e4_pn_closed', 'e2_panels', 'e2_smoke_globe'],
-        'videos': ['v_fanch1', 'v_goldinst', 'v_ev', 'panel_walk', 'v_grab', 'v_cage', 'v_basement'],
-        'projects': ['crystal-chandeliers', 'restaurant-and-cafe-lighting', 'breaker-panels-and-panel-wiring', 'kitchen-island-chandeliers'],
+        'gallery': ['el_stair', 'e2_spiral', 'e2_rest_dining', 'dc_open', 'el_island3', 'e2_cube1', 'e2_liv_tier', 'el_kitchen_linear', 'e2_gold_vanity', 'e2_gold_fanch', 'el_sunroom_fan', 'e2_cafe_row', 'e2_sq_flush', 'el_ev', 'e4_pn_wiring', 'e4_pn_closed', 'e2_panels', 'e2_smoke_globe'],
+        'videos': ['v_fanch1', 'dc_walk', 'v_goldinst', 'v_ev', 'panel_walk', 'v_grab', 'v_cage', 'v_basement'],
+        'projects': ['daycare-electrical-and-lighting', 'crystal-chandeliers', 'restaurant-and-cafe-lighting', 'breaker-panels-and-panel-wiring', 'kitchen-island-chandeliers'],
         'faq': [('Who does the electrical work?', 'Electrical work on our projects is coordinated with our licensed electrical partner.'),
                 ('Can you add lighting as part of my remodel?', 'Yes. Tell us what you have in mind, like vanity lights, cabinet lighting or new fixtures, and we will plan it with the rest of the project.')],
         'related': ['interior-remodeling', 'media-walls', 'kitchen-remodeling'],
@@ -826,6 +834,14 @@ PROJECTS = [
         'photos': ['el_ev', 'el_recessed'],
         'videos': ['v_ev'],
         'visible': ['Tesla wall connector EV charger', 'Recessed LED lights in a basement hallway'],
+    },
+    {
+        'slug': 'daycare-electrical-and-lighting', 'name': 'Daycare Electrical & Lighting', 'service': 'electrical',
+        'summary': 'Electrical work for a daycare build-out, coordinated with our licensed electrical partner. The finished space has rows of LED flat-panel lights across the drop ceiling over the classrooms, corridor and activity area, and is now ready for children.',
+        'cover': 'dc_open', 'status': 'Finished',
+        'photos': ['dc_open', 'dc_activity', 'dc_partitions', 'dc_corridor', 'dc_exit', 'dc_partition', 'dc_hall'],
+        'visible': ['LED flat-panel lights across the drop ceiling', 'Lighting through classrooms, corridor and activity area', 'Lit exit sign at the rear door'],
+        'videos': ['dc_walk'],
     },
     {
         'slug': 'restaurant-and-cafe-lighting', 'name': 'Restaurant & Cafe Lighting', 'service': 'electrical',

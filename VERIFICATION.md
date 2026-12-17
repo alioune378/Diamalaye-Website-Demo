@@ -48,3 +48,9 @@ Site says "18+ years of hands-on experience" and "in business since 2020" (owner
 - Too short/obstructed: wood-framing-11 (1.8 s), rooms-and-corridors-11 (finger over lens), review/video-unclassified-01 (0.3 s).
 - Edits to working copies only: phone-screen UI cropped from North Linden door photos; a whiteboard with a phone number blurred in rooms-and-corridors-10; fence videos 13/14/15 trimmed for size. Originals untouched.
 - Location: "North Linden" in one project name, approved by the client (Dec 7 2026).
+
+## Daycare electrical project (published Dec 17 2026)
+Published as 'Daycare Electrical & Lighting' under Electrical, with the partner-coordination wording. 7 finished photos and 1 walkthrough video (no people in frame).
+Not published from the same delivery:
+- 2 drywall photos and 6 videos of the drywall/finishing crew: the owner described his scope as electrical only, and crew members' faces are visible. Publish only if the owner confirms his crew did that work and the people pictured agree.
+- Daycare name and location are not stated on the site.

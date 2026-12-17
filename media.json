@@ -1955,6 +1955,63 @@
     800,
     1200
    ]
+  },
+  "daycare/daycare-classroom-partitions-and-lighting": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "daycare/daycare-activity-floor-and-restrooms": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "daycare/daycare-corridor-and-led-panels": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "daycare/daycare-open-room-led-ceiling": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "daycare/daycare-partition-and-ceiling-lights": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "daycare/daycare-exit-sign-and-play-area": {
+   "w": 900,
+   "h": 1600,
+   "widths": [
+    480,
+    800
+   ]
+  },
+  "daycare/daycare-hallway-doors-and-windows": {
+   "w": 1200,
+   "h": 1600,
+   "widths": [
+    480,
+    800,
+    1200
+   ]
   }
  },
  "videos": {
@@ -2239,6 +2296,12 @@
    "h": 406,
    "duration": 7.3,
    "bytes": 347763
+  },
+  "daycare-walkthrough": {
+   "w": 576,
+   "h": 1024,
+   "duration": 48.4,
+   "bytes": 4103771
   }
  }
 }
